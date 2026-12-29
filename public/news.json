@@ -1,5 +1,49 @@
 [
   {
+    "id": "news-ruby-4-1",
+    "date": "2026-12-25",
+    "lesson": {
+      "title": "Ruby 4.1: il compilatore ZJIT è pronto",
+      "body": "ZJIT, che traduce il codice in istruzioni macchina mentre il programma gira, ora è adatto alla produzione. Non è sempre più veloce del precedente YJIT: conviene provarli sulla propria app. Aggiornando, occhio: ora tutte le espressioni regolari sono «frozen», cioè non modificabili.",
+      "source": "https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "La tua app Ruby usa YJIT e passi alla 4.1. Che cosa conviene fare con ZJIT?",
+        "options": [
+          "Provarlo e tenere il più veloce per la tua app",
+          "Attivarlo senza misurare: vince sempre",
+          "Aspettare: è ancora solo sperimentale",
+          "Niente: YJIT è stato rimosso"
+        ],
+        "why": "Nei test vicini alle applicazioni reali ZJIT è ancora in media un po’ più lento, anche se in molti altri vince."
+      }
+    ]
+  },
+  {
+    "id": "news-resumable-messages",
+    "date": "2026-12-22",
+    "lesson": {
+      "title": "Le risposte lunghe di Claude si possono riprendere",
+      "body": "Con i «Resumable Messages», in beta nelle API, una risposta che si ferma per il limite di lunghezza o di tempo può dare un gettone di ripresa. Rimandandolo con i blocchi già completi, Claude continua da dove era arrivato. Ogni ripresa si paga, compreso l’output precedente contato come input.",
+      "source": "https://platform.claude.com/docs/en/release-notes/overview"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Una risposta si tronca a metà per «max_tokens» e hai il gettone di ripresa. Che cosa fai?",
+        "options": [
+          "Rinvio i blocchi completi insieme al gettone",
+          "Rifaccio la richiesta da capo, senza altro",
+          "Incollo il testo troncato in una nuova chat",
+          "Aspetto: il resto arriva da solo"
+        ],
+        "why": "Il blocco rimasto a metà non va rimandato: ci pensa l’API, e alla fine lo ricevi intero."
+      }
+    ]
+  },
+  {
     "id": "news-opus-5-6",
     "date": "2026-12-21",
     "lesson": {
