@@ -151,7 +151,7 @@ export const pastAndTraps = buildUnit({
         },
         {
           type: 'choice',
-          prompt: 'E se c’è scritto «EMPURRE»?',
+          prompt: 'Arrivi a una porta con scritto «EMPURRE». Cosa fai?',
           options: ['Spingi', 'Tiri', 'Suoni', 'Cambi porta'],
           why: '«Empurrar» è spingere.',
           say: 'Empurre.',

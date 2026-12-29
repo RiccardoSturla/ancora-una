@@ -17,7 +17,7 @@ export const algorithms: MixTopic = {
       exercises: [
         {
           type: 'choice',
-          prompt: 'Come si evita l’overflow?',
+          prompt: 'Nella ricerca binaria, come calcoli il centro senza rischiare l’overflow?',
           options: ['lo + (hi - lo) / 2', '(lo * hi) / 2', '(lo + hi) % 2', 'hi - lo / 2'],
           why: 'La differenza hi - lo sta sempre nei limiti. In Python gli interi non vanno in overflow.',
         },
@@ -32,7 +32,7 @@ export const algorithms: MixTopic = {
       exercises: [
         {
           type: 'choice',
-          prompt: 'Quanto costa inserire un nuovo numero?',
+          prompt: 'Segui la mediana di un flusso con due heap. Quanto costa inserire un nuovo numero?',
           options: ['O(log n)', 'O(1)', 'O(n)', 'O(n log n)'],
           why: 'Un inserimento e al massimo uno spostamento tra heap. Leggere la mediana è O(1).',
         },
@@ -62,7 +62,7 @@ export const algorithms: MixTopic = {
       exercises: [
         {
           type: 'choice',
-          prompt: 'In quale algoritmo è il pezzo centrale?',
+          prompt: 'In quale algoritmo Union-Find è il pezzo centrale?',
           options: ['Kruskal', 'Dijkstra', 'Quicksort', 'KMP'],
           why: 'Kruskal aggiunge un arco solo se collega due componenti diverse.',
         },
@@ -77,7 +77,8 @@ export const algorithms: MixTopic = {
       exercises: [
         {
           type: 'choice',
-          prompt: 'Con quale probabilità la quarta riga sostituisce quella tenuta?',
+          prompt:
+            'Reservoir sampling di una sola riga: con quale probabilità la quarta sostituisce la riga tenuta finora?',
           options: ['1/4', '1/2', '3/4', '1/3'],
           why: 'Per la i-esima riga è 1/i.',
         },
@@ -92,7 +93,7 @@ export const algorithms: MixTopic = {
       exercises: [
         {
           type: 'choice',
-          prompt: 'Quanta memoria extra usa?',
+          prompt: 'Quanta memoria extra usa Boyer-Moore per trovare l’elemento di maggioranza?',
           options: ['O(1)', 'O(n)', 'O(log n)', 'O(√n)'],
           why: 'Un candidato e un numero. Se la maggioranza non è garantita, serve una seconda passata di verifica.',
         },

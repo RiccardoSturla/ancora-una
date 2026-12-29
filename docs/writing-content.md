@@ -9,6 +9,7 @@ Cards live in `src/content`, one file per topic, or one per unit for Portuguese.
 - Never change or reuse a concept `id`: saved progress refers to it.
 - The first option is always the right one. The app shuffles them.
 - Wrong options must be plausible, and clearly wrong to someone who knows the answer.
+- Every question must make sense on its own ✓. It comes back days after its lesson, so name the subject: «Quanta memoria extra usa Boyer-Moore?», not «Quanta memoria extra usa?». Avoid «questo studio», «quella regola», «uno studio così». The test only catches the most common cases, so reread each question without its lesson.
 - Every exercise must be solvable without audio. `say` is an extra.
 - No "what does this code print" exercises.
 - `why` explains the answer. `hint` explains the concept from another angle, and appears after a mistake.

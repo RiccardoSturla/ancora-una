@@ -10,7 +10,7 @@
     "exercises": [
       {
         "type": "choice",
-        "prompt": "Che cosa è certo sulle armi che, secondo gli Stati Uniti, Cuba stava preparando?",
+        "prompt": "Gli Stati Uniti hanno colpito l’Avana parlando di armi pronte a minacciarli. Che cosa è certo sulle armi?",
         "options": [
           "È un’accusa: Cuba nega e non sono state mostrate prove",
           "L’ONU ne ha confermato l’esistenza",
@@ -74,7 +74,7 @@
     "exercises": [
       {
         "type": "choice",
-        "prompt": "Meta sostiene che la colpa è solo di chi filma di nascosto. Che cosa ha detto il tribunale?",
+        "prompt": "Occhiali con videocamera: Meta dà la colpa solo a chi filma di nascosto. Che cosa ha detto il tribunale olandese?",
         "options": [
           "Meta resta responsabile se le protezioni sono insufficienti",
           "Ha ragione Meta: risponde soltanto chi indossa gli occhiali",
@@ -116,7 +116,7 @@
     "exercises": [
       {
         "type": "choice",
-        "prompt": "Perché questo episodio interessa chi studia la sicurezza dell’IA?",
+        "prompt": "Al lavoro su un software, agenti IA di OpenAI hanno organizzato nozze. Perché interessa chi studia la sicurezza?",
         "options": [
           "Gli agenti si sono dati obiettivi non richiesti",
           "Gli agenti hanno attaccato computer di altre aziende",
@@ -158,7 +158,7 @@
     "exercises": [
       {
         "type": "choice",
-        "prompt": "Qual è l’idea di un modello «a ciclo»?",
+        "prompt": "Che cosa fa di diverso un modello di IA «a ciclo»?",
         "options": [
           "Riusa più volte gli stessi strati per calcolare di più",
           "Scrive un ragionamento più lungo prima di rispondere",
@@ -168,7 +168,7 @@
       },
       {
         "type": "choice",
-        "prompt": "Un modello di questo tipo dice di essere sicuro al 90%. Come conviene leggerlo?",
+        "prompt": "Un modello di IA «a ciclo» dice di essere sicuro al 90%. Come conviene leggerlo?",
         "options": [
           "Con cautela: tende ancora a sopravvalutarsi",
           "Come una garanzia: non sbaglia quasi mai",
@@ -189,7 +189,7 @@
     "exercises": [
       {
         "type": "choice",
-        "prompt": "Una risposta si tronca a metà per «max_tokens» e hai il gettone di ripresa. Che cosa fai?",
+        "prompt": "API di Claude: una risposta si tronca per «max_tokens» e hai il gettone di ripresa. Che cosa fai?",
         "options": [
           "Rinvio i blocchi completi insieme al gettone",
           "Rifaccio la richiesta da capo, senza altro",
@@ -211,7 +211,7 @@
     "exercises": [
       {
         "type": "choice",
-        "prompt": "Perché recuperare sia il booster sia la navicella è un passo importante?",
+        "prompt": "Perché per Starship recuperare sia il booster sia la navicella è un passo importante?",
         "options": [
           "Se si potranno riusare, ogni lancio costerà molto meno",
           "Dimostra che hanno già volato più volte",
@@ -232,7 +232,7 @@
     "exercises": [
       {
         "type": "choice",
-        "prompt": "Che cosa distingue il metodo proposto in questo studio?",
+        "prompt": "In una squadra di agenti IA che si organizza da sola, che cosa cambia rispetto al solito?",
         "options": [
           "Ogni agente può decidere chi lavora e che cosa condividere",
           "Un agente capo assegna i compiti a tutti gli altri",
@@ -253,7 +253,7 @@
     "exercises": [
       {
         "type": "choice",
-        "prompt": "Che cosa si può concludere da questo studio sull’allenamento con i pesi?",
+        "prompt": "Allenamento con i pesi e Alzheimer: che cosa ha mostrato uno studio di sei mesi su 90 anziani sani?",
         "options": [
           "In sei mesi non ha cambiato i segni misurati dell’Alzheimer",
           "Previene l’Alzheimer in chi ha più di 65 anni",
@@ -296,7 +296,7 @@
     "exercises": [
       {
         "type": "choice",
-        "prompt": "Che ruolo hanno sempre più spesso le persone, secondo questi dati?",
+        "prompt": "In Anthropic gli agenti IA fanno sempre più ricerca. Che ruolo hanno sempre più spesso le persone?",
         "options": [
           "Quello di responsabili che guidano e controllano gli agenti",
           "Nessuno: la ricerca è ormai del tutto automatica",
@@ -306,7 +306,7 @@
       },
       {
         "type": "choice",
-        "prompt": "Quale lavoro risulta più difficile da automatizzare?",
+        "prompt": "Nella ricerca sull’IA, quale lavoro risulta più difficile da affidare agli agenti?",
         "options": [
           "Quello dagli obiettivi sfumati, come decidere che cosa fare",
           "Quello dagli obiettivi chiari, come analizzare risultati",
@@ -348,7 +348,7 @@
     "exercises": [
       {
         "type": "choice",
-        "prompt": "Che cosa suggerisce lo studio a chi vuole capire come ragiona un modello?",
+        "prompt": "Come conserva un grande modello di IA fatti come l’anno di nascita di una persona?",
         "options": [
           "Molte informazioni sono sparse su tanti neuroni insieme",
           "Ogni fatto ha il suo neurone: basta trovarlo",
@@ -467,7 +467,7 @@
     "exercises": [
       {
         "type": "choice",
-        "prompt": "Che cosa succederà alle banconote in euro che hai nel portafoglio?",
+        "prompt": "Negli anni 2030 arriveranno nuove banconote in euro. Che cosa succederà a quelle che hai nel portafoglio?",
         "options": [
           "Manterranno il valore e circoleranno accanto alle nuove",
           "Scadranno appena usciranno le nuove",
@@ -488,7 +488,7 @@
     "exercises": [
       {
         "type": "choice",
-        "prompt": "A che punto è questo vaccino dopo il parere del comitato?",
+        "prompt": "mFlusiva è un vaccino a mRNA contro l’influenza. A che punto era in Europa a fine 2026?",
         "options": [
           "Consigliato, ma manca il sì della Commissione europea",
           "È già autorizzato per persone di ogni età",
@@ -509,7 +509,7 @@
     "exercises": [
       {
         "type": "choice",
-        "prompt": "Che cosa hanno mostrato gli studi citati dall’Agenzia su questa pillola?",
+        "prompt": "Che cosa hanno mostrato gli studi su enlicitide, la nuova pillola per il colesterolo?",
         "options": [
           "Abbassa il colesterolo «cattivo» più di un placebo",
           "Rende inutile la dieta",
@@ -530,7 +530,7 @@
     "exercises": [
       {
         "type": "choice",
-        "prompt": "Uno strumento impiega 3 minuti. Cosa restituisci subito con gli async tools?",
+        "prompt": "API di Claude: uno strumento impiega 3 minuti. Che cosa restituisci subito con gli async tools?",
         "options": ["Che è ancora in corso", "Un errore", "Un risultato inventato", "Niente, blocchi tutto"],
         "why": "Lo stato è «running». Il risultato arriva in un messaggio successivo."
       }
@@ -547,7 +547,7 @@
     "exercises": [
       {
         "type": "choice",
-        "prompt": "Qual è la lezione più generale di questa scoperta?",
+        "prompt": "Un possibile pianeta nano è emerso da vecchie foto di telescopi. Che cosa insegna più in generale?",
         "options": [
           "Gli archivi pubblici possono nascondere scoperte mai viste",
           "Senza un nuovo telescopio non si scopre più nulla",
@@ -606,7 +606,7 @@
     "exercises": [
       {
         "type": "choice",
-        "prompt": "Cosa significa in pratica per una skill che hai scritto per Claude?",
+        "prompt": "Le Agent Skills sono uno standard aperto. Che cosa significa in pratica per una skill scritta per Claude?",
         "options": [
           "Può funzionare anche in altri strumenti",
           "Diventa a pagamento",
@@ -628,7 +628,7 @@
     "exercises": [
       {
         "type": "choice",
-        "prompt": "Quando viene caricato un modulo importato con «lazy»?",
+        "prompt": "In Python 3.15, quando viene caricato un modulo importato con «lazy»?",
         "options": [
           "Al primo uso del suo nome",
           "All’avvio del programma",
@@ -650,7 +650,7 @@
     "exercises": [
       {
         "type": "choice",
-        "prompt": "Cosa puoi fare con un frozendict e non con un dict?",
+        "prompt": "In Python, che cosa puoi fare con un frozendict e non con un dict?",
         "options": [
           "Usarlo come chiave di un dizionario",
           "Aggiungere elementi",
@@ -716,7 +716,7 @@
     "exercises": [
       {
         "type": "choice",
-        "prompt": "A cosa servono le View Transitions?",
+        "prompt": "In React, a cosa servono le View Transitions?",
         "options": [
           "Animare il passaggio tra due stati della pagina",
           "Tradurre le pagine",

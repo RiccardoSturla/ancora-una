@@ -77,7 +77,7 @@ export const ai: MixTopic = {
         },
         {
           type: 'choice',
-          prompt: 'A cosa serve dividere per √d?',
+          prompt: 'Nell’attention, a cosa serve dividere i punteggi per √d?',
           options: [
             'Evitare che la softmax si saturi',
             'Ridurre la memoria usata',
@@ -98,7 +98,7 @@ export const ai: MixTopic = {
       exercises: [
         {
           type: 'choice',
-          prompt: 'Quale metrica dice se il documento giusto è stato trovato?',
+          prompt: 'In un RAG, quale metrica dice se il documento giusto è stato recuperato?',
           options: ['Recall@k', 'BLEU', 'Perplexity', 'Fedeltà della risposta'],
           why: 'La fedeltà valuta la generazione, non il recupero.',
         },
@@ -115,7 +115,7 @@ export const ai: MixTopic = {
       exercises: [
         {
           type: 'choice',
-          prompt: 'Dove erano più deboli i modelli dello studio?',
+          prompt: 'In un contesto molto lungo, dove un LLM rischia di usare peggio le informazioni?',
           options: ['A metà del contesto', 'All’inizio', 'Alla fine', 'Ovunque allo stesso modo'],
           why: 'Il rendimento aveva una forma a U rispetto alla posizione.',
         },
@@ -154,7 +154,8 @@ export const ai: MixTopic = {
       exercises: [
         {
           type: 'choice',
-          prompt: 'Secondo quella regola, quanti token per un modello da 10 miliardi di parametri?',
+          prompt:
+            'Secondo la regola di Chinchilla, quanti token servono per un modello da 10 miliardi di parametri?',
           options: ['Circa 200 miliardi', 'Circa 20 miliardi', 'Circa 2.000 miliardi', 'Circa 10 miliardi'],
           why: '10 miliardi × 20 = 200 miliardi.',
         },

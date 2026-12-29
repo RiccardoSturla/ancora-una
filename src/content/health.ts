@@ -17,7 +17,8 @@ export const health: MixTopic = {
       exercises: [
         {
           type: 'choice',
-          prompt: 'Cosa fa salire di più quella probabilità, a parità di test?',
+          prompt:
+            'Sei positivo a un test. A parità di test, cosa rende più probabile che tu sia davvero malato?',
           options: [
             'Una malattia più diffusa tra i testati',
             'Un campione più grande',
@@ -37,7 +38,8 @@ export const health: MixTopic = {
       exercises: [
         {
           type: 'choice',
-          prompt: 'Il rischio passa dal 10% all’8%. Qual è l’NNT?',
+          prompt:
+            'Una cura porta il rischio dal 10% all’8%. Quante persone tratti per evitare un caso (NNT)?',
           options: ['50', '20', '5', '80'],
           why: '1 / 0,02 = 50.',
         },
@@ -52,7 +54,8 @@ export const health: MixTopic = {
       exercises: [
         {
           type: 'choice',
-          prompt: 'Cosa succede se elimini tutti i censurati?',
+          prompt:
+            'Analisi di sopravvivenza: cosa succede se elimini i pazienti usciti prima dell’evento (censurati)?',
           options: [
             'La sopravvivenza risulta sottostimata',
             'Non cambia nulla',
@@ -94,7 +97,7 @@ export const health: MixTopic = {
       exercises: [
         {
           type: 'choice',
-          prompt: 'In quale risorsa metti una misura di pressione?',
+          prompt: 'In FHIR, in quale risorsa metti una misura di pressione?',
           options: ['Observation', 'Condition', 'Patient', 'Encounter'],
           why: 'Observation raccoglie le misure. Encounter è la visita o il ricovero.',
         },
@@ -124,7 +127,8 @@ export const health: MixTopic = {
       exercises: [
         {
           type: 'choice',
-          prompt: 'Quale problema resta in uno studio così?',
+          prompt:
+            'Uno studio osservazionale: chi è più in forma muore meno. Quale problema impedisce di dire che è la causa?',
           options: [
             'Il confondimento',
             'Il campione troppo piccolo',
@@ -144,7 +148,8 @@ export const health: MixTopic = {
       exercises: [
         {
           type: 'choice',
-          prompt: 'Come si evita la conclusione sbagliata?',
+          prompt:
+            'Una cura vince sia nei casi lievi sia nei gravi, ma perde nel totale. Come eviti la conclusione sbagliata?',
           options: [
             'Confrontando a parità di gravità',
             'Aumentando il campione',

@@ -17,7 +17,7 @@ export const finance: MixTopic = {
       exercises: [
         {
           type: 'choice',
-          prompt: 'Duration 5, tassi su di 2 punti. Il prezzo fa circa…',
+          prompt: 'Un’obbligazione ha duration 5 e i tassi salgono di 2 punti. Il prezzo fa circa…',
           options: ['−10%', '−5%', '−2,5%', '+10%'],
           why: 'Variazione ≈ −duration × variazione dei tassi = −5 × 2%.',
         },
@@ -32,7 +32,7 @@ export const finance: MixTopic = {
       exercises: [
         {
           type: 'choice',
-          prompt: 'Stessa duration, convexity più alta. Con grandi mosse dei tassi il titolo…',
+          prompt: 'Due obbligazioni hanno la stessa duration. Con grandi mosse dei tassi, la più convessa…',
           options: [
             'va meglio in entrambe le direzioni',
             'va peggio se i tassi salgono',
@@ -67,7 +67,7 @@ export const finance: MixTopic = {
       exercises: [
         {
           type: 'choice',
-          prompt: 'Al 6% annuo, quanto ci vuole a raddoppiare?',
+          prompt: 'Un capitale rende il 6% annuo. In quanto tempo raddoppia?',
           options: ['Circa 12 anni', 'Circa 9 anni', 'Circa 16 anni', 'Circa 6 anni'],
           why: '72 / 6 = 12.',
         },
@@ -82,7 +82,8 @@ export const finance: MixTopic = {
       exercises: [
         {
           type: 'choice',
-          prompt: 'Quale misura cattura l’effetto sugli utili del prossimo anno?',
+          prompt:
+            'I tassi si muovono. Quale misura dice l’effetto sugli utili di una banca nel prossimo anno?',
           options: ['NII', 'EVE', 'LCR', 'CET1'],
           why: 'L’EVE è una misura di valore, l’NII di reddito.',
         },
@@ -97,7 +98,7 @@ export const finance: MixTopic = {
       exercises: [
         {
           type: 'choice',
-          prompt: 'Quali due rischi si sono sommati?',
+          prompt: 'Quali due rischi si sommarono nel crollo di Silicon Valley Bank, nel 2023?',
           options: ['Tasso e liquidità', 'Credito e cambio', 'Operativo e modello', 'Cambio e liquidità'],
           why: 'Le perdite sui titoli sono diventate reali quando la banca ha dovuto venderli per pagare i ritiri.',
         },
@@ -112,7 +113,7 @@ export const finance: MixTopic = {
       exercises: [
         {
           type: 'choice',
-          prompt: 'Hai perso il 20%. Quanto serve per tornare in pari?',
+          prompt: 'Un investimento perde il 20%. Quanto deve salire per tornare in pari?',
           options: ['+25%', '+20%', '+22%', '+40%'],
           why: 'Da 80 a 100 servono 20 su 80.',
         },

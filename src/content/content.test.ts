@@ -14,6 +14,21 @@ const topics = bundledTopics.map((topic) => (topic.mode === 'news' ? { ...topic,
 
 const concepts = topics.flatMap((topic) => conceptsOf(topic).map((concept) => ({ topic, concept })));
 
+/** Words that point back to a lesson, which the reader may have seen days before. */
+const DANGLING_REFERENCES = [
+  /(?<!\p{L})(quest[oaie](?!\p{L})|quest’)/iu,
+  /(?<!\p{L})(quel|quei|quegli|quell[oaie]|quell’\p{L}+)(?!\p{L})(?! (che|di|del|dello|della|dei|degli|delle)(?!\p{L}))/iu,
+  /(?<!\p{L})(lo|dello|nello|allo) studio(?!\p{L})(?! (di|su|del|sul|sulla))/iu,
+  /(?<!\p{L})così\?/iu,
+  /^(e se|e quando|e perché)(?!\p{L})/iu,
+];
+
+/** Quotes are left out: they hold the sentence that the question is about. */
+const standsAlone = (prompt: string) => {
+  const question = prompt.replace(/«[^»]*»/g, '');
+  return !DANGLING_REFERENCES.some((reference) => reference.test(question));
+};
+
 const duplicates = (values: readonly string[]) =>
   values.filter((value, index) => values.indexOf(value) !== index);
 
@@ -96,6 +111,29 @@ describe('content', () => {
       ...concept.exercises.flatMap(exerciseProblems),
     ]);
     expect(problems).toEqual([]);
+  });
+
+  it('asks questions that make sense without their lesson', () => {
+    // Other types show a sentence to translate, and readings show their text.
+    const unclear = concepts
+      .flatMap(({ concept }) => concept.exercises)
+      .filter(
+        (exercise) =>
+          exercise.type === 'estimate' || (exercise.type === 'choice' && exercise.passage === undefined),
+      )
+      .map(({ prompt }) => prompt)
+      .filter((prompt) => !standsAlone(prompt));
+    expect(unclear).toEqual([]);
+  });
+
+  it.each([
+    'Quale problema resta in uno studio così?',
+    'Secondo quella regola, quanti token?',
+    'Che cosa distingue il metodo di questo studio?',
+    'Dove erano più deboli i modelli dello studio?',
+    'E se c’è scritto «EMPURRE»?',
+  ])('recognises a question that needs its lesson: %s', (prompt) => {
+    expect(standsAlone(prompt)).toBe(false);
   });
 
   it('teaches every path concept in two ways and practises it more than once', () => {
