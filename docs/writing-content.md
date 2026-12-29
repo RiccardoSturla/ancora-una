@@ -94,6 +94,7 @@ News cover five areas:
 - `date` is the day of the event, or of publication for a study.
 - The `id` starts with `news-` ✓, and exercises are of type `choice` ✓.
 - Say what changes for the reader, and ask about that rather than about names or numbers.
+- A pull request from a `claude/news-…` branch is merged without a review when the checks pass and all it does is add items to this file.
 - Items stop appearing 120 days after their date. Keep them in the file: saved cards refer to them.
 
 ## Adding a topic
