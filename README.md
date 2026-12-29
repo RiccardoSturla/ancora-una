@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/RiccardoSturla/ancora-una/actions/workflows/ci.yml/badge.svg)](https://github.com/RiccardoSturla/ancora-una/actions/workflows/ci.yml)
 
-A full-screen feed you scroll like short videos, except that you remember what you saw.
+A full-screen feed you scroll like short videos, except that you remember what you saw. **[Open the app](https://riccardosturla.github.io/ancora-una/)**
 
 _Ancora una_ is Italian for "just one more". Each screen is a card: a short lesson, a question, a sentence to rebuild, a mistake to spot, an estimate, or five calculations against the clock. The app is in Italian, works offline and installs on a phone from the browser.
 
