@@ -173,6 +173,15 @@ test('keeps cards aligned when the screen rotates, even while scrolling', async 
   await expect(card(page, 2)).toBeInViewport({ ratio: 0.99 });
 });
 
+test('a late end of the previous scroll does not cancel the next one', async ({ page }) => {
+  await open(page);
+  await nextCard(page, 0);
+  await card(page, 1).getByRole('button', { name: 'Prossima carta' }).dispatchEvent('click');
+  await page.locator('#feed').dispatchEvent('scrollend');
+  await page.setViewportSize({ width: 640, height: 360 });
+  await expect(card(page, 2)).toBeInViewport({ ratio: 0.99 });
+});
+
 test('finds saved cards again', async ({ page }) => {
   await open(page, only('portuguese'));
   await card(page).getByRole('button', { name: 'Salva' }).click();

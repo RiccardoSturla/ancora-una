@@ -25,7 +25,13 @@ export const scrollToPrevious = (): void => scrollBy(-1);
 export function attachFeed(element: HTMLElement): () => void {
   feed = element;
   let height = element.clientHeight;
+  // The end of an earlier scroll may arrive late, so only reaching the target counts.
   const onScrollEnd = () => {
+    if (target !== undefined && Math.abs(element.scrollTop - target * element.clientHeight) < 2) {
+      target = undefined;
+    }
+  };
+  const onUserScroll = () => {
     target = undefined;
   };
   const observer = new ResizeObserver(() => {
@@ -35,9 +41,13 @@ export function attachFeed(element: HTMLElement): () => void {
   });
   observer.observe(element);
   element.addEventListener('scrollend', onScrollEnd);
+  element.addEventListener('touchmove', onUserScroll, { passive: true });
+  element.addEventListener('wheel', onUserScroll, { passive: true });
   return () => {
     observer.disconnect();
     element.removeEventListener('scrollend', onScrollEnd);
+    element.removeEventListener('touchmove', onUserScroll);
+    element.removeEventListener('wheel', onUserScroll);
     feed = undefined;
   };
 }
