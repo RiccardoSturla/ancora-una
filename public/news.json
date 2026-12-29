@@ -22,6 +22,48 @@
     ]
   },
   {
+    "id": "news-meta-glasses-nl",
+    "date": "2026-12-24",
+    "lesson": {
+      "title": "Paesi Bassi: stop agli occhiali con videocamera di Meta",
+      "body": "Un tribunale di Amsterdam ha ordinato a Meta di smettere subito di venderli: assomigliano a occhiali normali e la spia di registrazione non basta, quindi si può filmare di nascosto. Vietato anche usare le riprese di chi vive lì per addestrare l’IA. È una decisione provvisoria e Meta farà appello.",
+      "source": "https://www.cnbc.com/2026/12/24/dutch-court-meta-halt-sales-smart-glasses-netherlands.html"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Meta sostiene che la colpa è solo di chi filma di nascosto. Che cosa ha detto il tribunale?",
+        "options": [
+          "Meta resta responsabile se le protezioni sono insufficienti",
+          "Ha ragione Meta: risponde soltanto chi indossa gli occhiali",
+          "La responsabilità è solo dei negozi che li vendono"
+        ],
+        "why": "Per i giudici Meta risponde del fatto di offrire occhiali senza protezioni abbastanza efficaci per la privacy."
+      }
+    ]
+  },
+  {
+    "id": "news-kenya-ebola-free",
+    "date": "2026-12-23",
+    "lesson": {
+      "title": "In Kenya l’epidemia di Ebola è finita",
+      "body": "Sono passati 42 giorni senza nuovi casi: l’epidemia in Kenya, iniziata a ottobre con un viaggiatore arrivato dal Congo, è chiusa con 9 casi e 2 morti. L’allerta però resta: nella Repubblica Democratica del Congo il virus circola ancora, con oltre 13.500 casi.",
+      "source": "https://news.un.org/en/story/2026/12/1169060"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Il Kenya è stato dichiarato libero da Ebola. Che cosa significa?",
+        "options": [
+          "La sua epidemia è chiusa, ma il rischio resta nella regione",
+          "Ebola è scomparsa da tutta l’Africa",
+          "Il Kenya non può più avere casi di Ebola"
+        ],
+        "why": "Dopo 42 giorni senza casi l’epidemia in Kenya è finita, ma in Congo continua e l’OMS raccomanda di restare vigili."
+      }
+    ]
+  },
+  {
     "id": "news-resumable-messages",
     "date": "2026-12-22",
     "lesson": {
@@ -44,6 +86,27 @@
     ]
   },
   {
+    "id": "news-starship-double-catch",
+    "date": "2026-12-22",
+    "lesson": {
+      "title": "Starship: per la prima volta il razzo rientra tutto",
+      "body": "La torre di lancio di SpaceX ha afferrato con due grandi bracci meccanici prima il booster, cioè lo stadio che spinge alla partenza, e il giorno dopo la navicella, reduce dall’orbita. L’obiettivo è riusare tutto invece di buttarlo, per abbassare i costi. Manca ancora la prova: farli volare di nuovo.",
+      "source": "https://www.euronews.com/2026/12/22/spacex-completes-historic-double-catch-of-starship-upper-stage-and-booster"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Perché recuperare sia il booster sia la navicella è un passo importante?",
+        "options": [
+          "Se si potranno riusare, ogni lancio costerà molto meno",
+          "Dimostra che hanno già volato più volte",
+          "Permette al razzo di partire senza carburante"
+        ],
+        "why": "Un razzo usa e getta rende ogni lancio molto costoso. Il recupero è il primo passo: il riuso di questi due stadi va ancora dimostrato."
+      }
+    ]
+  },
+  {
     "id": "news-opus-5-6",
     "date": "2026-12-21",
     "lesson": {
@@ -62,6 +125,37 @@
           "Il numero di token in ingresso"
         ],
         "why": "Il valore predefinito è cambiato: se ti serviva «high», va impostato a mano."
+      }
+    ]
+  },
+  {
+    "id": "news-anthropic-ai-research",
+    "date": "2026-12-21",
+    "lesson": {
+      "title": "Dentro Anthropic l’IA fa sempre più ricerca sull’IA",
+      "body": "L’azienda ha misurato sé stessa: a fine novembre circa metà del lavoro di ricerca e sviluppo sull’IA era svolto da agenti, programmi che agiscono da soli, con persone a dirigerli e controllarli. A febbraio era meno dell’1%. Nessuna area è del tutto autonoma, e le scelte su che cosa fare restano più umane.",
+      "source": "https://www.anthropic.com/research/ai-changing-ai-research"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Che ruolo hanno sempre più spesso le persone, secondo questi dati?",
+        "options": [
+          "Quello di responsabili che guidano e controllano gli agenti",
+          "Nessuno: la ricerca è ormai del tutto automatica",
+          "Quello di scrivere a mano quasi tutto il codice"
+        ],
+        "why": "In molta della ricerca una persona dà le indicazioni e supervisiona, mentre l’IA esegue quasi tutto. Nessuna area è però pienamente autonoma."
+      },
+      {
+        "type": "choice",
+        "prompt": "Quale lavoro risulta più difficile da automatizzare?",
+        "options": [
+          "Quello dagli obiettivi sfumati, come decidere che cosa fare",
+          "Quello dagli obiettivi chiari, come analizzare risultati",
+          "Scrivere codice per un compito ben definito"
+        ],
+        "why": "A ottobre il lavoro più definito era molto automatizzato, quello più sfumato molto meno."
       }
     ]
   },
@@ -100,6 +194,27 @@
     ]
   },
   {
+    "id": "news-ecb-rates-december",
+    "date": "2026-12-17",
+    "lesson": {
+      "title": "La BCE alza i tassi di interesse",
+      "body": "La Banca centrale europea li ha aumentati di 0,25 punti: il tasso sui depositi sale al 2,75%. Il motivo è lo choc dell’energia iniziato a marzo, più duraturo del previsto. L’obiettivo è frenare i prezzi rendendo il denaro più costoso: la BCE prevede un’inflazione al 3,1% nel 2027, contro il 2% che vorrebbe.",
+      "source": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Perché una banca centrale alza i tassi quando i prezzi corrono troppo?",
+        "options": [
+          "Rende più caro il credito e così frena l’inflazione",
+          "Rende i prestiti più economici e fa spendere di più",
+          "Fissa direttamente il prezzo dell’energia"
+        ],
+        "why": "Tassi più alti stringono le condizioni di finanziamento: servono a evitare che il caro energia si allarghi agli altri prezzi."
+      }
+    ]
+  },
+  {
     "id": "news-next-webpack",
     "date": "2026-12-16",
     "lesson": {
@@ -118,6 +233,90 @@
           "Tornare a Next.js 12"
         ],
         "why": "La versione 16 riceve supporto a lungo termine fino a fine 2028."
+      }
+    ]
+  },
+  {
+    "id": "news-eu-india-trade",
+    "date": "2026-12-16",
+    "lesson": {
+      "title": "UE e India firmano un grande accordo commerciale",
+      "body": "Dopo quasi vent’anni di trattative, l’accordo riduce o cancella molti dazi, le tasse sulle merci importate: quello indiano sulle auto europee può scendere dal 110% al 10%, entro quote annue, e quelli sul vino calano molto. Restano esclusi alcuni prodotti agricoli. Per valere serve il sì del Parlamento europeo.",
+      "source": "https://www.euronews.com/2026/12/16/eu-and-india-sign-landmark-trade-deal-creating-a-market-of-2-billion-people"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "L’accordo UE-India è stato firmato. I nuovi dazi valgono già?",
+        "options": [
+          "Non ancora: serve prima il via libera del Parlamento europeo",
+          "Sì, per tutte le merci dal giorno della firma",
+          "No, perché i negoziati sono appena cominciati"
+        ],
+        "why": "La firma non basta: il Parlamento europeo deve approvare il testo. L’entrata in vigore è attesa nel 2027."
+      }
+    ]
+  },
+  {
+    "id": "news-euro-banknotes-design",
+    "date": "2026-12-14",
+    "lesson": {
+      "title": "Fiumi e uccelli sulle nuove banconote in euro",
+      "body": "La Banca centrale europea ha scelto il disegno della prossima serie, sul tema «fiumi e uccelli», dopo un concorso e due sondaggi. Il disegno sarà ancora sviluppato, con protezioni migliori contro i falsi: le prime banconote dovrebbero circolare nei primi anni 2030. Quelle di oggi manterranno il loro valore.",
+      "source": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261214~b573aaf2f2.en.html"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Che cosa succederà alle banconote in euro che hai nel portafoglio?",
+        "options": [
+          "Manterranno il valore e circoleranno accanto alle nuove",
+          "Scadranno appena usciranno le nuove",
+          "Andranno cambiate subito in banca"
+        ],
+        "why": "Le serie precedenti non perdono valore. Le nuove banconote arriveranno solo tra qualche anno."
+      }
+    ]
+  },
+  {
+    "id": "news-mrna-flu-vaccine",
+    "date": "2026-12-10",
+    "lesson": {
+      "title": "Un vaccino a mRNA contro l’influenza va verso l’ok UE",
+      "body": "Il comitato dell’Agenzia europea per i medicinali consiglia di autorizzare mFlusiva, per chi ha almeno 50 anni. Usa l’RNA messaggero, le «istruzioni» con cui le cellule producono un pezzo del virus e imparano a riconoscerlo. In uno studio ha protetto meglio di un vaccino tradizionale. La decisione spetta alla Commissione europea.",
+      "source": "https://www.ema.europa.eu/en/medicines/human/EPAR/mflusiva"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "A che punto è questo vaccino dopo il parere del comitato?",
+        "options": [
+          "Consigliato, ma manca il sì della Commissione europea",
+          "È già autorizzato per persone di ogni età",
+          "È stato bocciato perché meno efficace"
+        ],
+        "why": "Il parere positivo è un passo verso l’autorizzazione, che viene concessa dalla Commissione. Riguarda chi ha almeno 50 anni."
+      }
+    ]
+  },
+  {
+    "id": "news-enlicitide-pill",
+    "date": "2026-12-10",
+    "lesson": {
+      "title": "Colesterolo: arriva in Europa il parere su una nuova pillola",
+      "body": "Il comitato dell’Agenzia europea per i medicinali consiglia di autorizzare enlicitide, compresse che bloccano PCSK9, una proteina che ostacola l’eliminazione del colesterolo «cattivo» dal sangue. Negli studi lo ha abbassato rispetto a un placebo. Si affianca alla dieta; l’ultima parola spetta alla Commissione europea.",
+      "source": "https://www.ema.europa.eu/en/medicines/human/EPAR/lipfendra"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Che cosa hanno mostrato gli studi citati dall’Agenzia su questa pillola?",
+        "options": [
+          "Abbassa il colesterolo «cattivo» più di un placebo",
+          "Rende inutile la dieta",
+          "Rende superflua ogni altra cura per il colesterolo"
+        ],
+        "why": "Il beneficio indicato è la riduzione del colesterolo LDL dopo 52 settimane. Il farmaco è pensato in aggiunta alla dieta."
       }
     ]
   },
@@ -152,6 +351,27 @@
         "prompt": "Cosa si può scrivere in Go in Next.js 16.5?",
         "options": ["Gli endpoint", "I componenti React", "Gli stili", "I test"],
         "why": "Le pagine restano in JavaScript o TypeScript. Go serve per i route handler."
+      }
+    ]
+  },
+  {
+    "id": "news-wellbeing-ai-use",
+    "date": "2026-12-02",
+    "lesson": {
+      "title": "IA e benessere: conta più come la usi che quanto",
+      "body": "Anthropic ha studiato circa 2.000 utenti del suo Claude. Il tempo passato in chat non mostrava quasi alcun legame con il benessere; chi usava l’IA in modo intenzionale, non per abitudine, stava in media meglio. È un’osservazione fatta dall’azienda stessa: non dimostra che un modo d’uso causi il benessere.",
+      "source": "https://www.anthropic.com/research/wellbeing-ai-use"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Chi usa l’IA in modo più intenzionale sta meglio. Che cosa si può concludere?",
+        "options": [
+          "Le due cose vanno insieme, ma non si sa quale causi l’altra",
+          "È dimostrato che l’uso intenzionale rende più felici",
+          "È dimostrato che basta usare meno l’IA"
+        ],
+        "why": "Lo studio osserva un legame senza provare una causa: anche chi sta già bene potrebbe usare l’IA in modo diverso."
       }
     ]
   },
