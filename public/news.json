@@ -137,7 +137,7 @@
     "id": "news-python-3-15",
     "date": "2026-10-09",
     "lesson": {
-      "title": "Python 3.15 importa solo quando serve",
+      "title": "Python 3.15 importa quando serve",
       "body": "La nuova parola chiave «lazy» davanti a un import rimanda il caricamento del modulo al primo uso, così i programmi partono prima. Funziona solo a livello di modulo, non dentro le funzioni.",
       "source": "https://docs.python.org/3.15/whatsnew/3.15.html"
     },
