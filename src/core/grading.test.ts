@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import type { EstimateExercise, OrderExercise } from '../content/types';
+import type { EstimateExercise, OrderExercise, WriteExercise } from '../content/types';
 import { createProblem } from './arithmetic';
-import { gradeEstimate, isOrderCorrect, pointsFor } from './grading';
+import { gradeEstimate, gradeWriting, isOrderCorrect, pointsFor } from './grading';
 import { seededRng } from './random';
 
 describe('isOrderCorrect', () => {
@@ -20,6 +20,31 @@ describe('isOrderCorrect', () => {
 
   it('keeps accents significant', () => {
     expect(isOrderCorrect(exercise, ['Ainda', 'nao', 'comi'])).toBe(false);
+  });
+});
+
+describe('gradeWriting', () => {
+  const writing = (answer: string): WriteExercise => ({
+    type: 'write',
+    prompt: '',
+    text: '___',
+    answer,
+    why: '',
+  });
+
+  it('ignores capitals, spaces and hyphens', () => {
+    expect(gradeWriting(writing('guarda-chuva'), ' Guarda chuva ')).toBe('exact');
+  });
+
+  it('forgives missing accents, but tells them apart from the exact word', () => {
+    expect(gradeWriting(writing('avó'), 'avó')).toBe('exact');
+    expect(gradeWriting(writing('avó'), 'avo')).toBe('accents');
+    expect(gradeWriting(writing('maçã'), 'maca')).toBe('accents');
+  });
+
+  it('refuses another word or an empty answer', () => {
+    expect(gradeWriting(writing('casa'), 'caso')).toBe('wrong');
+    expect(gradeWriting(writing('casa'), '')).toBe('wrong');
   });
 });
 

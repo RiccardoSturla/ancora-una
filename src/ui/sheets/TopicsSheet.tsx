@@ -1,6 +1,6 @@
 import { topics } from '../../content';
 import type { Topic } from '../../content/types';
-import { conceptsOf } from '../../core/feed';
+import { conceptsOf, topicWeight } from '../../core/feed';
 import { isRemembered, lastOpenUnit } from '../../core/path';
 import { conceptProgress, type TopicSettings, updateTopic } from '../../core/progress';
 import { commit, progress } from '../../state/progress';
@@ -48,7 +48,7 @@ function TopicRow({ topic }: { topic: Topic }) {
           {WEIGHTS.map(({ label, value }) => (
             <Chip
               key={value}
-              pressed={(settings.weight ?? 1) === value}
+              pressed={topicWeight(topic, progress.value) === value}
               onClick={() => change({ weight: value })}
             >
               {label}

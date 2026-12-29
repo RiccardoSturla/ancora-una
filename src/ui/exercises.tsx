@@ -1,5 +1,5 @@
 import type { JSX } from 'preact';
-import { useMemo, useState } from 'preact/hooks';
+import { useMemo, useRef, useState } from 'preact/hooks';
 import type {
   ChoiceExercise,
   EstimateExercise,
@@ -7,8 +7,9 @@ import type {
   GapExercise,
   MistakeExercise,
   OrderExercise,
+  WriteExercise,
 } from '../content/types';
-import { gradeEstimate, isOrderCorrect } from '../core/grading';
+import { gradeEstimate, gradeWriting, isOrderCorrect, type WriteGrade } from '../core/grading';
 import { shuffle } from '../core/random';
 import { formatNumber } from './format';
 
@@ -22,9 +23,15 @@ interface ExerciseProps<T extends Exercise> {
   onAnswer: (outcome: Outcome) => void;
 }
 
+const WRONG_OPTIONS = 3;
+
+function drawOptions([correct = '', ...wrong]: readonly string[]): string[] {
+  return shuffle([correct, ...shuffle(wrong).slice(0, WRONG_OPTIONS)]);
+}
+
 function Options({ options, onPick }: { options: readonly string[]; onPick: (option: string) => void }) {
   const [picked, setPicked] = useState<string>();
-  const shuffled = useMemo(() => shuffle(options), [options]);
+  const shuffled = useMemo(() => drawOptions(options), [options]);
   const correct = options[0];
   const state = (option: string) => {
     if (picked === undefined) return '';
@@ -54,6 +61,7 @@ function Options({ options, onPick }: { options: readonly string[]; onPick: (opt
 function Choice({ exercise, onAnswer }: ExerciseProps<ChoiceExercise>) {
   return (
     <>
+      {exercise.passage && <p class="passage">{exercise.passage}</p>}
       <h2>{exercise.prompt}</h2>
       <Options
         options={exercise.options}
@@ -223,6 +231,63 @@ function Estimate({ exercise, onAnswer }: ExerciseProps<EstimateExercise>) {
   );
 }
 
+function Write({ exercise, onAnswer }: ExerciseProps<WriteExercise>) {
+  const input = useRef<HTMLInputElement>(null);
+  const [text, setText] = useState('');
+  const [grade, setGrade] = useState<WriteGrade>();
+  const answered = grade !== undefined;
+  const [before, after] = exercise.text.split('___');
+
+  const submit = (value: string) => {
+    const result = gradeWriting(exercise, value);
+    // Closes the on-screen keyboard, which would cover the explanation.
+    input.current?.blur();
+    setGrade(result);
+    onAnswer({ correct: result !== 'wrong', exact: result === 'exact' });
+  };
+
+  return (
+    <form
+      class="write"
+      onSubmit={(event) => {
+        event.preventDefault();
+        if (text.trim() && !answered) submit(text);
+      }}
+    >
+      <p class="prompt">{exercise.prompt}</p>
+      <h2>
+        {before}
+        <span class={answered ? 'gap gap-filled' : 'gap'}>{answered ? exercise.answer : ''}</span>
+        {after}
+      </h2>
+      <input
+        ref={input}
+        type="text"
+        class={answered ? (grade === 'wrong' ? 'wrong' : 'right') : ''}
+        aria-label="La parola che manca"
+        placeholder={`${exercise.answer.charAt(0)}…`}
+        autocomplete="off"
+        autocapitalize="none"
+        spellcheck={false}
+        enterkeyhint="done"
+        value={text}
+        disabled={answered}
+        onInput={(event) => setText(event.currentTarget.value)}
+      />
+      {!answered && (
+        <div class="write-buttons">
+          <button type="button" class="outline" onClick={() => submit('')}>
+            Non lo so
+          </button>
+          <button type="submit" class="primary" disabled={!text.trim()}>
+            Controlla
+          </button>
+        </div>
+      )}
+    </form>
+  );
+}
+
 export function ExerciseView({ exercise, onAnswer }: ExerciseProps<Exercise>): JSX.Element {
   switch (exercise.type) {
     case 'choice':
@@ -235,5 +300,7 @@ export function ExerciseView({ exercise, onAnswer }: ExerciseProps<Exercise>): J
       return <Mistake exercise={exercise} onAnswer={onAnswer} />;
     case 'estimate':
       return <Estimate exercise={exercise} onAnswer={onAnswer} />;
+    case 'write':
+      return <Write exercise={exercise} onAnswer={onAnswer} />;
   }
 }

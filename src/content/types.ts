@@ -7,9 +7,14 @@ interface ExerciseBase {
   say?: string;
 }
 
-/** Pick one option. The first option is the correct one: the UI shuffles them. */
+/**
+ * Pick one option. The first option is the correct one: the UI shuffles them, and draws three
+ * wrong ones when there are more.
+ */
 export interface ChoiceExercise extends ExerciseBase {
   type: 'choice';
+  /** A text to read before answering. */
+  passage?: string;
   prompt: string;
   options: readonly [correct: string, ...wrong: string[]];
 }
@@ -55,11 +60,25 @@ export interface EstimateExercise extends ExerciseBase {
   unit: string;
 }
 
-export type Exercise = ChoiceExercise | GapExercise | OrderExercise | MistakeExercise | EstimateExercise;
+/** Type the word missing from a sentence. Accents are forgiven, but shown in the solution. */
+export interface WriteExercise extends ExerciseBase {
+  type: 'write';
+  /** What the sentence means, or any other hint needed to solve it. */
+  prompt: string;
+  text: string;
+  answer: string;
+}
+
+export type Exercise =
+  ChoiceExercise | GapExercise | OrderExercise | MistakeExercise | EstimateExercise | WriteExercise;
 
 export interface Lesson {
   title: string;
   body: string;
+  /** A sentence that shows the word in use. */
+  example?: { text: string; meaning: string };
+  /** Rows of a small table, such as the forms of a verb. */
+  table?: readonly (readonly [label: string, value: string])[];
   say?: string;
   source?: string;
 }
@@ -72,6 +91,8 @@ export interface Concept {
   lesson?: Lesson;
   /** From the easiest to the hardest. */
   exercises: readonly [Exercise, ...Exercise[]];
+  /** How many of the hardest exercises take turns once all have been solved. Two by default. */
+  rotation?: number;
   /** A different explanation, shown after a wrong answer. */
   hint?: string;
   /** ISO date of the event. Only for news, which expire. */
@@ -83,6 +104,8 @@ export interface Unit {
   title: string;
   /** What you can do once you finish the unit. */
   goal: string;
+  /** Heading shown above the first unit of each level. */
+  level?: string;
   concepts: readonly Concept[];
 }
 
@@ -97,6 +120,8 @@ interface TopicBase {
   art: ArtName;
   /** BCP 47 language of the `say` sentences. */
   speech?: string;
+  /** Share of the new cards, relative to the other topics, until the user changes it. */
+  weight?: number;
   /** Mixes timed mental arithmetic with the concepts. */
   sprint?: boolean;
 }

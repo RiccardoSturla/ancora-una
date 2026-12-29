@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'preact/hooks';
 import { getConcept, getTopic } from '../content';
-import { type FeedItem, markRead } from '../state/session';
+import { type FeedItem, markRead, skipKnown } from '../state/session';
 import { CardFrame } from './CardFrame';
 import { ConceptActions } from './ConceptActions';
 import { formatDate } from './format';
+import { scrollToNext } from './scroll';
 
 /** Shorter stays count as scrolling past. */
 const READ_MS = 3500;
@@ -12,6 +13,7 @@ export function LessonCard({ item, active }: { item: FeedItem & { kind: 'lesson'
   const topic = getTopic(item.topicId);
   const concept = getConcept(item.conceptId);
   const [read, setRead] = useState(false);
+  const [known, setKnown] = useState(false);
 
   useEffect(() => {
     if (!active || read) return;
@@ -39,7 +41,37 @@ export function LessonCard({ item, active }: { item: FeedItem & { kind: 'lesson'
         {date && <time dateTime={date}>{formatDate(date)}</time>}
       </p>
       <h2>{lesson.title}</h2>
-      <p>{lesson.body}</p>
+      <p class="lesson-body">{lesson.body}</p>
+      {lesson.example && (
+        <p class="example">
+          <strong>{lesson.example.text}</strong>
+          {lesson.example.meaning}
+        </p>
+      )}
+      {lesson.table && (
+        <dl class="forms">
+          {lesson.table.map(([label, value]) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      {topic.mode === 'path' && !known && (
+        <button
+          type="button"
+          class="outline"
+          onClick={() => {
+            setRead(true);
+            setKnown(true);
+            skipKnown(item);
+            scrollToNext();
+          }}
+        >
+          Lo so già
+        </button>
+      )}
       {lesson.source && (
         <a href={lesson.source} target="_blank" rel="noopener noreferrer">
           Leggi la fonte

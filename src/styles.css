@@ -227,6 +227,11 @@ button {
   flex-basis: 0;
 }
 
+.card-dense .card-art {
+  flex-basis: 0;
+  min-height: 72px;
+}
+
 .card-art svg,
 .topic-art svg {
   position: absolute;
@@ -430,6 +435,85 @@ input[type="range"] {
 .hint {
   padding-top: 6px;
   border-top: 1px solid #ddd8d0;
+}
+
+.write {
+  display: grid;
+  gap: 12px;
+}
+
+.write input {
+  width: 100%;
+  min-height: 54px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 14px;
+  color: var(--black);
+  background: var(--white);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.write input.right,
+.write input.wrong {
+  color: var(--white);
+  background: var(--right);
+  opacity: 1;
+}
+
+.write input.wrong {
+  background: var(--wrong);
+}
+
+.write-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.passage,
+.lesson-body {
+  white-space: pre-line;
+}
+
+.passage {
+  padding: 10px 14px;
+  border-left: 4px solid currentColor;
+}
+
+.card-dense .passage {
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.example {
+  display: grid;
+  gap: 2px;
+  padding-left: 14px;
+  border-left: 4px solid currentColor;
+}
+
+.example strong {
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.forms {
+  display: grid;
+  gap: 2px;
+}
+
+.forms div {
+  display: grid;
+  grid-template-columns: 6em minmax(0, 1fr);
+  align-items: baseline;
+}
+
+.forms dd {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.25;
 }
 
 /* Mental arithmetic */
@@ -639,6 +723,12 @@ input[type="range"] {
 .path {
   display: grid;
   gap: 4px;
+}
+
+.level {
+  margin-top: 10px;
+  font-size: 22px;
+  font-weight: 800;
 }
 
 .unit {

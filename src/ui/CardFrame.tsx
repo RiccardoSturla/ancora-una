@@ -13,6 +13,8 @@ interface CardFrameProps {
   exercise?: boolean;
   /** Hides the picture to leave room for the explanation. */
   collapsed?: boolean;
+  /** Leaves almost no picture: there is a text to read. */
+  dense?: boolean;
   /** The card is done: the arrow invites to go on. */
   done?: boolean;
   actions?: ComponentChildren;
@@ -20,8 +22,14 @@ interface CardFrameProps {
 }
 
 export function CardFrame(props: CardFrameProps) {
-  const { color, ink, picture, seed, label, exercise, collapsed, done, actions, children } = props;
-  const classes = ['card', exercise && 'card-exercise', collapsed && 'card-collapsed', done && 'card-done'];
+  const { color, ink, picture, seed, label, exercise, collapsed, dense, done, actions, children } = props;
+  const classes = [
+    'card',
+    exercise && 'card-exercise',
+    collapsed && 'card-collapsed',
+    dense && 'card-dense',
+    done && 'card-done',
+  ];
   return (
     <article
       class={classes.filter(Boolean).join(' ')}

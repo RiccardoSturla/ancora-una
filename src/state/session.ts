@@ -2,11 +2,12 @@ import { signal } from '@preact/signals';
 import { getConcept, getTopic, topics } from '../content';
 import { type FeedCard, nextCard } from '../core/feed';
 import { pointsFor } from '../core/grading';
-import { lastOpenUnit } from '../core/path';
+import { lastOpenUnit, markKnown } from '../core/path';
 import {
   addCorrectAnswer,
   addSeconds,
   conceptProgress,
+  type Progress,
   recordAnswer,
   recordSprintRun,
   today,
@@ -69,6 +70,22 @@ export function markRead(item: FeedItem & { kind: 'lesson' }): void {
   learned.value = [...learned.value, getConcept(item.conceptId).lesson?.title ?? ''];
 }
 
+/** Moves on from a lesson the user already knows. */
+export function skipKnown(item: FeedItem & { kind: 'lesson' }): void {
+  settled.add(item.key);
+  commitInPath(item.topicId, markKnown(progress.value, item.conceptId, Date.now()));
+  refreshUpcoming();
+}
+
+/** Saves the progress and announces the unit it opens, if any. */
+function commitInPath(topicId: string, next: Progress): void {
+  const topic = getTopic(topicId);
+  const openBefore = topic.mode === 'path' ? lastOpenUnit(progress.value, topic) : 0;
+  commit(next);
+  const open = topic.mode === 'path' ? lastOpenUnit(next, topic) : 0;
+  if (open > openBefore) interludes.push({ kind: 'unit-opened', topicId, unitIndex: open });
+}
+
 function celebrate(correct: boolean, points: number, goalWasMet: boolean): void {
   playAnswerSound(correct, combo.value);
   vibrate(correct);
@@ -84,20 +101,13 @@ function raiseCombo(): void {
 
 export function answer(item: FeedItem & { kind: 'exercise' }, correct: boolean, exact = false): void {
   settled.add(item.key);
-  const topic = getTopic(item.topicId);
   const now = Date.now();
   const goalWasMet = today(progress.value, now).goalMet;
-  const openBefore = topic.mode === 'path' ? lastOpenUnit(progress.value, topic) : 0;
 
   if (correct) raiseCombo();
   else combo.value = 0;
   const points = correct ? pointsFor(combo.value, { golden: item.golden, exact }) : 0;
-  commit(recordAnswer(progress.value, item.conceptId, { correct, points }, now));
-
-  if (topic.mode === 'path') {
-    const open = lastOpenUnit(progress.value, topic);
-    if (open > openBefore) interludes.push({ kind: 'unit-opened', topicId: topic.id, unitIndex: open });
-  }
+  commitInPath(item.topicId, recordAnswer(progress.value, item.conceptId, { correct, points }, now));
   celebrate(correct, points, goalWasMet);
 }
 

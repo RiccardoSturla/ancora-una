@@ -1,3 +1,4 @@
+import { Fragment } from 'preact';
 import { getTopic } from '../../content';
 import { isPassed, lastOpenUnit, rememberedCount } from '../../core/path';
 import { updateTopic } from '../../core/progress';
@@ -29,24 +30,23 @@ export function PathSheet({ topicId }: { topicId: string }) {
           const reachable = index >= start && index <= open;
           const status = isPassed(progress.value, unit) ? 'done' : reachable ? 'open' : 'locked';
           return (
-            <li
-              key={unit.id}
-              class={`unit unit-${status}`}
-              aria-current={index === open ? 'step' : undefined}
-            >
-              <span class="unit-number">{index + 1}</span>
-              <div>
-                <strong>{unit.title}</strong>
-                <p>{unit.goal}</p>
-                <progress value={remembered} max={unit.concepts.length} aria-label="Concetti ricordati" />
-                <small>
-                  {remembered} su {unit.concepts.length}
-                </small>
-                {!reachable && status !== 'done' && (
-                  <Chip onClick={() => startFrom(index)}>Inizia da qui</Chip>
-                )}
-              </div>
-            </li>
+            <Fragment key={unit.id}>
+              {unit.level && <li class="level">{unit.level}</li>}
+              <li class={`unit unit-${status}`} aria-current={index === open ? 'step' : undefined}>
+                <span class="unit-number">{index + 1}</span>
+                <div>
+                  <strong>{unit.title}</strong>
+                  <p>{unit.goal}</p>
+                  <progress value={remembered} max={unit.concepts.length} aria-label="Concetti ricordati" />
+                  <small>
+                    {remembered} su {unit.concepts.length}
+                  </small>
+                  {!reachable && status !== 'done' && (
+                    <Chip onClick={() => startFrom(index)}>Inizia da qui</Chip>
+                  )}
+                </div>
+              </li>
+            </Fragment>
           );
         })}
       </ol>

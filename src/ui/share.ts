@@ -2,7 +2,9 @@ import type { Concept } from '../content/types';
 import { showToast } from '../state/feedback';
 
 function questionAbout({ lesson, exercises: [exercise] }: Concept): string {
-  const card = lesson ? `${lesson.title}\n${lesson.body}` : `${exercise.prompt}\n${exercise.why}`;
+  const card = lesson
+    ? `${lesson.title}\n${lesson.body}\n${lesson.example?.text ?? ''}`.trim()
+    : `${exercise.prompt}\n${exercise.why}`;
   return `Spiegami meglio questa cosa, con un esempio concreto:\n\n${card}`;
 }
 

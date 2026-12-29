@@ -1,4 +1,4 @@
-import type { EstimateExercise, OrderExercise } from '../content/types';
+import type { EstimateExercise, OrderExercise, WriteExercise } from '../content/types';
 
 const normalize = (sentence: string): string =>
   sentence
@@ -10,6 +10,16 @@ const normalize = (sentence: string): string =>
 export function isOrderCorrect({ answer, accept = [] }: OrderExercise, words: readonly string[]): boolean {
   const sentence = normalize(words.join(' '));
   return [answer, ...accept].some((valid) => normalize(valid) === sentence);
+}
+
+export type WriteGrade = 'exact' | 'accents' | 'wrong';
+
+/** Accents are hard to type on a foreign keyboard, so missing ones are not a mistake. */
+export function gradeWriting({ answer }: WriteExercise, text: string): WriteGrade {
+  const words = (value: string) => normalize(value.replace(/-/g, ' '));
+  const bare = (value: string) => words(value).normalize('NFD').replace(/\p{M}/gu, '');
+  if (words(text) === words(answer)) return 'exact';
+  return bare(text) === bare(answer) ? 'accents' : 'wrong';
 }
 
 export type EstimateGrade = 'exact' | 'close' | 'far';

@@ -1,5 +1,6 @@
 import type { PathTopic, Unit } from '../content/types';
-import { conceptProgress, type Progress } from './progress';
+import { reviewCard } from './memory';
+import { conceptProgress, type Progress, updateConcept } from './progress';
 
 /** Right answers in a row after which a concept counts as remembered. */
 const REMEMBERED_STREAK = 2;
@@ -8,6 +9,15 @@ const PASS_SHARE = 0.8;
 
 export const isRemembered = (progress: Progress, conceptId: string): boolean =>
   conceptProgress(progress, conceptId).streak >= REMEMBERED_STREAK;
+
+/** Skips the lesson of a concept the user already knows. A review checks it after some days. */
+export function markKnown(progress: Progress, conceptId: string, now: number): Progress {
+  return updateConcept(progress, conceptId, {
+    introducedAt: now,
+    card: reviewCard(undefined, 'known', now),
+    streak: REMEMBERED_STREAK,
+  });
+}
 
 export function rememberedCount(progress: Progress, unit: Unit): number {
   return unit.concepts.filter(({ id }) => isRemembered(progress, id)).length;

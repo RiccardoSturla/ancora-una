@@ -111,7 +111,7 @@ export function recordAnswer(
   const concept = conceptProgress(progress, conceptId);
   const next = updateConcept(progress, conceptId, {
     introducedAt: concept.introducedAt ?? now,
-    card: reviewCard(concept.card, answer.correct, now),
+    card: reviewCard(concept.card, answer.correct ? 'right' : 'wrong', now),
     streak: answer.correct ? concept.streak + 1 : 0,
   });
   return answer.correct

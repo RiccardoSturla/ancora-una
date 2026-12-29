@@ -75,11 +75,14 @@ export function availableConcepts(topic: Topic, progress: Progress, now: number)
 const newestFirst = (topic: NewsTopic): readonly Concept[] =>
   topic.concepts.toSorted((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
 
-/** Starts easy, gets harder with every right answer in a row, then alternates the two hardest. */
-export function exerciseIndex(concept: Concept, streak: number): number {
-  const hardest = concept.exercises.length - 1;
-  return streak <= hardest ? streak : Math.max(0, hardest - ((streak - hardest) % 2));
+/** Starts easy, gets harder with every right answer in a row, then rotates among the hardest. */
+export function exerciseIndex({ exercises, rotation = 2 }: Concept, streak: number): number {
+  const hardest = exercises.length - 1;
+  return streak <= hardest ? streak : Math.max(0, hardest - ((streak - hardest) % rotation));
 }
+
+export const topicWeight = (topic: Topic, progress: Progress): number =>
+  progress.topics[topic.id]?.weight ?? topic.weight ?? 1;
 
 /** Decides the next card. It never comes up empty: when all is learned, it brings forward the next review. */
 export function nextCard({ topics, progress, history, now, rng }: FeedContext): FeedCard {
@@ -132,7 +135,7 @@ export function nextCard({ topics, progress, history, now, rng }: FeedContext): 
   const others = candidates.filter(({ id }) => id !== lastTopic);
   const topic = pickWeighted(
     others.length ? others : candidates,
-    ({ id }) => progress.topics[id]?.weight ?? 1,
+    (candidate) => topicWeight(candidate, progress),
     rng,
   );
   if (topic) {

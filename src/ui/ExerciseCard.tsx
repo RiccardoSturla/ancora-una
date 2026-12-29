@@ -39,6 +39,7 @@ export function ExerciseCard({ item }: { item: FeedItem & { kind: 'exercise' } }
       label={exercise.prompt}
       exercise
       collapsed={outcome !== undefined}
+      dense={exercise.type === 'choice' && exercise.passage !== undefined}
       done={outcome !== undefined}
       actions={
         <ConceptActions
