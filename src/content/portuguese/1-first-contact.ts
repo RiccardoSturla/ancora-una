@@ -1,10 +1,11 @@
-import type { Unit } from '../types';
+import { buildUnit, reading, verbTable } from './build';
 
-export const firstContact: Unit = {
+export const firstContact = buildUnit({
   id: 'pt-first-contact',
   title: 'Primi contatti',
   goal: 'Salutare, ringraziare, scusarti e presentarti',
-  concepts: [
+  level: 'A1: le basi',
+  lessons: [
     {
       id: 'pt-greetings',
       lesson: {
@@ -270,5 +271,80 @@ export const firstContact: Unit = {
         },
       ],
     },
+    verbTable(
+      'ser',
+      'essere',
+      'presente',
+      'sou és é somos são',
+      'È quello che sei: nome, origine, professione. «Você», il lei, usa la forma di «ele».',
+    ),
   ],
-};
+  words: `
+olá | ciao (quando arrivi) | [Olá], eu sou a Marta! | Ciao, io sono Marta!
+sim | sì | [Sim], falo italiano. | Sì, parlo italiano.
+não | no, non | [Não], não sou espanhol. | No, non sono spagnolo.
+eu | io | [Eu] sou de Roma. | Io sono di Roma.
+tu | tu | E [tu], de onde és? | E tu, di dove sei?
+ele | lui | [Ele] é meu amigo. | Lui è mio amico.
+ela | lei | [Ela] é minha amiga. | Lei è mia amica.
+nós | noi | [Nós] somos italianos. | Noi siamo italiani.
+eles | loro | [Eles] são do Porto. | Loro sono di Porto.
+o nome | il nome | O meu [nome] é Sara. | Il mio nome è Sara.
+o apelido | il cognome | Qual é o seu [apelido]? | Qual è il suo cognome? | Il soprannome invece è «alcunha».
+o senhor | il signore | O [senhor] Silva está? | C’è il signor Silva?
+a senhora | la signora | Bom dia, [senhora] Costa. | Buongiorno, signora Costa.
+o homem | l’uomo | O [homem] fala inglês. | L’uomo parla inglese.
+a mulher | la donna, la moglie | Aquela [mulher] é portuguesa. | Quella donna è portoghese.
+o rapaz | il ragazzo | O [rapaz] chama-se Tiago. | Il ragazzo si chiama Tiago.
+a rapariga | la ragazza | A [rapariga] é de Coimbra. | La ragazza è di Coimbra. | Normale in Portogallo, ma offensivo in Brasile: là si dice «moça».
+a criança | il bambino, la bambina | A [criança] tem três anos. | Il bambino ha tre anni. | Sempre femminile, anche per un maschio.
+o amigo | l’amico | O Rui é um bom [amigo]. | Rui è un buon amico.
+a amiga | l’amica | A minha [amiga] mora aqui. | La mia amica abita qui.
+as pessoas | le persone, la gente | As [pessoas] aqui são simpáticas. = As pessoas são simpáticas aqui. | La gente qui è simpatica.
+o país | il paese (nazione) | Portugal é um [país] pequeno. | Il Portogallo è un paese piccolo.
+a cidade | la città | Lisboa é uma [cidade] bonita. | Lisbona è una bella città.
+Portugal | il Portogallo | Moro em [Portugal]. | Abito in Portogallo. | Senza articolo: «em Portugal», «de Portugal».
+a Itália | l’Italia | Sou de [Itália]. | Vengo dall’Italia.
+o Brasil | il Brasile | O [Brasil] é muito grande. | Il Brasile è molto grande.
+a Espanha | la Spagna | A [Espanha] fica ao lado. | La Spagna è lì accanto.
+português | portoghese | Estudo [português] todos os dias. | Studio portoghese tutti i giorni.
+italiano | italiano | O meu pai é [italiano]. | Mio padre è italiano.
+inglês | inglese | Fala [inglês]? | Parla inglese?
+espanhol | spagnolo | O vinho é [espanhol]. | Il vino è spagnolo.
+a língua | la lingua | O português é uma [língua] difícil? | Il portoghese è una lingua difficile?
+falar | parlare | Queria [falar] com a Ana. | Vorrei parlare con Ana.
+morar | abitare | Queria [morar] em Lisboa. | Vorrei abitare a Lisbona.
+aqui | qui | A Marta não está [aqui]. | Marta non è qui.
+ali | là, lì | O hotel é [ali]. | L’hotel è là.
+muito | molto | É [muito] simpático. | È molto simpatico.
+um pouco | un po’ | Falo [um pouco] de português. | Parlo un po’ di portoghese.
+devagar | piano, lentamente | Pode falar mais [devagar]? | Può parlare più lentamente?
+bem | bene | Estou [bem], obrigado. | Sto bene, grazie.
+mal | male | Falo muito [mal] francês. | Parlo molto male francese.
+também | anche | Eu [também] sou italiano. = Eu sou também italiano. | Anch’io sono italiano. | La m finale non si legge: la e diventa nasale.
+prazer | piacere (presentandosi) | Sou o Luca, muito [prazer]! | Sono Luca, molto piacere!
+bem-vindo | benvenuto | [Bem-vindo] a Portugal! | Benvenuto in Portogallo!
+boa viagem | buon viaggio | [Boa viagem] e até breve! | Buon viaggio e a presto!
+vocês | voi | [Vocês] são italianos? | Voi siete italiani?
+`,
+  readings: [
+    reading(
+      'pt-read-first-contact',
+      'In un bar di Coimbra',
+      '— Olá! Sou a Marta. E tu, como te chamas?\n— Chamo-me Luca. Sou italiano, de Roma.\n— Falas muito bem português!\n— Obrigado, mas só falo um pouco.',
+      'Marta si presenta, Luca dice da dove viene e quanto parla la lingua.',
+      [
+        {
+          prompt: 'Di dove è Luca?',
+          options: ['Di Roma', 'Di Coimbra', 'Di Milano', 'Di Porto'],
+          why: '«Sou italiano, de Roma.»',
+        },
+        {
+          prompt: 'Quanto portoghese parla Luca, secondo lui?',
+          options: ['Solo un po’', 'Molto bene', 'Per niente', 'Meglio dell’italiano'],
+          why: '«Só falo um pouco»: parlo solo un po’. È Marta a dire che parla molto bene.',
+        },
+      ],
+    ),
+  ],
+});

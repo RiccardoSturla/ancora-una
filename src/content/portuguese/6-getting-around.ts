@@ -1,10 +1,10 @@
-import type { Unit } from '../types';
+import { buildUnit, reading, verbTable } from './build';
 
-export const gettingAround: Unit = {
+export const gettingAround = buildUnit({
   id: 'pt-getting-around',
   title: 'In giro',
   goal: 'Chiedere la strada e prendere i mezzi giusti',
-  concepts: [
+  lessons: [
     {
       id: 'pt-where-is',
       lesson: {
@@ -204,5 +204,84 @@ export const gettingAround: Unit = {
         },
       ],
     },
+    verbTable(
+      'ir',
+      'andare',
+      'presente',
+      'vou vais vai vamos vão',
+      'Con un infinito forma il futuro: «vou comer», mangerò.',
+    ),
   ],
-};
+  words: `
+a estação | la stazione | A [estação] fica no centro. | La stazione è in centro.
+o comboio | il treno | O [comboio] parte às nove. | Il treno parte alle nove.
+o autocarro | l’autobus | O [autocarro] está atrasado. | L’autobus è in ritardo.
+o metro | la metropolitana | Vou de [metro] para o trabalho. | Vado al lavoro in metropolitana. | Anche il metro da misurare è «metro».
+o elétrico | il tram | O [elétrico] está cheio de turistas. | Il tram è pieno di turisti.
+o avião | l’aereo | O [avião] chega às dez. | L’aereo arriva alle dieci. | Plurale: «aviões».
+o barco | la barca, il traghetto | O [barco] para Cacilhas é barato. | Il traghetto per Cacilhas costa poco.
+a bicicleta | la bicicletta | Tenho uma [bicicleta] azul. | Ho una bicicletta blu.
+o táxi | il taxi | Vamos chamar um [táxi]? | Chiamiamo un taxi?
+o aeroporto | l’aeroporto | O [aeroporto] é perto da cidade. | L’aeroporto è vicino alla città.
+a paragem | la fermata | Onde é a [paragem] do autocarro? | Dov’è la fermata dell’autobus?
+o bilhete | il biglietto | Já compraste o [bilhete]? | Hai già comprato il biglietto?
+a linha | la linea, il binario | O comboio sai da [linha] três. | Il treno parte dal binario tre.
+a entrada | l’ingresso | A [entrada] do museu é grátis. | L’ingresso del museo è gratis.
+a saída | l’uscita | A [saída] é à esquerda. | L’uscita è a sinistra.
+a praça | la piazza | A feira é na [praça]. | Il mercatino è in piazza.
+a avenida | il viale | A loja fica nesta [avenida]. | Il negozio è in questo viale.
+a ponte | il ponte | A [ponte] é muito alta. | Il ponte è molto alto. | Femminile, al contrario dell’italiano.
+a esquina | l’angolo della strada | A farmácia é na [esquina]. | La farmacia è all’angolo.
+o centro | il centro | O hotel fica no [centro]. | L’hotel è in centro.
+o bairro | il quartiere | Alfama é um [bairro] antigo. | Alfama è un quartiere antico.
+o mapa | la mappa | Tem um [mapa] da cidade? | Ha una mappa della città? | Maschile, anche se finisce in a.
+o museu | il museo | O [museu] abre às dez. | Il museo apre alle dieci.
+a igreja | la chiesa | Esta [igreja] é muito antiga. | Questa chiesa è molto antica.
+o castelo | il castello | O [castelo] tem uma vista bonita. | Il castello ha una bella vista.
+o mercado | il mercato | O [mercado] fecha à uma. | Il mercato chiude all’una.
+o jardim | il giardino | As crianças brincam no [jardim]. | I bambini giocano in giardino. | Plurale: «jardins».
+perto | vicino | A praia é [perto] do hotel. | La spiaggia è vicina all’hotel.
+longe | lontano | A escola é [longe] de casa. | La scuola è lontana da casa.
+à direita | a destra | O banco fica [à direita]. | La banca è a destra.
+à esquerda | a sinistra | Depois vire [à esquerda]. | Poi giri a sinistra.
+em frente | dritto, di fronte | Vá sempre [em frente]. | Vada sempre dritto.
+ao lado | accanto | Há um café mesmo [ao lado]. | C’è un bar proprio accanto.
+atrás | dietro | O jardim fica [atrás] da igreja. | Il giardino è dietro la chiesa.
+entre | tra | A loja é [entre] o banco e o café. | Il negozio è tra la banca e il bar.
+até | fino a | Este autocarro vai [até] à praia. | Questo autobus va fino alla spiaggia.
+chegar | arrivare | O comboio vai [chegar] tarde. | Il treno arriverà tardi.
+partir | partire | O avião vai [partir] agora. = O avião vai agora partir. | L’aereo sta per partire.
+apanhar | prendere (un mezzo) | Vou [apanhar] o autocarro. | Vado a prendere l’autobus.
+virar | girare, svoltare | Tem de [virar] na próxima rua. | Deve girare alla prossima via.
+seguir | proseguire, seguire | Pode [seguir] por esta rua. | Può proseguire per questa via.
+parar | fermarsi | O autocarro vai [parar] aqui. | L’autobus si fermerà qui.
+atravessar | attraversare | Temos de [atravessar] a ponte. | Dobbiamo attraversare il ponte.
+andar | camminare | Gosto de [andar] a pé. | Mi piace camminare. | Con un mezzo: «andar de bicicleta», andare in bici.
+próximo | prossimo | Desço na [próxima] paragem. | Scendo alla prossima fermata.
+cheio | pieno | O metro está [cheio]. | La metropolitana è piena.
+perdido | perso | Desculpe, estou [perdido]. | Scusi, mi sono perso.
+a estrada | la strada (fuori città) | A [estrada] para Sintra é bonita. | La strada per Sintra è bella.
+a direção | la direzione | Esta é a [direção] certa? | È questa la direzione giusta?
+cá | qui da noi | Estou [cá] desde maio. | Sono qui da maggio.
+`,
+  readings: [
+    reading(
+      'pt-read-getting-around',
+      'Chiedere la strada',
+      '— Desculpe, onde fica o museu?\n— Siga em frente até à praça. Depois vire à esquerda. O museu é ao lado da igreja.\n— É longe?\n— Não, são dez minutos a pé. Mas também pode apanhar o elétrico.',
+      'Dritto fino alla piazza, poi una svolta. Cerca «esquerda» o «direita».',
+      [
+        {
+          prompt: 'Arrivato in piazza, da che parte giri?',
+          options: ['A sinistra', 'A destra', 'Vai dritto', 'Torni indietro'],
+          why: '«Depois vire à esquerda.»',
+        },
+        {
+          prompt: 'Che alternativa c’è all’andare a piedi?',
+          options: ['Il tram', 'L’autobus', 'Il taxi', 'La metropolitana'],
+          why: '«Também pode apanhar o elétrico»: può anche prendere il tram.',
+        },
+      ],
+    ),
+  ],
+});

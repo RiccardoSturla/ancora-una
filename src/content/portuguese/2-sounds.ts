@@ -1,10 +1,10 @@
-import type { Unit } from '../types';
+import { buildUnit, reading } from './build';
 
-export const sounds: Unit = {
+export const sounds = buildUnit({
   id: 'pt-sounds',
   title: 'Come si legge',
   goal: 'Leggere ad alta voce una parola mai vista',
-  concepts: [
+  lessons: [
     {
       id: 'pt-nasal-ao',
       lesson: {
@@ -187,4 +187,71 @@ export const sounds: Unit = {
       ],
     },
   ],
-};
+  words: `
+a mãe | la madre, la mamma | A minha [mãe] chama-se Rosa. | Mia madre si chiama Rosa.
+o pão | il pane | O [pão] está na mesa. | Il pane è sulla tavola.
+a mão | la mano | Dá-me a [mão]. | Dammi la mano.
+o cão | il cane | O [cão] está a dormir. | Il cane sta dormendo.
+o gato | il gatto | O [gato] bebe leite. | Il gatto beve latte.
+o filho | il figlio | O meu [filho] tem dez anos. | Mio figlio ha dieci anni.
+a filha | la figlia | A [filha] da Ana é médica. | La figlia di Ana è medico.
+o vinho | il vino | Este [vinho] é muito bom. | Questo vino è molto buono.
+o olho | l’occhio | Tenho uma coisa no [olho]. | Ho qualcosa nell’occhio.
+a folha | la foglia, il foglio | Preciso de uma [folha] branca. | Mi serve un foglio bianco.
+o leite | il latte | O [leite] está frio. | Il latte è freddo.
+o queijo | il formaggio | Gosto muito de [queijo]. | Mi piace molto il formaggio. | «Que» e «qui» si leggono «che» e «chi».
+a chave | la chiave | Onde está a [chave]? | Dov’è la chiave?
+a chuva | la pioggia | Não gosto da [chuva]. | Non mi piace la pioggia.
+o chá | il tè | Queria um [chá] quente. | Vorrei un tè caldo.
+o peixe | il pesce | O [peixe] é muito fresco. | Il pesce è molto fresco.
+a caixa | la scatola, la cassa | A [caixa] está vazia. | La scatola è vuota.
+o rio | il fiume | O [rio] passa pela cidade. | Il fiume passa per la città.
+a rua | la via, la strada | Moro nesta [rua]. | Abito in questa via.
+o carro | l’automobile | O [carro] é do meu pai. | L’automobile è di mio padre.
+a hora | l’ora | Só tenho uma [hora]. | Ho solo un’ora.
+a janela | la finestra | Abre a [janela], por favor. | Apri la finestra, per favore.
+a porta | la porta | A [porta] está aberta. | La porta è aperta.
+a casa | la casa | A minha [casa] é pequena. | La mia casa è piccola.
+a mesa | il tavolo | O livro está na [mesa]. | Il libro è sul tavolo.
+a cadeira | la sedia | Esta [cadeira] está livre? | Questa sedia è libera?
+a cama | il letto | A [cama] é muito confortável. | Il letto è molto comodo. | «Letto» del verbo leggere è «lido».
+o livro | il libro | Este [livro] é da Marta. | Questo libro è di Marta.
+o jornal | il giornale | O meu pai lê o [jornal]. | Mio padre legge il giornale.
+o coração | il cuore | Tens um bom [coração]. | Hai un buon cuore.
+a maçã | la mela | Esta [maçã] é doce. | Questa mela è dolce.
+o sol | il sole | Hoje há [sol]. | Oggi c’è il sole.
+a lua | la luna | A [lua] está muito bonita. | La luna è molto bella.
+o mar | il mare | O [mar] está calmo. | Il mare è calmo.
+a praia | la spiaggia | A [praia] fica perto. | La spiaggia è vicina.
+a água | l’acqua | Queria uma garrafa de [água]. | Vorrei una bottiglia d’acqua.
+o açúcar | lo zucchero | Bebo café sem [açúcar]. | Bevo il caffè senza zucchero.
+grande | grande | O quarto é muito [grande]. | La camera è molto grande.
+pequeno | piccolo | O carro é [pequeno]. | L’automobile è piccola.
+bonito | bello | Que jardim [bonito]! | Che bel giardino!
+feio | brutto | O hotel é um pouco [feio]. | L’hotel è un po’ brutto.
+novo | nuovo, giovane | Tenho um telemóvel [novo]. | Ho un cellulare nuovo.
+velho | vecchio | O meu carro é muito [velho]. | La mia automobile è molto vecchia.
+bom | buono | Este queijo é muito [bom]. | Questo formaggio è molto buono. | Al femminile è «boa».
+mau | cattivo | Hoje está [mau] tempo. | Oggi c’è brutto tempo. | Al femminile è «má».
+`,
+  readings: [
+    reading(
+      'pt-read-sounds',
+      'La casa di Ana',
+      'A casa da Ana é pequena, mas muito bonita. Tem uma janela grande para o rio. A Ana tem um cão velho e um gato pequeno. O cão chama-se Pão!',
+      'Cerca «janela», finestra, e il nome del cane.',
+      [
+        {
+          prompt: 'Che cosa si vede dalla finestra?',
+          options: ['Il fiume', 'Il mare', 'La strada', 'La spiaggia'],
+          why: '«Uma janela grande para o rio»: una grande finestra sul fiume.',
+        },
+        {
+          prompt: 'Com’è il cane di Ana?',
+          options: ['Vecchio', 'Piccolo', 'Brutto', 'Giovane'],
+          why: '«Um cão velho.» A essere piccoli sono la casa e il gatto.',
+        },
+      ],
+    ),
+  ],
+});

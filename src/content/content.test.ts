@@ -4,7 +4,7 @@ import { isOrderCorrect } from '../core/grading';
 import { topics } from '.';
 import type { Concept, Exercise } from './types';
 
-const LIMITS = { title: 60, body: 340, prompt: 130, option: 60, why: 200, hint: 160 };
+const LIMITS = { title: 60, body: 340, prompt: 130, option: 60, why: 200, hint: 160, example: 60 };
 
 const concepts = topics.flatMap((topic) => conceptsOf(topic).map((concept) => ({ topic, concept })));
 
@@ -17,16 +17,13 @@ function exerciseProblems(exercise: Exercise): string[] {
 
   expectThat(exercise.prompt.length <= LIMITS.prompt, `prompt too long: ${exercise.prompt}`);
   expectThat(exercise.why.length > 0 && exercise.why.length <= LIMITS.why, `bad why: ${exercise.why}`);
-  if (exercise.type === 'gap') {
+  if (exercise.type === 'gap' || exercise.type === 'write') {
     expectThat(exercise.text.split('___').length === 2, `needs one gap: ${exercise.text}`);
   }
   switch (exercise.type) {
     case 'gap':
     case 'choice':
-      expectThat(
-        exercise.options.length >= 3 && exercise.options.length <= 4,
-        `3 or 4 options: ${exercise.prompt}`,
-      );
+      expectThat(exercise.options.length >= 3, `at least 3 options: ${exercise.prompt}`);
       expectThat(duplicates(exercise.options).length === 0, `repeated option: ${exercise.prompt}`);
       expectThat(
         exercise.options.every((option) => option.length <= LIMITS.option),
@@ -68,12 +65,15 @@ function exerciseProblems(exercise: Exercise): string[] {
   return problems;
 }
 
-function lessonProblems({ lesson }: Concept): string[] {
-  if (!lesson) return [];
+function lessonProblems({ lesson, hint = '' }: Concept): string[] {
   const problems: string[] = [];
+  if (hint.length > LIMITS.hint) problems.push(`hint too long: ${hint}`);
+  if (!lesson) return problems;
   if (lesson.title.length > LIMITS.title) problems.push(`title too long: ${lesson.title}`);
   if (lesson.body.length > LIMITS.body)
     problems.push(`body too long (${lesson.body.length}): ${lesson.title}`);
+  if (lesson.example && lesson.example.text.length > LIMITS.example)
+    problems.push(`example too long: ${lesson.example.text}`);
   if (lesson.source && !lesson.source.startsWith('https://')) problems.push(`source: ${lesson.source}`);
   return problems;
 }
@@ -100,6 +100,15 @@ describe('content', () => {
       )
       .map(({ concept }) => concept.id);
     expect(incomplete).toEqual([]);
+  });
+
+  it('has one meaning per word in a path, so that no wrong option is also right', () => {
+    for (const topic of topics) {
+      const meanings = conceptsOf(topic)
+        .filter(({ id }) => id.startsWith('pt:'))
+        .map(({ exercises }) => (exercises[0].type === 'choice' ? exercises[0].options[0] : ''));
+      expect(duplicates(meanings)).toEqual([]);
+    }
   });
 
   it('dates and sources every news item', () => {

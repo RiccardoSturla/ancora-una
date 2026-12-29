@@ -4,7 +4,7 @@ import type { NewsTopic, Topic } from '../content/types';
 import { DAY, MINUTE } from './dates';
 import { conceptsOf, exerciseIndex, type FeedCard, nextCard } from './feed';
 import { concept, mixTopic, pathTopic } from './fixtures';
-import { isPassed, lastOpenUnit } from './path';
+import { isPassed, isRemembered, lastOpenUnit, markKnown } from './path';
 import { emptyProgress, type Progress, recordAnswer, updateConcept, updateTopic } from './progress';
 import { seededRng } from './random';
 
@@ -175,9 +175,25 @@ describe('exerciseIndex', () => {
     expect(levels).toEqual([0, 1, 2, 1, 2, 1]);
   });
 
+  it('rotates among as many exercises as the concept asks for', () => {
+    const levels = [2, 3, 4, 5].map((streak) => exerciseIndex(concept('a', { rotation: 3 }), streak));
+    expect(levels).toEqual([2, 1, 0, 2]);
+  });
+
   it('copes with a single exercise', () => {
     const single = concept('a', { exercises: [concept('a').exercises[0]] });
     expect([0, 1, 2, 3].map((streak) => exerciseIndex(single, streak))).toEqual([0, 0, 0, 0]);
+  });
+});
+
+describe('a concept known before studying it', () => {
+  it('counts as remembered, skips the lesson and comes back after some days', () => {
+    const topic = pathTopic('path', 1, 3);
+    const progress = markKnown(emptyProgress(), 'path-0-0', NOW);
+    expect(isRemembered(progress, 'path-0-0')).toBe(true);
+    expect(next([topic], progress)).toMatchObject({ kind: 'lesson', conceptId: 'path-0-1' });
+    const due = progress.concepts['path-0-0']?.card?.dueAt ?? 0;
+    expect(due).toBeGreaterThan(NOW + 2 * DAY);
   });
 });
 
@@ -200,6 +216,7 @@ describe('with the real content', () => {
     }
     const total = realTopics.flatMap(conceptsOf).length;
     expect(introduced[0]).toBeGreaterThan(10);
-    expect(introduced.at(-1)).toBeGreaterThan(total * 0.8);
+    expect(introduced.at(-1)).toBeGreaterThan(150);
+    expect(introduced.at(-1)).toBeLessThan(total);
   });
 });

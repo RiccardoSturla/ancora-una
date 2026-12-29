@@ -1,10 +1,10 @@
-import type { Unit } from '../types';
+import { buildUnit, reading, verbTable } from './build';
 
-export const everydayVerbs: Unit = {
+export const everydayVerbs = buildUnit({
   id: 'pt-everyday-verbs',
   title: 'I verbi di ogni giorno',
   goal: 'Raccontare cosa fai, cosa ti piace e cosa farai',
-  concepts: [
+  lessons: [
     {
       id: 'pt-ar-verbs',
       lesson: {
@@ -224,5 +224,107 @@ export const everydayVerbs: Unit = {
         },
       ],
     },
+    verbTable(
+      'falar',
+      'parlare',
+      'presente',
+      'falo falas fala falamos falam',
+      'Quasi tutti i verbi in -ar fanno così.',
+    ),
+    verbTable(
+      'partir',
+      'partire',
+      'presente',
+      'parto partes parte partimos partem',
+      'È come -er, tranne che nel «noi».',
+    ),
+    verbTable(
+      'fazer',
+      'fare',
+      'presente',
+      'faço fazes faz fazemos fazem',
+      'Solo «faço» è irregolare: la z diventa ç.',
+    ),
+    verbTable(
+      'poder',
+      'potere',
+      'presente',
+      'posso podes pode podemos podem',
+      'Come in italiano, solo «posso» ha la doppia s.',
+    ),
+    verbTable(
+      'saber',
+      'sapere',
+      'presente',
+      'sei sabes sabe sabemos sabem',
+      'Vale anche per le abilità: «sei nadar», so nuotare.',
+    ),
   ],
-};
+  words: `
+trabalhar | lavorare | Amanhã não vou [trabalhar]. | Domani non lavoro.
+estudar | studiare | Tenho de [estudar] para o exame. | Devo studiare per l’esame.
+aprender | imparare | Quero [aprender] a cozinhar. | Voglio imparare a cucinare.
+ler | leggere | Gosto de [ler] na cama. | Mi piace leggere a letto.
+escrever | scrivere | Vou [escrever] uma mensagem à Rita. | Scrivo un messaggio a Rita.
+ouvir | ascoltare, sentire | Gosto de [ouvir] música. | Mi piace ascoltare musica.
+ver | vedere | Queres [ver] um filme? | Vuoi vedere un film?
+olhar | guardare | Ele está a [olhar] para o mar. | Lui sta guardando il mare. | Si usa con «para»: «olha para mim».
+dizer | dire | O que queres [dizer]? | Che cosa vuoi dire?
+perguntar | domandare | Posso [perguntar] uma coisa? | Posso domandare una cosa? | «Pedir» è chiedere per avere, «perguntar» per sapere.
+responder | rispondere | Tens de [responder] à Ana. | Devi rispondere ad Ana.
+fazer | fare | O que vamos [fazer] hoje? | Che cosa facciamo oggi?
+dar | dare | Vou [dar] um livro ao Rui. | Do un libro a Rui.
+levar | portare via | Vou [levar] o guarda-chuva. | Porto l’ombrello.
+trazer | portare qui | Podes [trazer] o vinho? | Puoi portare il vino?
+pôr | mettere | Vou [pôr] a mesa. | Apparecchio la tavola.
+tirar | togliere | Podes [tirar] os sapatos. | Puoi togliere le scarpe. | «Tirar uma fotografia» è scattare una foto.
+abrir | aprire | Posso [abrir] a janela? | Posso aprire la finestra?
+fechar | chiudere | Podes [fechar] a porta? | Puoi chiudere la porta?
+entrar | entrare | Podemos [entrar]? | Possiamo entrare?
+sair | uscire | Hoje não quero [sair]. | Oggi non voglio uscire.
+voltar | tornare | Quero [voltar] a Portugal. | Voglio tornare in Portogallo.
+ficar | restare, trovarsi | Vou [ficar] em casa. | Resto a casa.
+esperar | aspettare, sperare | Pode [esperar] cinco minutos? | Può aspettare cinque minuti?
+procurar | cercare | Ando a [procurar] casa. | Sto cercando casa. | Falso amico: procurare si dice «arranjar».
+encontrar | trovare, incontrare | Não consigo [encontrar] as chaves. | Non riesco a trovare le chiavi.
+comprar | comprare | Preciso de [comprar] leite. | Devo comprare il latte.
+vender | vendere | Eles querem [vender] a casa. | Vogliono vendere la casa.
+ajudar | aiutare | Pode [ajudar] a minha mãe? | Può aiutare mia madre?
+precisar | avere bisogno | Vou [precisar] de ajuda. | Avrò bisogno di aiuto. | Si usa sempre con «de»: «preciso de ti».
+gostar | piacere (a qualcuno) | Vais [gostar] deste filme. | Questo film ti piacerà.
+querer | volere | Eles vão [querer] um café. | Vorranno un caffè.
+poder | potere | Não vou [poder] ir. | Non potrò andare.
+conseguir | riuscire | Vais [conseguir] dormir? | Riuscirai a dormire?
+saber | sapere | Quero [saber] a verdade. | Voglio sapere la verità.
+conhecer | conoscere | Queria [conhecer] o Porto. | Vorrei conoscere Porto.
+pensar | pensare | Preciso de [pensar] um pouco. | Ho bisogno di pensare un po’.
+lembrar-se | ricordarsi | Ele não vai [lembrar-se] de mim. | Lui non si ricorderà di me.
+esquecer-se | dimenticarsi | Não quero [esquecer-me] do teu aniversário. | Non voglio dimenticarmi del tuo compleanno.
+começar | cominciare | O filme vai [começar]. | Il film sta per cominciare.
+acabar | finire | A aula vai [acabar] às seis. | La lezione finirà alle sei. | «Acabei de comer»: ho appena mangiato.
+dormir | dormire | O bebé está a [dormir]. | Il neonato sta dormendo.
+viver | vivere | Gostava de [viver] no campo. | Mi piacerebbe vivere in campagna.
+usar | usare | Posso [usar] o teu telemóvel? | Posso usare il tuo cellulare?
+mostrar | mostrare | Vou [mostrar] as fotografias. | Mostro le fotografie.
+`,
+  readings: [
+    reading(
+      'pt-read-everyday-verbs',
+      'Il messaggio di Rita',
+      'Olá, Luca! Hoje não posso sair porque tenho de estudar para o exame. Mas amanhã quero ir ao cinema. Queres vir comigo? O filme começa às nove. Podemos jantar antes. Beijinhos, Rita',
+      '«Não posso», non posso. «Tenho de», devo. «Comigo» è «con me».',
+      [
+        {
+          prompt: 'Perché oggi Rita non esce?',
+          options: ['Deve studiare', 'È malata', 'Deve lavorare', 'Va al cinema'],
+          why: '«Tenho de estudar para o exame.»',
+        },
+        {
+          prompt: 'Che cosa propone di fare prima del film?',
+          options: ['Cenare', 'Studiare', 'Fare la spesa', 'Bere un caffè'],
+          why: '«Podemos jantar antes»: possiamo cenare prima.',
+        },
+      ],
+    ),
+  ],
+});

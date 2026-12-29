@@ -1,4 +1,5 @@
 import { expect, type Page, test } from '@playwright/test';
+import { portuguese } from '../src/content/portuguese';
 import { emptyProgress, type Progress, recordAnswer } from '../src/core/progress';
 
 const STORAGE_KEY = 'ancora-una.progress';
@@ -94,6 +95,40 @@ test('rebuilds a sentence by tapping words, without any audio', async ({ page })
   await expect(card(page).getByRole('status')).toContainText('Giusto');
 });
 
+test('writes a missing word, forgiving the accents', async ({ page }) => {
+  await open(page, {
+    ...only('portuguese'),
+    concepts: { 'pt:também': { streak: 4, introducedAt: 1 } },
+  });
+  const field = card(page).getByRole('textbox', { name: 'La parola che manca' });
+  await expect(card(page).getByRole('button', { name: 'Controlla' })).toBeDisabled();
+  await field.fill('Tambem');
+  await field.press('Enter');
+  await expect(card(page).getByRole('status')).toContainText('Giusto');
+  await expect(card(page).getByRole('heading')).toContainText('também');
+  expect((await saved(page)).concepts['pt:também']?.streak).toBe(5);
+});
+
+test('gives the answer when a word does not come to mind', async ({ page }) => {
+  await open(page, {
+    ...only('portuguese'),
+    concepts: { 'pt:também': { streak: 4, introducedAt: 1 } },
+  });
+  await card(page).getByRole('button', { name: 'Non lo so' }).click();
+  await expect(card(page).getByRole('status')).toContainText('Non questa volta');
+  await expect(card(page).getByRole('heading')).toContainText('também');
+});
+
+test('skips the lessons of what is already known', async ({ page }) => {
+  await open(page, only('portuguese'));
+  await card(page).getByRole('button', { name: 'Lo so già' }).click();
+  await expect(card(page, 1)).toBeInViewport({ ratio: 0.99 });
+  await expect(card(page, 1)).not.toContainText('Il saluto segue la luce');
+  const known = (await saved(page)).concepts['pt-greetings'];
+  expect(known?.streak).toBe(2);
+  expect(known?.card?.dueAt).toBeGreaterThan(Date.now() + 86_400_000);
+});
+
 test('asks to move the slider before confirming an estimate', async ({ page }) => {
   await open(page, { ...only('ai'), concepts: { 'ai-tokens': { streak: 1, introducedAt: 1 } } });
   const confirm = card(page).getByRole('button', { name: 'Conferma la stima' });
@@ -146,9 +181,9 @@ test('changes topics and starts a path from a later unit', async ({ page }) => {
 });
 
 test('opens the next unit when the current one is remembered', async ({ page }) => {
-  const remembered = ['greetings', 'thanks', 'please', 'sorry', 'how-are-you', 'name'].map(
-    (name) => `pt-${name}`,
-  );
+  const others = portuguese.units[0].concepts.map(({ id }) => id).filter((id) => id !== 'pt-goodbye');
+  // One concept short of the 80% that opens the next unit.
+  const remembered = others.slice(0, Math.ceil(portuguese.units[0].concepts.length * 0.8) - 1);
   const { concepts } = [...remembered, ...remembered].reduce(
     (progress, id) => recordAnswer(progress, id, { correct: true, points: 0 }, Date.now()),
     emptyProgress(),
@@ -223,6 +258,23 @@ test('every exercise fits a small phone, and answers stay reachable', async ({ p
     await expect(card(page, index).getByRole('button', { name: 'Prossima carta' })).toBeInViewport();
     await nextCard(page, index);
   }
+});
+
+test('a Portuguese text and its answers fit a small phone', async ({ page }) => {
+  const unit = portuguese.units.findIndex(({ concepts }) =>
+    concepts.some(({ id }) => id === 'pt-read-cooking'),
+  );
+  await open(page, {
+    topics: { ...only('portuguese').topics, portuguese: { startUnit: unit } },
+    ...read('pt-read-cooking'),
+  });
+  const overflow = await card(page).evaluate((element) => element.scrollWidth - element.clientWidth);
+  expect(overflow).toBe(0);
+  await expect(card(page).locator('.passage')).toBeVisible();
+  const answers = card(page).locator('.options button');
+  await answers.last().scrollIntoViewIfNeeded();
+  await answers.last().click();
+  await expect(card(page).getByRole('status')).toBeInViewport();
 });
 
 test('respects reduced motion', async ({ page }) => {

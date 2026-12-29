@@ -1,10 +1,10 @@
-import type { Unit } from '../types';
+import { buildUnit, reading } from './build';
 
-export const numbersAndTime: Unit = {
+export const numbersAndTime = buildUnit({
   id: 'pt-numbers-and-time',
   title: 'Numeri, giorni e ore',
   goal: 'Capire prezzi, orari e appuntamenti',
-  concepts: [
+  lessons: [
     {
       id: 'pt-one-to-ten',
       lesson: {
@@ -217,4 +217,74 @@ export const numbersAndTime: Unit = {
       ],
     },
   ],
-};
+  words: `
+zero | zero | O jogo acabou [zero] a zero. | La partita è finita zero a zero.
+trinta | trenta | O autocarro chega em [trinta] minutos. | L’autobus arriva fra trenta minuti.
+quarenta | quaranta | O meu tio tem [quarenta] anos. | Mio zio ha quarant’anni.
+cinquenta | cinquanta | O quarto custa [cinquenta] euros. | La camera costa cinquanta euro.
+sessenta | sessanta | Uma hora tem [sessenta] minutos. | Un’ora ha sessanta minuti.
+setenta | settanta | A minha avó tem [setenta] anos. | Mia nonna ha settant’anni. | La t di «sete» la distingue da «sessenta».
+oitenta | ottanta | São [oitenta] euros por noite. | Sono ottanta euro a notte.
+noventa | novanta | O jogo dura [noventa] minutos. | La partita dura novanta minuti.
+cem | cento | O bilhete custa [cem] euros. | Il biglietto costa cento euro. | Da 101 in poi diventa «cento»: «cento e um».
+duzentos | duecento | O hotel tem [duzentos] quartos. | L’hotel ha duecento camere.
+quinhentos | cinquecento | A renda são [quinhentos] euros. | L’affitto è di cinquecento euro.
+mil | mille | O computador custa [mil] euros. | Il computer costa mille euro. | «Duemila» è «dois mil».
+o milhão | il milione | Lisboa não tem um [milhão] de habitantes. | Lisbona non ha un milione di abitanti.
+primeiro | primo | Moro no [primeiro] andar. | Abito al primo piano.
+segundo | secondo | O gabinete é no [segundo] andar. | L’ufficio è al secondo piano.
+terceiro | terzo | Este é o meu [terceiro] café. | Questo è il mio terzo caffè.
+último | ultimo | O [último] comboio é às onze. | L’ultimo treno è alle undici.
+a segunda-feira | il lunedì | O museu fecha à [segunda-feira]. | Il museo chiude il lunedì.
+o sábado | il sabato | No [sábado] vamos à praia. | Sabato andiamo in spiaggia.
+o domingo | la domenica | Ao [domingo] almoço com os meus pais. | La domenica pranzo con i miei genitori.
+o fim de semana | il fine settimana | Bom [fim de semana]! | Buon fine settimana!
+a semana | la settimana | Fico cá uma [semana]. | Resto qui una settimana.
+o dia | il giorno | Hoje é um [dia] bonito. | Oggi è una bella giornata. | Maschile, anche se finisce in a.
+o mês | il mese | Este [mês] trabalho muito. | Questo mese lavoro molto. | Plurale: «meses».
+o ano | l’anno | O [ano] tem doze meses. | L’anno ha dodici mesi.
+janeiro | gennaio | O ano começa em [janeiro]. | L’anno comincia a gennaio.
+fevereiro | febbraio | O Carnaval é em [fevereiro]. | Il Carnevale è a febbraio.
+março | marzo | A primavera começa em [março]. | La primavera comincia a marzo.
+abril | aprile | O feriado é a 25 de [abril]. | La festa è il 25 aprile. | È l’anniversario della Rivoluzione dei garofani, del 1974.
+maio | maggio | A Marta casa em [maio]. | Marta si sposa a maggio.
+junho | giugno | As festas de Lisboa são em [junho]. | Le feste di Lisbona sono a giugno.
+julho | luglio | Em [julho] há muitos turistas. | A luglio ci sono molti turisti.
+agosto | agosto | Em [agosto] estou de férias. | Ad agosto sono in ferie.
+setembro | settembre | As aulas começam em [setembro]. | Le lezioni cominciano a settembre.
+outubro | ottobre | Faço anos em [outubro]. | Compio gli anni a ottobre.
+novembro | novembre | Em [novembro] chove muito. | A novembre piove molto.
+dezembro | dicembre | O Natal é em [dezembro]. | Il Natale è a dicembre.
+a manhã | la mattina | Trabalho só de [manhã]. | Lavoro solo di mattina.
+a tarde | il pomeriggio | Passo a [tarde] em casa. | Passo il pomeriggio a casa.
+a noite | la sera, la notte | A [noite] está muito fria. | La notte è molto fredda.
+o minuto | il minuto | Espera um [minuto], por favor. | Aspetta un minuto, per favore.
+agora | adesso | O que fazemos [agora]? | Che cosa facciamo adesso?
+cedo | presto (non tardi) | Amanhã saio muito [cedo]. | Domani esco molto presto.
+tarde | tardi | Já é muito [tarde]. | È già molto tardi.
+sempre | sempre | Ele chega [sempre] atrasado. | Lui arriva sempre in ritardo.
+nunca | mai | [Nunca] bebo café à noite. | Non bevo mai caffè la sera. | Davanti al verbo non serve «não».
+às vezes | a volte | [Às vezes] vou a pé. | A volte vado a piedi.
+o aniversário | il compleanno | O meu [aniversário] é em julho. | Il mio compleanno è a luglio.
+`,
+  readings: [
+    reading(
+      'pt-read-numbers-and-time',
+      'Orari del museo',
+      'Museu da Cidade\nAberto de terça a domingo, das dez às seis.\nFechado à segunda-feira.\nBilhete: oito euros. Grátis no primeiro domingo do mês.',
+      '«Terça» è martedì, «segunda» lunedì. «Das… às…» è «dalle… alle…».',
+      [
+        {
+          prompt: 'In quale giorno non puoi visitare il museo?',
+          options: ['Lunedì', 'Martedì', 'Domenica', 'Sabato'],
+          why: '«Fechado à segunda-feira»: chiuso il lunedì.',
+        },
+        {
+          prompt: 'Quando si entra gratis?',
+          options: ['La prima domenica del mese', 'Ogni domenica', 'Il martedì', 'Dopo le sei'],
+          why: '«Grátis no primeiro domingo do mês.»',
+        },
+      ],
+    ),
+  ],
+});
