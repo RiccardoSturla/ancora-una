@@ -1,4 +1,4 @@
-import { findConcept } from '../../content';
+import { findConcept } from '../../state/catalog';
 import { progress } from '../../state/progress';
 
 export function SavedSheet() {

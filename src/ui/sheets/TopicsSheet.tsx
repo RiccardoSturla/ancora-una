@@ -1,8 +1,8 @@
-import { topics } from '../../content';
 import type { Topic } from '../../content/types';
 import { conceptsOf, topicWeight } from '../../core/feed';
 import { isRemembered, lastOpenUnit } from '../../core/path';
 import { conceptProgress, type TopicSettings, updateTopic } from '../../core/progress';
+import { topics } from '../../state/catalog';
 import { commit, progress } from '../../state/progress';
 import { refreshUpcoming } from '../../state/session';
 import { sheet } from '../../state/sheets';
@@ -75,7 +75,7 @@ export function TopicsSheet() {
       <h2>I tuoi temi</h2>
       <p>Finiscono tutti nello stesso feed. Scegli quali e quanto spesso.</p>
       <ul class="topics">
-        {topics.map((topic) => (
+        {topics.value.map((topic) => (
           <TopicRow key={topic.id} topic={topic} />
         ))}
       </ul>

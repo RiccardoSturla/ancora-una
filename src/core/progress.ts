@@ -1,4 +1,5 @@
 import { DAY, dayKey, daysBefore, endOfDay } from './dates';
+import { isRecord, parseJson } from './json';
 import { type MemoryCard, reviewCard } from './memory';
 
 export interface ConceptProgress {
@@ -137,17 +138,9 @@ export function dueTomorrow(progress: Progress, now: number): number {
   return Object.values(progress.concepts).filter(({ card }) => card && card.dueAt <= limit).length;
 }
 
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-  typeof value === 'object' && value !== null && !Array.isArray(value);
-
 /** Reads saved or imported progress. Returns undefined when it was not written by this app. */
 export function parseProgress(json: string): Progress | undefined {
-  let data: unknown;
-  try {
-    data = JSON.parse(json);
-  } catch {
-    return undefined;
-  }
+  const data = parseJson(json);
   if (!isRecord(data) || data.version !== 1) return undefined;
   const { concepts, days, topics, settings, sprintRuns } = data;
   if (![concepts, days, topics, settings].every(isRecord) || !Array.isArray(sprintRuns)) return undefined;

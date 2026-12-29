@@ -1,6 +1,6 @@
 import { useState } from 'preact/hooks';
-import { getTopic } from '../content';
 import { dayStreak, dueTomorrow, today } from '../core/progress';
+import { getTopic } from '../state/catalog';
 import { progress } from '../state/progress';
 import { activeSeconds, type FeedItem, learned } from '../state/session';
 import { CardFrame } from './CardFrame';

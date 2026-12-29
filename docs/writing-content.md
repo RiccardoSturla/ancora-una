@@ -65,6 +65,25 @@ o queijo | il formaggio | Gosto muito de [queijo]. | Mi piace molto il formaggio
 
 Check new rows against a pt-PT Hunspell dictionary: it finds misspellings and Brazilian forms, and lists the gender of nouns.
 
+## Adding news
+
+News live in `public/news.json`, newest first. The app loads the file while it runs, so an item reaches the phones as soon as the site is deployed.
+
+```json
+{
+  "id": "news-react-19-3",
+  "date": "2026-09-09",
+  "lesson": { "title": "…", "body": "…", "source": "https://react.dev/blog/2026/09/09/react-19-3" },
+  "exercises": [{ "type": "choice", "prompt": "…", "options": ["right", "wrong", "wrong"], "why": "…" }]
+}
+```
+
+- Choose what changes how people work: releases of widely used frameworks and languages, and features of Claude and its skills. Leave out rumours, funding rounds and minor versions.
+- `date` is the day of the event, and `source` the page of whoever announced it ✓.
+- The `id` starts with `news-` ✓, and exercises are of type `choice` ✓.
+- Say what changes for the reader, and ask about that rather than about names or numbers.
+- Items stop appearing 120 days after their date. Keep them in the file: saved cards refer to them.
+
 ## Adding a topic
 
 Create the file, then add the topic to the list in `src/content/index.ts`. Choose the `mode`:

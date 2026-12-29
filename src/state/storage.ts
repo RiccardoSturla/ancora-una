@@ -1,6 +1,9 @@
+import type { Concept } from '../content/types';
+import { parseNews } from '../core/news';
 import { emptyProgress, type Progress, parseProgress } from '../core/progress';
 
 export const STORAGE_KEY = 'ancora-una.progress';
+const NEWS_KEY = 'ancora-una.news';
 
 /**
  * localStorage rather than IndexedDB: progress is a small document, and a synchronous write
@@ -23,5 +26,17 @@ export function saveProgress(progress: Progress, storage: Storage = localStorage
     return true;
   } catch {
     return false;
+  }
+}
+
+/** The news of the last visit, so that they are there offline and from the first card. */
+export const loadNews = (storage: Storage = localStorage): readonly Concept[] =>
+  parseNews(storage.getItem(NEWS_KEY) ?? '') ?? [];
+
+export function saveNews(json: string, storage: Storage = localStorage): void {
+  try {
+    storage.setItem(NEWS_KEY, json);
+  } catch {
+    // No room left: the news stay available until the app is closed.
   }
 }

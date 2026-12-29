@@ -1,5 +1,4 @@
 import { signal } from '@preact/signals';
-import { getConcept, getTopic, topics } from '../content';
 import { type FeedCard, nextCard } from '../core/feed';
 import { pointsFor } from '../core/grading';
 import { lastOpenUnit, markKnown } from '../core/path';
@@ -13,7 +12,9 @@ import {
   today,
   updateConcept,
 } from '../core/progress';
+import { getConcept, getTopic, topics } from './catalog';
 import { playAnswerSound, showBurst, showToast, vibrate } from './feedback';
+import { refillNews } from './news';
 import { commit, progress } from './progress';
 
 /** A card in the feed. The key is stable, so that answered cards keep their state. */
@@ -41,7 +42,13 @@ function fill(): void {
   while (next.length <= activeIndex.value + LOOKAHEAD) {
     const card =
       interludes.shift() ??
-      nextCard({ topics, progress: progress.value, history: next, now: Date.now(), rng: Math.random });
+      nextCard({
+        topics: topics.value,
+        progress: progress.value,
+        history: next,
+        now: Date.now(),
+        rng: Math.random,
+      });
     next.push({ ...card, key: nextKey++ });
   }
   items.value = next;
@@ -61,6 +68,7 @@ export function activate(index: number): void {
   }
   activeIndex.value = index;
   fill();
+  refillNews();
 }
 
 export function markRead(item: FeedItem & { kind: 'lesson' }): void {

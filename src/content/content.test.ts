@@ -1,10 +1,16 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { conceptsOf } from '../core/feed';
 import { isOrderCorrect } from '../core/grading';
-import { topics } from '.';
+import { parseNews } from '../core/news';
+import { topics as bundledTopics } from '.';
 import type { Concept, Exercise } from './types';
 
 const LIMITS = { title: 60, body: 340, prompt: 130, option: 60, why: 200, hint: 160, example: 60 };
+
+const newsFile = readFileSync('public/news.json', 'utf8');
+const news = parseNews(newsFile) ?? [];
+const topics = bundledTopics.map((topic) => (topic.mode === 'news' ? { ...topic, concepts: news } : topic));
 
 const concepts = topics.flatMap((topic) => conceptsOf(topic).map((concept) => ({ topic, concept })));
 
@@ -111,12 +117,10 @@ describe('content', () => {
     }
   });
 
-  it('dates and sources every news item', () => {
-    const incomplete = concepts
-      .filter(({ topic }) => topic.mode === 'news')
-      .filter(({ concept }) => Number.isNaN(Date.parse(concept.date ?? '')) || !concept.lesson?.source)
-      .map(({ concept }) => concept.id);
-    expect(incomplete).toEqual([]);
+  it('has a news file that the app reads in full', () => {
+    const ids = (JSON.parse(newsFile) as { id: string }[]).map(({ id }) => id);
+    expect(news.map(({ id }) => id)).toEqual(ids);
+    expect(news.length).toBeGreaterThan(0);
   });
 
   it('uses straight Italian typography', () => {

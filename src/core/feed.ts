@@ -72,6 +72,12 @@ export function availableConcepts(topic: Topic, progress: Progress, now: number)
   }
 }
 
+/** Concepts that could still be introduced. */
+export const countUnread = (topic: Topic, progress: Progress, now: number): number =>
+  availableConcepts(topic, progress, now).filter(
+    ({ id }) => conceptProgress(progress, id).introducedAt === undefined,
+  ).length;
+
 const newestFirst = (topic: NewsTopic): readonly Concept[] =>
   topic.concepts.toSorted((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
 

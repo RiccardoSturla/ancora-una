@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { getConcept, getTopic } from '../content';
 import type { Reason } from '../core/feed';
+import { getConcept, getTopic } from '../state/catalog';
 import { answer, type FeedItem } from '../state/session';
 import { CardFrame } from './CardFrame';
 import { ConceptActions } from './ConceptActions';

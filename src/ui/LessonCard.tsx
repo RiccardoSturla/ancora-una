@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
-import { getConcept, getTopic } from '../content';
+import { getConcept, getTopic } from '../state/catalog';
 import { type FeedItem, markRead, skipKnown } from '../state/session';
 import { CardFrame } from './CardFrame';
 import { ConceptActions } from './ConceptActions';

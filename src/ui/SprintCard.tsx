@@ -1,5 +1,5 @@
 import { useState } from 'preact/hooks';
-import { getTopic } from '../content';
+import { getTopic } from '../state/catalog';
 import { progress } from '../state/progress';
 import { type FeedItem, finishSprint } from '../state/session';
 import { sheet } from '../state/sheets';

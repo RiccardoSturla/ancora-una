@@ -1,18 +1,29 @@
+import { readFileSync } from 'node:fs';
 import { expect, type Page, test } from '@playwright/test';
 import { portuguese } from '../src/content/portuguese';
 import { emptyProgress, type Progress, recordAnswer } from '../src/core/progress';
 
 const STORAGE_KEY = 'ancora-una.progress';
+const NEWS_KEY = 'ancora-una.news';
 const TOPICS = ['portuguese', 'news', 'ai', 'finance', 'health', 'algorithms', 'mental-math'];
 
-/** Opens the app with some saved progress. Only the first load is seeded, so that reloads are real. */
-async function open(page: Page, change: Partial<Progress> = {}): Promise<void> {
+/**
+ * Opens the app with some saved progress and the news of an earlier visit. Only the first load is
+ * seeded, so that reloads are real.
+ */
+async function open(
+  page: Page,
+  change: Partial<Progress> = {},
+  news = readFileSync('public/news.json', 'utf8'),
+): Promise<void> {
   const progress = JSON.stringify({ ...emptyProgress(), ...change });
   await page.addInitScript(
-    ([key, value]) => {
-      if (key && value && !localStorage.getItem(key)) localStorage.setItem(key, value);
+    (entries) => {
+      for (const [key, value] of Object.entries(entries)) {
+        if (localStorage.getItem(key) === null) localStorage.setItem(key, value);
+      }
     },
-    [STORAGE_KEY, progress],
+    { [STORAGE_KEY]: progress, [NEWS_KEY]: news },
   );
   await page.goto('/');
   await expect(card(page)).toBeVisible();
@@ -246,6 +257,47 @@ test('works offline once opened', async ({ page, context }) => {
   await context.setOffline(true);
   await page.reload();
   await expect(card(page).getByRole('heading')).toBeVisible();
+});
+
+const newsItem = (id: string) => ({
+  id: `news-${id}`,
+  date: new Date().toISOString().slice(0, 10),
+  lesson: { title: `Notizia ${id}`, body: 'Testo.', source: 'https://example.com' },
+  exercises: [{ type: 'choice', prompt: `Domanda ${id}?`, options: ['Sì', 'No', 'Forse'], why: 'Perché.' }],
+});
+
+test('looks for more news when they run out', async ({ page }) => {
+  let published = [newsItem('uno')];
+  await page.route('**/news.json', (route) => route.fulfill({ json: published }));
+  await page.clock.install();
+  await open(page, { ...only('news'), ...read('news-uno') }, JSON.stringify(published));
+  await expect(card(page)).toContainText('Domanda uno?');
+
+  published = [newsItem('uno'), newsItem('due')];
+  await page.clock.runFor('10:30');
+  await nextCard(page, 0);
+  await expect(page.getByText('Una notizia nuova')).toBeVisible();
+  for (let index = 1; index < 4; index++) await nextCard(page, index);
+  await expect(page.locator('#feed')).toContainText('Notizia due');
+});
+
+test('keeps the news for offline use, and ignores a broken file', async ({ page, context }) => {
+  await page.route('**/news.json', (route) => route.fulfill({ json: [newsItem('uno')] }));
+  await open(page, only('news'), '[]');
+  await expect
+    .poll(() => page.evaluate((key) => localStorage.getItem(key), NEWS_KEY))
+    .toContain('Notizia uno');
+  await page.evaluate(() => navigator.serviceWorker.ready);
+
+  await page.unroute('**/news.json');
+  await page.route('**/news.json', (route) => route.fulfill({ body: '<!doctype html>' }));
+  await page.reload();
+  await expect(card(page)).toContainText('Notizia uno');
+
+  await page.unroute('**/news.json');
+  await context.setOffline(true);
+  await page.reload();
+  await expect(card(page)).toContainText('Notizia uno');
 });
 
 test('every exercise fits a small phone, and answers stay reachable', async ({ page }) => {

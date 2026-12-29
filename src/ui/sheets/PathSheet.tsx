@@ -1,7 +1,7 @@
 import { Fragment } from 'preact';
-import { getTopic } from '../../content';
 import { isPassed, lastOpenUnit, rememberedCount } from '../../core/path';
 import { updateTopic } from '../../core/progress';
+import { getTopic } from '../../state/catalog';
 import { commit, progress } from '../../state/progress';
 import { refreshUpcoming } from '../../state/session';
 import { Chip } from '../primitives';
