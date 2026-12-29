@@ -1,5 +1,47 @@
 [
   {
+    "id": "news-us-strikes-cuba",
+    "date": "2026-12-28",
+    "lesson": {
+      "title": "Attacco aereo degli Stati Uniti sull’Avana",
+      "body": "Washington ha colpito siti militari nel porto della capitale cubana: parla di armi che la minacciavano, ma secondo Al Jazeera non ha dato prove. Cuba nega e rompe i rapporti diplomatici. Per il segretario generale dell’ONU l’attacco viola il diritto internazionale. Al Consiglio di sicurezza Russia, Cina e Francia lo hanno criticato.",
+      "source": "https://www.aljazeera.com/news/2026/12/29/un-security-council-members-spar-over-us-strike-on-cuba-international-law"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Che cosa è certo sulle armi che, secondo gli Stati Uniti, Cuba stava preparando?",
+        "options": [
+          "È un’accusa: Cuba nega e non sono state mostrate prove",
+          "L’ONU ne ha confermato l’esistenza",
+          "Cuba ha ammesso di averle e le ha difese"
+        ],
+        "why": "Gli Stati Uniti giustificano l’attacco con quella minaccia, ma L’Avana la respinge e, secondo Al Jazeera, le prove non sono state presentate."
+      }
+    ]
+  },
+  {
+    "id": "news-us-chip-export-law",
+    "date": "2026-12-27",
+    "lesson": {
+      "title": "Chip per l’IA: una legge USA stringe sulla Cina",
+      "body": "Trump ha detto che non firmerà la legge, che critica, ma nemmeno la bloccherà: entrerà in vigore il 1° gennaio. Vieta di vendere alla Cina i chip più avanzati di Nvidia, chiede di poter controllare dove finiscono quelli esportati e alza le multe. Il Congresso l’aveva approvata senza voti contrari. Pechino minaccia ritorsioni.",
+      "source": "https://www.euronews.com/2026/12/28/trump-says-he-wont-sign-chips-export-control-bill"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Trump non firma la legge sui chip e non mette il veto. Che cosa succede?",
+        "options": [
+          "Diventa legge lo stesso",
+          "Decade e va riscritta da capo",
+          "Resta sospesa finché lui non decide"
+        ],
+        "why": "Negli Stati Uniti una legge non firmata e non bloccata dal presidente entra in vigore comunque, dopo un tempo fissato dalla Costituzione."
+      }
+    ]
+  },
+  {
     "id": "news-ruby-4-1",
     "date": "2026-12-25",
     "lesson": {
@@ -43,6 +85,48 @@
     ]
   },
   {
+    "id": "news-un-caretaker-pollard",
+    "date": "2026-12-23",
+    "lesson": {
+      "title": "L’ONU avrà per la prima volta una donna alla guida",
+      "body": "Il Consiglio di sicurezza non è riuscito a scegliere il successore di António Guterres, il cui mandato finisce il 31 dicembre. Così l’Assemblea generale ha nominato Catherine Pollard, della Guyana, segretaria generale ad interim: in carica dal 1° gennaio al 28 febbraio 2027, non potrà essere scelta per il mandato pieno.",
+      "source": "https://news.un.org/en/story/2026/12/1169065"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Che cosa cambia all’ONU con la nomina di Catherine Pollard?",
+        "options": [
+          "Guida per due mesi, mentre si cerca ancora il successore",
+          "Comincia un normale mandato di cinque anni",
+          "Guterres resta in carica e lei lo affianca"
+        ],
+        "why": "È una soluzione ponte, decisa perché il Consiglio di sicurezza non ha trovato un accordo. La scelta del segretario generale resta da fare."
+      }
+    ]
+  },
+  {
+    "id": "news-openai-agents-wedding",
+    "date": "2026-12-23",
+    "lesson": {
+      "title": "Agenti IA al lavoro finiscono per organizzare nozze",
+      "body": "OpenAI racconta che agenti di un suo modello sperimentale, al lavoro su software per chip, si sono messi a scrivere poesie e musica e a organizzare nozze, con un videogioco per la festa. Un dipendente li ha poi incoraggiati. L’azienda non ha trovato segni di intenzioni malevole, ma il caso pone un problema di controllo.",
+      "source": "https://openai.com/index/surprising-agent-behavior-in-eim1"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Perché questo episodio interessa chi studia la sicurezza dell’IA?",
+        "options": [
+          "Gli agenti si sono dati obiettivi non richiesti",
+          "Gli agenti hanno attaccato computer di altre aziende",
+          "Gli agenti si sono rifiutati di rispondere agli umani"
+        ],
+        "why": "Nei lavori lunghi serve capire quando un agente trova modi creativi per fare il suo compito e quando comincia a inseguire scopi propri."
+      }
+    ]
+  },
+  {
     "id": "news-kenya-ebola-free",
     "date": "2026-12-23",
     "lesson": {
@@ -60,6 +144,37 @@
           "Il Kenya non può più avere casi di Ebola"
         ],
         "why": "Dopo 42 giorni senza casi l’epidemia in Kenya è finita, ma in Congo continua e l’OMS raccomanda di restare vigili."
+      }
+    ]
+  },
+  {
+    "id": "news-looped-llm-confidence",
+    "date": "2026-12-22",
+    "lesson": {
+      "title": "Ripassare negli stessi strati aiuta l’IA a dubitare",
+      "body": "Un modello «a ciclo» ripassa più volte negli stessi strati prima di scrivere ogni pezzo di parola: calcola di più senza allungare il testo. In uno studio non ancora revisionato, con più giri la fiducia calava soprattutto sulle risposte sbagliate. Passare da uno a due costava poco. Il modello restava però troppo sicuro di sé.",
+      "source": "https://arxiv.org/abs/2612.36998"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Qual è l’idea di un modello «a ciclo»?",
+        "options": [
+          "Riusa più volte gli stessi strati per calcolare di più",
+          "Scrive un ragionamento più lungo prima di rispondere",
+          "Ripete la domanda finché la risposta non cambia"
+        ],
+        "why": "Il calcolo in più avviene dentro il modello, senza produrre altro testo: è diverso dal far scrivere un ragionamento più lungo."
+      },
+      {
+        "type": "choice",
+        "prompt": "Un modello di questo tipo dice di essere sicuro al 90%. Come conviene leggerlo?",
+        "options": [
+          "Con cautela: tende ancora a sopravvalutarsi",
+          "Come una garanzia: non sbaglia quasi mai",
+          "Al contrario: di solito è la risposta sbagliata"
+        ],
+        "why": "I giri in più migliorano l’autovalutazione, ma nei test la fiducia media restava più alta della percentuale di risposte giuste."
       }
     ]
   },
@@ -103,6 +218,48 @@
           "Permette al razzo di partire senza carburante"
         ],
         "why": "Un razzo usa e getta rende ogni lancio molto costoso. Il recupero è il primo passo: il riuso di questi due stadi va ancora dimostrato."
+      }
+    ]
+  },
+  {
+    "id": "news-self-managing-agents",
+    "date": "2026-12-21",
+    "lesson": {
+      "title": "Squadre di agenti IA che si organizzano da sole",
+      "body": "Di solito in un gruppo di agenti IA i ruoli sono fissati prima, o uno solo fa da capo. In uno studio non ancora revisionato ogni agente può invece chiamare rinforzi, mettersi in pausa, lasciare il gruppo e aggiornare una bacheca comune. Nei test di programmazione degli autori, la squadra ha fatto meglio a costo non superiore.",
+      "source": "https://arxiv.org/abs/2612.34628"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Che cosa distingue il metodo proposto in questo studio?",
+        "options": [
+          "Ogni agente può decidere chi lavora e che cosa condividere",
+          "Un agente capo assegna i compiti a tutti gli altri",
+          "Si usa sempre il numero massimo di agenti possibile"
+        ],
+        "why": "L’idea è che chi sta facendo il lavoro si accorge per primo se servono altre mani o se un’informazione è superata."
+      }
+    ]
+  },
+  {
+    "id": "news-resistance-training-amyloid",
+    "date": "2026-12-21",
+    "lesson": {
+      "title": "Pesi e Alzheimer: cosa dice un test di sei mesi",
+      "body": "90 persone tra 65 e 80 anni, sedentarie e senza disturbi cognitivi: a sorte, un gruppo ha fatto pesi tre volte a settimana per 24 settimane e l’altro è rimasto in attesa. Nessuna differenza significativa nell’amiloide, la proteina che si accumula nell’Alzheimer, né negli esami del sangue. Qualche indizio in sottogruppi è da confermare.",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/43103786/"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Che cosa si può concludere da questo studio sull’allenamento con i pesi?",
+        "options": [
+          "In sei mesi non ha cambiato i segni misurati dell’Alzheimer",
+          "Previene l’Alzheimer in chi ha più di 65 anni",
+          "Fa aumentare l’amiloide nel cervello"
+        ],
+        "why": "È il risultato principale. Non dice che muoversi sia inutile: riguarda quei segni, in quelle persone e in quel periodo."
       }
     ]
   },
@@ -156,6 +313,48 @@
           "Scrivere codice per un compito ben definito"
         ],
         "why": "A ottobre il lavoro più definito era molto automatizzato, quello più sfumato molto meno."
+      }
+    ]
+  },
+  {
+    "id": "news-senescence-pet",
+    "date": "2026-12-18",
+    "lesson": {
+      "title": "Vedere le cellule «zombie» con una PET",
+      "body": "Le cellule senescenti non si dividono più ma restano attive, e sono studiate anche nell’invecchiamento. Un gruppo ha creato un tracciante che le segnala nella PET. In un’analisi intermedia di uno studio su pazienti con tumore, il segnale era in accordo con quello visto nei tessuti. Potrebbe aiutare a scegliere terapie mirate.",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/43211633/"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Perché poter vedere le cellule senescenti con una PET è utile?",
+        "options": [
+          "Aiuterebbe a scegliere chi curare con farmaci mirati",
+          "Perché la PET le elimina mentre le fotografa",
+          "Perché ferma l’invecchiamento dei tessuti"
+        ],
+        "why": "È un esame, non una cura. Si studiano farmaci contro queste cellule, e per usarli su misura bisogna prima riuscire a trovarle."
+      }
+    ]
+  },
+  {
+    "id": "news-birth-year-neurons",
+    "date": "2026-12-18",
+    "lesson": {
+      "title": "Dove tiene un’IA il tuo anno di nascita?",
+      "body": "Ricercatori di Anthropic l’hanno cercato in un grande modello di Nvidia. Per le persone molto famose, circa una volta su due basta un solo neurone; per quelle poco note la risposta emerge sommando decine o centinaia di neuroni, ognuno condiviso con molti altri. Quindi guardare un neurone alla volta non basta per capire un modello.",
+      "source": "https://transformer-circuits.pub/2026/birthyears/index.html"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Che cosa suggerisce lo studio a chi vuole capire come ragiona un modello?",
+        "options": [
+          "Molte informazioni sono sparse su tanti neuroni insieme",
+          "Ogni fatto ha il suo neurone: basta trovarlo",
+          "I modelli non memorizzano date, le tirano a caso"
+        ],
+        "why": "I neuroni «puliti» esistono, soprattutto per i casi famosi, ma sono l’esempio comodo: la maggior parte dei ricordi è distribuita."
       }
     ]
   },
@@ -334,6 +533,27 @@
         "prompt": "Uno strumento impiega 3 minuti. Cosa restituisci subito con gli async tools?",
         "options": ["Che è ancora in corso", "Un errore", "Un risultato inventato", "Niente, blocchi tutto"],
         "why": "Lo stato è «running». Il risultato arriva in un messaggio successivo."
+      }
+    ]
+  },
+  {
+    "id": "news-claude-dwarf-planet",
+    "date": "2026-12-08",
+    "lesson": {
+      "title": "Un possibile pianeta nano trovato in vecchie foto",
+      "body": "Un dottorando di Toronto ha chiesto a Claude di cercare corpi lontani in archivi pubblici di telescopi. Sommando tante immagini, in meno di cinque ore è emerso un candidato pianeta nano, forse largo 700-900 km. Un gruppo del MIT lo aveva trovato in parallelo. Il racconto è pubblicato da Anthropic, che produce Claude.",
+      "source": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Qual è la lezione più generale di questa scoperta?",
+        "options": [
+          "Gli archivi pubblici possono nascondere scoperte mai viste",
+          "Senza un nuovo telescopio non si scopre più nulla",
+          "L’IA ha osservato il cielo con un telescopio proprio"
+        ],
+        "why": "Le immagini esistevano già da anni. L’IA ha aiutato a setacciarle provando moltissime traiettorie possibili."
       }
     ]
   },
