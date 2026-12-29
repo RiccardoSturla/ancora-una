@@ -1,6 +1,6 @@
 # Writing content
 
-Cards live in `src/content`, one file per topic, or one per unit for a path. The types in `src/content/types.ts` describe the format, and `npm test` checks the rules marked with ✓.
+Cards live in `src/content`, one file per topic, or one per unit for Portuguese. The types in `src/content/types.ts` describe the format, and `npm test` checks the rules marked with ✓.
 
 ## Rules
 
@@ -43,6 +43,27 @@ Texts must fit a 360 px wide phone.
 Concepts of a path need a lesson, a hint and at least two exercises ✓.
 
 For `order` exercises, list every other valid sentence that the tiles allow in `accept`.
+
+## Adding Portuguese
+
+Units live in `src/content/portuguese` and are assembled by `build.ts`. The syllabus is in [Portuguese](portuguese.md).
+
+**Words** are one row each. The app derives the lesson and up to five exercises from it: recognise, recall, fill the gap, rebuild the sentence, write.
+
+```
+word | meaning | sentence with the [word] | its meaning | optional note
+o queijo | il formaggio | Gosto muito de [queijo]. | Mi piace molto il formaggio.
+```
+
+- Use European Portuguese with the 1990 spelling: «autocarro», «estou a ler», «receção».
+- Nouns carry the article in both languages. The app uses it to pick wrong options of the same gender.
+- Mark the word as it appears in the sentence, inflected or not: `[Falo] com a Ana.`
+- Three to eight words make the best sentence. If another order is also correct, add it after `=`.
+- The word is also the `id` of the concept, so changing it loses its progress. The meaning must be unique in the path ✓.
+
+**Verbs** use `verbTable(verb, meaning, tense, forms)`, with the forms of eu, tu, ele, nós, eles. **Grammar** uses `lesson(…)` with the shorthands `gap`, `choice`, `order` and `mistake`. **Texts** use `reading(…)` with at least two questions.
+
+Check new rows against a pt-PT Hunspell dictionary: it finds misspellings and Brazilian forms, and lists the gender of nouns.
 
 ## Adding a topic
 

@@ -19,10 +19,13 @@ A concept goes through these steps:
 2. **Read.** Its first exercise appears about three cards later.
 3. **In review.** FSRS brings it back after ten minutes, then after days, then after months.
 
+«Lo so già» skips a lesson: the concept counts as remembered, and FSRS checks it after some days.
+
 In a path, a concept counts as remembered after two right answers in a row. A unit opens when 80% of the previous one is remembered.
 
 ## Choices
 
+- **Words as data, exercises derived.** A row of the Portuguese vocabulary becomes a lesson and up to five exercises when the app starts. Thousands of exercises take a few hundred kilobytes, work offline and need no generation at run time.
 - **Preact and signals.** A component model for a dozen interactive cards, at a fraction of the size of React.
 - **FSRS instead of fixed intervals.** It adapts to each concept and needs fewer reviews for the same retention.
 - **localStorage instead of IndexedDB.** Progress is one small document, and a synchronous write survives Android killing the app right after an answer. Data that cannot be read is set aside, never overwritten.
