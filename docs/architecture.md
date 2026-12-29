@@ -1,0 +1,31 @@
+# Architecture
+
+## Data flow
+
+1. `core/feed.ts` picks the next card from the topics, the saved progress and the cards already shown. It is a pure function: time and randomness are passed in.
+2. `state/session.ts` appends that card to the feed and records what happens to it: read, answered or scrolled past.
+3. `core/progress.ts` returns a new progress object, which `state/progress.ts` publishes as a signal and saves.
+4. The components in `ui` re-render from the signals.
+
+Only one card is prepared ahead of the visible one, so each choice takes the latest answers into account.
+
+## The memory model
+
+The unit of memory is the **concept**, not the card. A concept has an optional lesson and one or more exercises, from the easiest to the hardest, and FSRS schedules the concept as a whole. The number of right answers in a row decides which exercise comes up.
+
+A concept goes through these steps:
+
+1. **New.** The lesson is shown. Scrolling past it within 3.5 seconds leaves it new, and it rests for half an hour.
+2. **Read.** Its first exercise appears about three cards later.
+3. **In review.** FSRS brings it back after ten minutes, then after days, then after months.
+
+In a path, a concept counts as remembered after two right answers in a row. A unit opens when 80% of the previous one is remembered.
+
+## Choices
+
+- **Preact and signals.** A component model for a dozen interactive cards, at a fraction of the size of React.
+- **FSRS instead of fixed intervals.** It adapts to each concept and needs fewer reviews for the same retention.
+- **localStorage instead of IndexedDB.** Progress is one small document, and a synchronous write survives Android killing the app right after an answer. Data that cannot be read is set aside, never overwritten.
+- **No server.** Cards ship with the app, so it is free to run, private, and works offline. The cost is that new cards need a release, and moving to another device needs an export.
+- **Native `<dialog>`.** Escape and the Android back gesture close it without any extra code.
+- **Optional audio.** Sentences use the voices of the device. The button appears only after an exercise is answered, and only when a voice exists.

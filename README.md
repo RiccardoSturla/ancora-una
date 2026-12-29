@@ -1,0 +1,49 @@
+# Ancora una
+
+[![CI](https://github.com/RiccardoSturla/ancora-una/actions/workflows/ci.yml/badge.svg)](https://github.com/RiccardoSturla/ancora-una/actions/workflows/ci.yml)
+
+A full-screen feed you scroll like short videos, except that you remember what you saw.
+
+_Ancora una_ is Italian for "just one more". Each screen is a card: a short lesson, a question, a sentence to rebuild, a mistake to spot, an estimate, or five calculations against the clock. The app is in Italian, works offline and installs on a phone from the browser.
+
+## How it works
+
+- **One feed, every topic.** European Portuguese, tech news, AI, finance, health data, algorithms and mental arithmetic, mixed by how much you want of each.
+- **Paths and mixes.** Portuguese is a path of eight units: the next one opens when you remember the previous one. The other topics come in any order.
+- **Reviews at the right moment.** [FSRS](https://github.com/open-spaced-repetition/ts-fsrs) schedules each concept for when you are about to forget it.
+- **Exercises that adapt.** Right answers bring harder exercises. Wrong ones bring a different explanation and an easier start.
+- **News that expires.** Every item links to its primary source and disappears after four months.
+- **An end to every session.** After a few minutes the feed suggests a pause.
+- **Private by design.** No account, no server, no tracking. Progress stays on the device and can be exported to a file.
+
+## Development
+
+Requires Node.js 24 or later.
+
+```sh
+npm install
+npm run dev
+```
+
+| Command                        | What it does                                                     |
+| ------------------------------ | ---------------------------------------------------------------- |
+| `npm run lint` / `npm run fix` | Check or fix formatting and lint rules                           |
+| `npm run typecheck`            | Check the types                                                  |
+| `npm test`                     | Unit tests, content checks and a simulated month of use          |
+| `npm run test:e2e`             | Browser tests on a 360 px wide phone, using the installed Chrome |
+| `npm run build`                | Production build in `dist/`                                      |
+
+## Structure
+
+| Folder        | Role                                                                             |
+| ------------- | -------------------------------------------------------------------------------- |
+| `src/content` | Topics and cards. See [Writing content](docs/writing-content.md)                 |
+| `src/core`    | Pure logic: what comes next, scheduling, paths, grading. No DOM, no global state |
+| `src/state`   | Signals that connect the logic to the browser: storage, session, sound, speech   |
+| `src/ui`      | Preact components                                                                |
+
+The reasons behind the main choices are in [Architecture](docs/architecture.md).
+
+## License
+
+[MIT](LICENSE)
