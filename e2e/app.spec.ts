@@ -53,7 +53,8 @@ test('reads a lesson, then finds its question a few cards later', async ({ page 
   await expect(card(page).getByRole('heading')).toHaveText('Il saluto segue la luce');
   await expect.poll(async () => (await saved(page)).concepts['pt-greetings']?.introducedAt).toBeTruthy();
   for (const index of [0, 1, 2]) await nextCard(page, index);
-  await expect(card(page, 3)).toContainText('Ti ricordi?');
+  // One card in ten is golden, and has another label.
+  await expect(card(page, 3)).toContainText(/Ti ricordi\?|Carta d’oro/);
   await expect(card(page, 3)).toContainText('Sono le quattro del pomeriggio');
 });
 

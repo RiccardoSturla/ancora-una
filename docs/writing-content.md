@@ -5,7 +5,7 @@ Cards live in `src/content`, one file per topic, or one per unit for Portuguese.
 ## Rules
 
 - Write cards in plain Italian. Use typographic apostrophes (`’`) and «guillemets» ✓.
-- State only facts you can verify. News needs a primary source and the date of the event ✓, never a blog that reports it.
+- State only facts you can verify. News needs a source and the date of the event ✓: see [Adding news](#adding-news).
 - Never change or reuse a concept `id`: saved progress refers to it.
 - The first option is always the right one. The app shuffles them.
 - Wrong options must be plausible, and clearly wrong to someone who knows the answer.
@@ -78,10 +78,23 @@ News live in `public/news.json`, newest first. The app loads the file while it r
 }
 ```
 
-- Choose what changes how people work: releases of widely used frameworks and languages, and features of Claude and its skills. Leave out rumours, funding rounds and minor versions.
-- `date` is the day of the event, and `source` the page of whoever announced it ✓.
+News cover five areas:
+
+| Area                 | What belongs there                                                       |
+| -------------------- | ------------------------------------------------------------------------ |
+| AI                   | New models, techniques, papers that change what is possible              |
+| Development          | Widely used frameworks and languages, features of Claude and its skills  |
+| Longevity and health | Studies on ageing, new treatments, decisions of health authorities       |
+| Economy              | Central banks, laws, data and company news that explain where things go  |
+| Science and world    | Discoveries, energy, space, and events that people will still talk about |
+
+- Choose what will still matter in three months. Leave out rumours, funding rounds, minor versions, market moves of the day and opinions.
+- `source` is a page anyone can read ✓. Use the announcement for companies and institutions, the paper or its abstract for studies, and a newspaper that reported the event for everything else.
+- For a study, say what kind it is: in people, animals or cells, how many took part, and whether it is a preprint not reviewed yet. A link between two things is not a cause. Never give medical or financial advice.
+- `date` is the day of the event, or of publication for a study.
 - The `id` starts with `news-` ✓, and exercises are of type `choice` ✓.
 - Say what changes for the reader, and ask about that rather than about names or numbers.
+- A pull request from a `claude/news-…` branch is merged without a review when the checks pass and all it does is add items to this file.
 - Items stop appearing 120 days after their date. Keep them in the file: saved cards refer to them.
 
 ## Adding a topic
