@@ -146,7 +146,7 @@ export function toggleSaved(conceptId: string): void {
   commit({ ...progress.value, concepts: { ...progress.value.concepts, [conceptId]: concept } });
 }
 
-export function flushSeconds(): void {
+function flushSeconds(): void {
   if (unsavedSeconds === 0) return;
   commit(addSeconds(progress.value, Date.now(), unsavedSeconds));
   unsavedSeconds = 0;

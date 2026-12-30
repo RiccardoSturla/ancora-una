@@ -66,7 +66,7 @@ const isFresh = (concept: Concept, now: number): boolean =>
   concept.date === undefined || now - Date.parse(concept.date) < NEWS_LIFETIME;
 
 /** Concepts the topic can currently show, new or not. */
-export function availableConcepts(topic: Topic, progress: Progress, now: number): readonly Concept[] {
+function availableConcepts(topic: Topic, progress: Progress, now: number): readonly Concept[] {
   switch (topic.mode) {
     case 'path': {
       const start = progress.topics[topic.id]?.startUnit ?? 0;

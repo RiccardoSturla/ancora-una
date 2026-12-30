@@ -54,7 +54,7 @@ export interface Progress {
   settings: Settings;
 }
 
-export const EMPTY_DAY: DayStats = { correct: 0, answered: 0, points: 0, seconds: 0, goalMet: false };
+const EMPTY_DAY: DayStats = { correct: 0, answered: 0, points: 0, seconds: 0, goalMet: false };
 const MAX_SPRINT_RUNS = 60;
 
 export function emptyProgress(): Progress {
