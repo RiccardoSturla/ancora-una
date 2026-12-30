@@ -8,7 +8,7 @@ _Ancora una_ is Italian for "just one more". Each screen is a card: a short less
 
 ## How it works
 
-- **One feed, every topic.** European Portuguese, news, AI, finance, health data, algorithms and mental arithmetic, mixed by how much you want of each.
+- **One feed, every topic.** European Portuguese, news, AI, science, psychology, finance, health data, algorithms and mental arithmetic, mixed by how much you want of each.
 - **A full Portuguese course.** 32 units from zero to A2: over 1,500 words, 57 verb tables, grammar and short texts, for more than 8,500 exercises. A unit opens when you remember the previous one. The other topics come in any order.
 - **Reviews at the right moment.** [FSRS](https://github.com/open-spaced-repetition/ts-fsrs) schedules each concept for when you are about to forget it.
 - **Exercises that adapt.** Right answers bring harder exercises, from recognising a word to writing it. Wrong ones bring a different explanation and an easier start.

@@ -116,6 +116,10 @@ export const algorithms: MixTopic = {
     },
     {
       id: 'algo-build-heap',
+      lesson: {
+        title: 'Costruire un heap costa meno di quanto sembri',
+        body: 'Un heap è un albero in cui ogni nodo è più piccolo dei suoi figli, quindi il minimo è sempre in cima. Partendo da un array si sistemano i nodi dal basso verso l’alto: metà sono foglie e non richiedono lavoro.',
+      },
       exercises: [
         {
           type: 'choice',
@@ -127,6 +131,10 @@ export const algorithms: MixTopic = {
     },
     {
       id: 'algo-bellman-ford',
+      lesson: {
+        title: 'Quando una strada ti fa guadagnare',
+        body: 'In alcuni grafi un arco può avere peso negativo, per esempio uno sconto. Bellman-Ford riguarda tutti gli archi più volte e accetta anche questi casi. È più lento di Dijkstra, ma si accorge anche dei cicli che farebbero scendere il costo all’infinito.',
+      },
       exercises: [
         {
           type: 'choice',
@@ -139,6 +147,10 @@ export const algorithms: MixTopic = {
     },
     {
       id: 'algo-sliding-window',
+      lesson: {
+        title: 'Una finestra che scorre sul testo',
+        body: 'Per cercare un tratto con una certa proprietà non serve ripartire ogni volta da zero. Si tiene una finestra: si allarga a destra finché la regola vale e si stringe da sinistra quando si rompe.',
+      },
       exercises: [
         {
           type: 'choice',
@@ -150,6 +162,10 @@ export const algorithms: MixTopic = {
     },
     {
       id: 'algo-dict-worst-case',
+      lesson: {
+        title: 'Il dizionario veloce, quasi sempre',
+        body: 'Un dict di Python calcola l’hash della chiave e va dritto alla casella giusta. Se due chiavi finiscono nella stessa casella deve cercare altrove. Di solito capita di rado, e la ricerca non dipende da quanti elementi ci sono.',
+      },
       exercises: [
         {
           type: 'choice',
@@ -161,6 +177,10 @@ export const algorithms: MixTopic = {
     },
     {
       id: 'algo-quicksort-worst-case',
+      lesson: {
+        title: 'Il punto debole di Quicksort',
+        body: 'Quicksort sceglie un elemento, il pivot, mette i più piccoli da una parte e i più grandi dall’altra, poi ripete. Va veloce se le due parti sono simili. Se il pivot è sempre il più piccolo, ogni giro sistema un solo elemento.',
+      },
       exercises: [
         {
           type: 'choice',
@@ -172,6 +192,10 @@ export const algorithms: MixTopic = {
     },
     {
       id: 'algo-binary-search-steps',
+      lesson: {
+        title: 'Indovinare un numero tra un miliardo',
+        body: 'Se cerchi in un elenco ordinato, guarda nel mezzo: a ogni domanda scarti metà degli elementi. Raddoppiare l’elenco costa solo un passo in più. Con mille elementi bastano circa 10 passi.',
+      },
       exercises: [
         {
           type: 'estimate',
@@ -183,6 +207,269 @@ export const algorithms: MixTopic = {
           step: 1,
           unit: 'passi',
           why: '2³⁰ è circa 1,07 miliardi: ogni passo dimezza.',
+        },
+      ],
+    },
+    {
+      id: 'algo-birthday',
+      lesson: {
+        title: 'In 23 bastano due compleanni uguali',
+        body: 'Con 23 persone in una stanza la probabilità che due compiano gli anni lo stesso giorno supera il 50%. Contano le coppie, che sono 253. Per lo stesso motivo due file diversi possono avere la stessa impronta hash molto prima di quanto sembri.',
+      },
+      exercises: [
+        {
+          type: 'choice',
+          prompt: 'Quante persone bastano per avere più del 50% di probabilità di due compleanni uguali?',
+          options: ['23', '183', '57', '365'],
+          why: '23 persone formano 253 coppie, e ogni coppia è un’occasione.',
+        },
+      ],
+    },
+    {
+      id: 'algo-greedy-coins',
+      lesson: {
+        title: 'Scegliere sempre il meglio può costare caro',
+        body: 'Con monete da 1, 3 e 4 devi dare 6 di resto. Prendendo ogni volta la moneta più grande dai 4 + 1 + 1. Bastavano due monete da 3. Un algoritmo «greedy» è veloce, ma va dimostrato che funzioni per quel problema.',
+      },
+      exercises: [
+        {
+          type: 'choice',
+          prompt: 'Hai monete da 1, 3 e 4 e devi dare 6 di resto. Quante monete servono al minimo?',
+          options: ['2', '3', '4', '1'],
+          why: '3 + 3. Partire dalla moneta più grande porta a usarne tre.',
+        },
+      ],
+    },
+    {
+      id: 'algo-memoization',
+      lesson: {
+        title: 'Non rifare lo stesso conto',
+        body: 'Calcolare i numeri di Fibonacci seguendo la definizione ripete gli stessi conti milioni di volte. Se salvi ogni risultato la prima volta che lo trovi, per il cinquantesimo numero bastano circa 50 passi. È la memoization.',
+      },
+      exercises: [
+        {
+          type: 'choice',
+          prompt: 'Che cosa fa la memoization?',
+          options: [
+            'Salva i risultati già calcolati per riusarli',
+            'Ordina i dati prima di usarli',
+            'Divide il lavoro tra più computer',
+          ],
+          why: 'Scambia un po’ di memoria con moltissimo tempo.',
+        },
+      ],
+    },
+    {
+      id: 'algo-floating-point',
+      lesson: {
+        title: '0,1 + 0,2 non fa 0,3',
+        body: 'In binario 0,1 è un numero periodico, come un terzo in decimale. Il computer lo arrotonda, e in molti linguaggi 0,1 + 0,2 dà 0,30000000000000004. Per il denaro si usano centesimi interi o tipi decimali.',
+      },
+      exercises: [
+        {
+          type: 'choice',
+          prompt: 'Come conviene salvare gli importi in euro in un programma?',
+          options: ['In centesimi, con numeri interi', 'In euro, con numeri a virgola mobile', 'Come testo'],
+          why: 'Gli interi si sommano senza arrotondamenti.',
+        },
+      ],
+    },
+    {
+      id: 'algo-p-vs-np',
+      lesson: {
+        title: 'Controllare è più facile che trovare',
+        body: 'Verificare un sudoku risolto è veloce, risolverne uno enorme no. P contro NP chiede se ogni problema facile da controllare sia anche facile da risolvere. Quasi tutti pensano di no, ma nessuno l’ha dimostrato: c’è in palio un milione di dollari.',
+      },
+      exercises: [
+        {
+          type: 'choice',
+          prompt: 'Che cosa chiede il problema P contro NP?',
+          options: [
+            'Se ciò che si verifica in fretta si risolve in fretta',
+            'Se i computer possono pensare',
+            'Se esistono numeri primi infiniti',
+          ],
+          why: 'È uno dei sette problemi del millennio del Clay Mathematics Institute.',
+        },
+      ],
+    },
+    {
+      id: 'algo-lru-cache',
+      lesson: {
+        title: 'Butta ciò che non usi da più tempo',
+        body: 'Una cache ha poco spazio: quando è piena, qualcosa deve uscire. La regola LRU elimina l’elemento usato meno di recente. Con una tabella hash e una lista collegata, leggere e aggiornare costa O(1).',
+      },
+      exercises: [
+        {
+          type: 'choice',
+          prompt: 'Una cache LRU è piena. Quale elemento elimina?',
+          options: ['Quello non usato da più tempo', 'Quello più grande', 'L’ultimo inserito'],
+          why: 'LRU sta per «least recently used».',
+        },
+      ],
+    },
+    {
+      id: 'algo-pagerank',
+      lesson: {
+        title: 'Un link è un voto',
+        body: 'Il primo Google ordinava le pagine con PageRank: una pagina conta se la linkano pagine che contano. Sembra un giro vizioso, ma basta ripetere il calcolo e i valori si stabilizzano. È la probabilità di finire lì cliccando a caso.',
+      },
+      exercises: [
+        {
+          type: 'choice',
+          prompt: 'Secondo PageRank, che cosa rende importante una pagina web?',
+          options: [
+            'I link da altre pagine importanti',
+            'Il numero di parole che contiene',
+            'Quanto è recente',
+          ],
+          why: 'Un link da una pagina importante pesa più di cento link da pagine sconosciute.',
+        },
+      ],
+    },
+    {
+      id: 'algo-public-key',
+      lesson: {
+        title: 'Un lucchetto che chiunque può chiudere',
+        body: 'Nella crittografia a chiave pubblica distribuisci a tutti un lucchetto aperto e tieni per te la chiave. Chiunque può chiudere un messaggio, solo tu puoi aprirlo. RSA si basa sul fatto che moltiplicare due primi enormi è facile, e tornare indietro no.',
+      },
+      exercises: [
+        {
+          type: 'choice',
+          prompt:
+            'Nella crittografia a chiave pubblica, quale chiave serve per leggere un messaggio cifrato per te?',
+          options: ['La tua chiave privata', 'La tua chiave pubblica', 'La chiave privata di chi scrive'],
+          why: 'Quella pubblica serve a cifrare, e può averla chiunque.',
+        },
+      ],
+    },
+    {
+      id: 'algo-huffman',
+      lesson: {
+        title: 'Le lettere frequenti in poco spazio',
+        body: 'Nel codice Morse la E è un solo punto. La codifica di Huffman fa lo stesso in modo ottimale: simboli frequenti con pochi bit, rari con molti, e nessun codice è l’inizio di un altro. La usano ancora ZIP e JPEG.',
+      },
+      exercises: [
+        {
+          type: 'choice',
+          prompt: 'Come risparmia spazio la codifica di Huffman?',
+          options: [
+            'Dà codici corti ai simboli frequenti',
+            'Elimina i simboli rari',
+            'Mette i simboli in ordine alfabetico',
+          ],
+          why: 'È senza perdita: si torna esattamente al testo di partenza.',
+        },
+      ],
+    },
+    {
+      id: 'algo-database-index',
+      lesson: {
+        title: 'Perché un indice accelera una ricerca',
+        body: 'Senza indice un database legge tutte le righe. Con un indice, di solito un albero B, trova una riga tra milioni in pochi passi. In cambio ogni inserimento è un po’ più lento, perché va aggiornato anche l’indice.',
+      },
+      exercises: [
+        {
+          type: 'choice',
+          prompt: 'Che cosa peggiora aggiungendo un indice a una tabella di un database?',
+          options: ['La velocità di scrittura', 'La velocità delle ricerche', 'La precisione dei risultati'],
+          why: 'Per questo non si mette un indice su ogni colonna.',
+        },
+      ],
+    },
+    {
+      id: 'algo-stable-sort',
+      lesson: {
+        title: 'Ordinare senza mescolare i pari',
+        body: 'Un ordinamento è stabile se gli elementi uguali restano nell’ordine di prima. Hai una lista per nome e la ordini per città: con un algoritmo stabile, dentro ogni città i nomi restano in ordine alfabetico.',
+      },
+      exercises: [
+        {
+          type: 'choice',
+          prompt:
+            'Ordini per città una lista già in ordine di nome, con un ordinamento stabile. Dentro ogni città…',
+          options: [
+            'i nomi restano in ordine alfabetico',
+            'i nomi sono in ordine casuale',
+            'i nomi sono al contrario',
+          ],
+          why: 'Merge sort e Timsort sono stabili, quicksort di solito no.',
+        },
+      ],
+    },
+    {
+      id: 'algo-topological-sort',
+      lesson: {
+        title: 'Prima i calzini, poi le scarpe',
+        body: 'Se alcune attività dipendono da altre, l’ordinamento topologico trova una sequenza che rispetta tutte le dipendenze. Lo usano i gestori di pacchetti e i fogli di calcolo. Se c’è un ciclo, «A prima di B prima di A», non esiste soluzione.',
+      },
+      exercises: [
+        {
+          type: 'choice',
+          prompt: 'Quando è impossibile ordinare delle attività rispettando le dipendenze?',
+          options: [
+            'Quando le dipendenze formano un ciclo',
+            'Quando sono più di mille',
+            'Quando due sono indipendenti',
+          ],
+          why: 'È l’errore che un foglio di calcolo chiama «riferimento circolare».',
+        },
+      ],
+    },
+    {
+      id: 'algo-halting',
+      lesson: {
+        title: 'Il programma che nessuno può scrivere',
+        body: 'Nel 1936 Alan Turing dimostrò che nessun programma può dire, per qualsiasi altro programma, se prima o poi si fermerà. Non è questione di computer lenti: è impossibile per principio.',
+      },
+      exercises: [
+        {
+          type: 'choice',
+          prompt: 'Che cosa dimostrò Alan Turing sul problema della fermata?',
+          options: [
+            'Nessun programma può risolverlo in tutti i casi',
+            'Serve un computer più veloce',
+            'Ogni programma prima o poi si ferma',
+          ],
+          why: 'Per molti programmi singoli si può rispondere. È la regola generale che non esiste.',
+        },
+      ],
+    },
+    {
+      id: 'algo-race-condition',
+      lesson: {
+        title: 'Due prelievi, un solo saldo',
+        body: 'Due programmi leggono insieme un saldo di 100, tolgono 30 ciascuno e scrivono 70. Sono usciti 60 euro, ma il saldo è sceso solo di 30. È una race condition: il risultato dipende da chi arriva prima.',
+      },
+      exercises: [
+        {
+          type: 'choice',
+          prompt: 'Due programmi leggono 100, tolgono 30 ciascuno e salvano 70. Come si evita l’errore?',
+          options: [
+            'Lasciando lavorare sul saldo uno alla volta',
+            'Usando un computer più veloce',
+            'Leggendo il saldo due volte',
+          ],
+          why: 'Lock e transazioni rendono indivisibile la sequenza leggi, calcola, scrivi.',
+        },
+      ],
+    },
+    {
+      id: 'algo-dijkstra',
+      lesson: {
+        title: 'La strada più breve, un passo alla volta',
+        body: 'L’algoritmo di Dijkstra parte da un punto e visita sempre il luogo non ancora visitato più vicino. Quando ci arriva, quella distanza è definitiva. L’idea venne a Edsger Dijkstra nel 1956, in un bar, in circa venti minuti.',
+      },
+      exercises: [
+        {
+          type: 'choice',
+          prompt: 'Quale luogo visita ogni volta l’algoritmo di Dijkstra?',
+          options: [
+            'Il più vicino alla partenza tra quelli non visitati',
+            'Il più vicino all’arrivo',
+            'Uno a caso',
+          ],
+          why: 'Così, con distanze mai negative, nessuna strada scoperta dopo può essere più corta.',
         },
       ],
     },

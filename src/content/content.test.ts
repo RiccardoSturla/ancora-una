@@ -136,6 +136,10 @@ describe('content', () => {
     expect(standsAlone(prompt)).toBe(false);
   });
 
+  it('has something to read before every question', () => {
+    expect(concepts.filter(({ concept }) => !concept.lesson).map(({ concept }) => concept.id)).toEqual([]);
+  });
+
   it('teaches every path concept in two ways and practises it more than once', () => {
     const incomplete = concepts
       .filter(

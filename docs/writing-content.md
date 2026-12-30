@@ -41,6 +41,8 @@ Texts must fit a 360 px wide phone.
 }
 ```
 
+The feed shows two new cards for each question, so lessons run out sooner than questions: give every concept a lesson ✓. Outside the paths one exercise is enough.
+
 Concepts of a path need a lesson, a hint and at least two exercises ✓.
 
 For `order` exercises, list every other valid sentence that the tiles allow in `accept`.
