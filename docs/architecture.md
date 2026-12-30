@@ -31,10 +31,11 @@ Reading comes first: two new cards for each question, calculations included, as 
 ## Choices
 
 - **Words as data, exercises derived.** A row of the Portuguese vocabulary becomes a lesson and up to five exercises when the app starts. Thousands of exercises take a few hundred kilobytes, work offline and need no generation at run time.
-- **News in a file of their own.** The app loads `news.json` when it opens, when it comes back to the foreground and when the unread items run out, at most every ten minutes. New items reach the phone without a new version of the app. The last file is kept for offline use, and items that an older app cannot show are left out.
+- **News and new lessons in data files.** The app loads `news.json` and `lessons.json` when it opens, when it comes back to the foreground and when unread cards run out, at most every ten minutes. New cards reach the phone without a new version of the app. The last files are kept for offline use, and cards that an older app cannot show are left out.
+- **Automatic cards are data, never code.** A scheduled task proposes news and lessons twice a week, and a workflow merges them without a review. It accepts only additions to one of the two files, so a mistake can be a wrong card but not a broken app.
 - **Preact and signals.** A component model for a dozen interactive cards, at a fraction of the size of React.
 - **FSRS instead of fixed intervals.** It adapts to each concept and needs fewer reviews for the same retention.
 - **localStorage instead of IndexedDB.** Progress is one small document, and a synchronous write survives Android killing the app right after an answer. Data that cannot be read is set aside, never overwritten.
-- **No server.** Cards ship with the app, and news are a static file, so it is free to run, private, and works offline. The cost is that new cards need a release, and moving to another device needs an export.
+- **No server.** Cards ship with the app, and what is added later is a static file, so it is free to run, private, and works offline. The cost is that new cards need a release, and moving to another device needs an export.
 - **Native `<dialog>`.** Escape and the Android back gesture close it without any extra code.
 - **Optional audio.** Sentences use the voices of the device. The button appears only after an exercise is answered, and only when a voice exists.

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { conceptsOf } from '../core/feed';
 import { isOrderCorrect } from '../core/grading';
-import { parseNews } from '../core/news';
+import { parseLessons, parseNews } from '../core/remote';
 import { topics as bundledTopics } from '.';
 import type { Concept, Exercise } from './types';
 
@@ -10,7 +10,16 @@ const LIMITS = { title: 60, body: 340, prompt: 130, option: 60, why: 200, hint: 
 
 const newsFile = readFileSync('public/news.json', 'utf8');
 const news = parseNews(newsFile) ?? [];
-const topics = bundledTopics.map((topic) => (topic.mode === 'news' ? { ...topic, concepts: news } : topic));
+const lessonsFile = readFileSync('public/lessons.json', 'utf8');
+const lessons = parseLessons(lessonsFile) ?? [];
+const topics = bundledTopics.map((topic) => {
+  if (topic.mode === 'news') return { ...topic, concepts: news };
+  if (topic.mode === 'path') return topic;
+  return {
+    ...topic,
+    concepts: [...topic.concepts, ...lessons.filter((lesson) => lesson.topic === topic.id)],
+  };
+});
 
 const concepts = topics.flatMap((topic) => conceptsOf(topic).map((concept) => ({ topic, concept })));
 
@@ -163,6 +172,18 @@ describe('content', () => {
     const ids = (JSON.parse(newsFile) as { id: string }[]).map(({ id }) => id);
     expect(news.map(({ id }) => id)).toEqual(ids);
     expect(news.length).toBeGreaterThan(0);
+  });
+
+  it('has a lessons file that the app reads in full, for topics it can add to', () => {
+    const ids = (JSON.parse(lessonsFile) as { id: string }[]).map(({ id }) => id);
+    expect(lessons.map(({ id }) => id)).toEqual(ids);
+    const mixed = topics.filter(({ mode }) => mode === 'mix').map(({ id }) => id);
+    expect(lessons.filter(({ topic }) => !mixed.includes(topic)).map(({ id }) => id)).toEqual([]);
+  });
+
+  it('never tells the same lesson twice', () => {
+    const titles = concepts.flatMap(({ concept }) => concept.lesson?.title.toLowerCase() ?? []);
+    expect(duplicates(titles)).toEqual([]);
   });
 
   it('uses straight Italian typography', () => {

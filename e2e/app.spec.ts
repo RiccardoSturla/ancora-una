@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, type Page, test } from '@playwright/test';
 import { portuguese } from '../src/content/portuguese';
+import { science } from '../src/content/science';
 import { emptyProgress, type Progress, recordAnswer } from '../src/core/progress';
 
 const STORAGE_KEY = 'ancora-una.progress';
@@ -309,6 +310,25 @@ test('keeps the news for offline use, and ignores a broken file', async ({ page,
   await context.setOffline(true);
   await page.reload();
   await expect(card(page)).toContainText('Notizia uno');
+});
+
+test('goes on with the lessons added after the app was built, also offline', async ({ page, context }) => {
+  const { date, ...lesson } = newsItem('due');
+  await page.route('**/lessons.json', (route) =>
+    route.fulfill({ json: [{ ...lesson, id: 'lesson-due', topic: 'science' }] }),
+  );
+  await open(page, {
+    ...only('science'),
+    concepts: Object.fromEntries(science.concepts.map(({ id }) => [id, { streak: 2, introducedAt: 1 }])),
+  });
+  await expect
+    .poll(() => page.evaluate(() => localStorage.getItem('ancora-una.lessons')))
+    .toContain('Notizia due');
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.unroute('**/lessons.json');
+  await context.setOffline(true);
+  await page.reload();
+  await expect(card(page).getByRole('heading')).toHaveText('Notizia due');
 });
 
 test('every exercise fits a small phone, and answers stay reachable', async ({ page }) => {

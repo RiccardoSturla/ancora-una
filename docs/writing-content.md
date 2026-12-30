@@ -100,6 +100,27 @@ News cover five areas:
 - A pull request from a `claude/news-…` branch is merged without a review when the checks pass and all it does is add items to this file.
 - Items stop appearing 120 days after their date. Keep them in the file: saved cards refer to them.
 
+## Adding lessons between versions
+
+`public/lessons.json` holds lessons for the topics of mode `mix`, loaded while the app runs like the news. They are for what stays true: ideas, methods, famous results. What happened this week is news.
+
+```json
+{
+  "id": "lesson-sci-aurora",
+  "topic": "science",
+  "lesson": { "title": "…", "body": "…", "source": "https://www.nasa.gov/…" },
+  "exercises": [{ "type": "choice", "prompt": "…", "options": ["right", "wrong", "wrong"], "why": "…" }]
+}
+```
+
+- The `id` starts with `lesson-` ✓, and `topic` is the `id` of a topic of mode `mix` ✓.
+- `source` is a page anyone can read ✓, and every number, name and date of the lesson is on it. If a claim is popular but disputed, say so in the lesson.
+- One idea per lesson, one that is worth telling a friend: a surprising fact and its reason, or a tool for thinking. Not a definition.
+- Before writing, search the titles and the ids of `src/content` and of this file: the same idea must not come back in other words.
+- Exercises are of type `choice` ✓, and one is enough. Ask to use the idea rather than to repeat it.
+- New lessons go at the end of the file. Never remove one: saved cards refer to it.
+- A pull request from a `claude/lessons-…` branch is merged without a review when the checks pass and all it does is add lessons to this file.
+
 ## Adding a topic
 
 Create the file, then add the topic to the list in `src/content/index.ts`. Choose the `mode`:

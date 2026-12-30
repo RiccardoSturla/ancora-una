@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
-  # Started by merge-news, because a merge made by a workflow does not count as a push.
+  # Started by merge-cards, because a merge made by a workflow does not count as a push.
   workflow_dispatch:
 
 permissions:
@@ -38,14 +38,14 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
 
-  # Publishes the news proposed by the scheduled task. Any other change waits for a person.
-  merge-news:
+  # Publishes the news and the lessons proposed by the scheduled task. Any other change waits for a person.
+  merge-cards:
     needs: [check, e2e]
     if: >-
       github.event_name == 'pull_request' &&
       github.event.pull_request.head.repo.full_name == github.repository &&
       github.event.pull_request.user.login == github.repository_owner &&
-      startsWith(github.head_ref, 'claude/news-')
+      (startsWith(github.head_ref, 'claude/news-') || startsWith(github.head_ref, 'claude/lessons-'))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -55,6 +55,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
+      FILE: ${{ startsWith(github.head_ref, 'claude/news-') && 'public/news.json' || 'public/lessons.json' }}
       HEAD: ${{ github.event.pull_request.head.sha }}
       NUMBER: ${{ github.event.pull_request.number }}
       TITLE: ${{ github.event.pull_request.title }}
@@ -63,11 +64,11 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
-      - name: Check that it only adds news
+      - name: Check that it only adds cards
         run: |
           base=$(git merge-base origin/main "$HEAD")
-          test "$(git diff --name-only "$base" "$HEAD")" = public/news.json
-          git show "$base:public/news.json" | jq -e --slurpfile new public/news.json '. - $new[0] == []'
+          test "$(git diff --name-only "$base" "$HEAD")" = "$FILE"
+          git show "$base:$FILE" | jq -e --slurpfile new "$FILE" '. - $new[0] == []'
       - run: gh pr merge "$NUMBER" --squash --delete-branch --match-head-commit "$HEAD" --subject "$TITLE (#$NUMBER)" --body ""
       - run: gh workflow run ci.yml --ref main
       # The cloud session signs the description, and cannot remove the signature itself.

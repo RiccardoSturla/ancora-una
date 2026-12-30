@@ -14,8 +14,8 @@ import {
 } from '../core/progress';
 import { getConcept, getTopic, topics } from './catalog';
 import { playAnswerSound, showBurst, showToast, vibrate } from './feedback';
-import { refillNews } from './news';
 import { commit, progress } from './progress';
+import { refillCards } from './remote';
 
 /** A card in the feed. The key is stable, so that answered cards keep their state. */
 export type FeedItem = FeedCard & { key: number };
@@ -68,7 +68,7 @@ export function activate(index: number): void {
   }
   activeIndex.value = index;
   fill();
-  refillNews();
+  refillCards();
 }
 
 export function markRead(item: FeedItem & { kind: 'lesson' }): void {

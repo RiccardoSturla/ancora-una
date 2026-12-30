@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { mergeNews, parseNews } from './news';
+import { mergeCards, parseLessons, parseNews } from './remote';
 
 const item = (id: string, change: object = {}) => ({
   id,
@@ -34,18 +34,29 @@ describe('parseNews', () => {
   });
 });
 
-describe('mergeNews', () => {
+describe('parseLessons', () => {
+  it('asks for a topic and an id of its own', () => {
+    const items = [
+      item('lesson-good', { topic: 'ai', date: undefined }),
+      item('lesson-no-topic'),
+      item('ai-tokens', { topic: 'ai' }),
+    ];
+    expect(parseLessons(JSON.stringify(items))?.map(({ id }) => id)).toEqual(['lesson-good']);
+  });
+});
+
+describe('mergeCards', () => {
   const parse = (...items: unknown[]) => parseNews(JSON.stringify(items)) ?? [];
 
   it('adds what is new without touching or losing what is known', () => {
     const known = parse(item('news-a'), item('news-b'));
-    const merged = mergeNews(known, parse(item('news-b', { date: '2026-12-09' }), item('news-c')));
+    const merged = mergeCards(known, parse(item('news-b', { date: '2026-12-09' }), item('news-c')));
     expect(merged.map(({ id }) => id)).toEqual(['news-a', 'news-b', 'news-c']);
     expect(merged[1]).toBe(known[1]);
   });
 
   it('returns the same list when nothing is new', () => {
     const known = parse(item('news-a'));
-    expect(mergeNews(known, parse(item('news-a')))).toBe(known);
+    expect(mergeCards(known, parse(item('news-a')))).toBe(known);
   });
 });

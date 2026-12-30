@@ -2,13 +2,19 @@ import { computed, signal } from '@preact/signals';
 import { topics as bundledTopics } from '../content';
 import type { Concept, Topic } from '../content/types';
 import { conceptsOf } from '../core/feed';
-import { loadNews } from './storage';
+import { loadLessons, loadNews } from './storage';
 
-export const newsItems = signal<readonly Concept[]>(loadNews());
+export const newsItems = signal(loadNews());
+export const lessons = signal(loadLessons());
 
-/** The bundled topics, with the news loaded so far. */
+/** The bundled topics, with the news and the lessons loaded so far. */
 export const topics = computed<readonly Topic[]>(() =>
-  bundledTopics.map((topic) => (topic.mode === 'news' ? { ...topic, concepts: newsItems.value } : topic)),
+  bundledTopics.map((topic) => {
+    if (topic.mode === 'news') return { ...topic, concepts: newsItems.value };
+    if (topic.mode === 'path') return topic;
+    const added = lessons.value.filter((lesson) => lesson.topic === topic.id);
+    return added.length ? { ...topic, concepts: [...topic.concepts, ...added] } : topic;
+  }),
 );
 
 const topicsById = computed(() => new Map(topics.value.map((topic) => [topic.id, topic])));
@@ -23,7 +29,7 @@ export function getTopic(id: string): Topic {
 
 /** For saved progress, which may refer to concepts that were removed. */
 export const findConcept = (id: string): Concept | undefined =>
-  bundledConcepts.get(id) ?? newsItems.value.find((item) => item.id === id);
+  bundledConcepts.get(id) ?? [...newsItems.value, ...lessons.value].find((item) => item.id === id);
 
 export function getConcept(id: string): Concept {
   const concept = findConcept(id);

@@ -1,9 +1,10 @@
 import type { Concept } from '../content/types';
-import { parseNews } from '../core/news';
 import { emptyProgress, type Progress, parseProgress } from '../core/progress';
+import { parseLessons, parseNews, type RemoteLesson } from '../core/remote';
 
 export const STORAGE_KEY = 'ancora-una.progress';
 const NEWS_KEY = 'ancora-una.news';
+const LESSONS_KEY = 'ancora-una.lessons';
 
 /**
  * localStorage rather than IndexedDB: progress is a small document, and a synchronous write
@@ -29,14 +30,23 @@ export function saveProgress(progress: Progress, storage: Storage = localStorage
   }
 }
 
-/** The news of the last visit, so that they are there offline and from the first card. */
+/** The cards of the last visit, so that they are there offline and from the start. */
 export const loadNews = (storage: Storage = localStorage): readonly Concept[] =>
   parseNews(storage.getItem(NEWS_KEY) ?? '') ?? [];
 
-export function saveNews(json: string, storage: Storage = localStorage): void {
+export const loadLessons = (storage: Storage = localStorage): readonly RemoteLesson[] =>
+  parseLessons(storage.getItem(LESSONS_KEY) ?? '') ?? [];
+
+function saveCards(key: string, json: string, storage: Storage): void {
   try {
-    storage.setItem(NEWS_KEY, json);
+    storage.setItem(key, json);
   } catch {
-    // No room left: the news stay available until the app is closed.
+    // No room left: the cards stay available until the app is closed.
   }
 }
+
+export const saveNews = (json: string, storage: Storage = localStorage): void =>
+  saveCards(NEWS_KEY, json, storage);
+
+export const saveLessons = (json: string, storage: Storage = localStorage): void =>
+  saveCards(LESSONS_KEY, json, storage);
