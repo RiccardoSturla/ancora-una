@@ -1,1 +1,422 @@
-[]
+[
+  {
+    "id": "lesson-ai-adversarial-panda",
+    "topic": "ai",
+    "lesson": {
+      "title": "Il panda che diventa un gibbone",
+      "body": "Aggiungendo a una foto di panda un disturbo quasi invisibile, ma calcolato apposta, in uno studio del 2015 dei ricercatori fecero cambiare idea a una rete: da «panda» al 57,7% a «gibbone» al 99,3%. Per noi la foto restava un panda. La rete non guarda un’immagine come la guardiamo noi.",
+      "source": "https://arxiv.org/pdf/1412.6572"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Una rete riconosce le immagini con grande sicurezza. La sicurezza esclude che un ritocco invisibile la inganni?",
+        "options": [
+          "No: può sbagliare con sicurezza anche dopo ritocchi minimi",
+          "Sì: se è sicura, un ritocco invisibile non può contare",
+          "Sì: sbaglia solo se anche una persona non capisce la foto"
+        ],
+        "why": "Un disturbo studiato apposta può portare la rete a una risposta sbagliata, e con una fiducia altissima."
+      }
+    ]
+  },
+  {
+    "id": "lesson-ai-reversal-curse",
+    "topic": "ai",
+    "lesson": {
+      "title": "Sa chi è la madre, ma non di chi è madre",
+      "body": "Un modello che ha imparato «A è B» non sa per forza che «B è A». In uno studio del 2023, GPT-4 diceva chi è la madre di un personaggio famoso, come Tom Cruise, nel 79% dei casi; alla domanda inversa, di chi è madre quella donna, solo nel 33%. Se però la frase è nella conversazione, il contrario lo deduce.",
+      "source": "https://arxiv.org/abs/2309.12288"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Un modello linguistico non sa rispondere «di chi è madre questa donna?». Quale aiuto ha più probabilità di funzionare?",
+        "options": [
+          "Scrivere nella conversazione il legame tra madre e figlio",
+          "Ripetere la stessa domanda con più insistenza",
+          "Chiedergli di rispondere in modo molto breve"
+        ],
+        "why": "Ciò che è scritto nel contesto il modello lo può rovesciare. Il guaio riguarda il verso in cui l’ha imparato durante l’addestramento."
+      }
+    ]
+  },
+  {
+    "id": "lesson-ai-husky-snow",
+    "topic": "ai",
+    "lesson": {
+      "title": "Il lupo riconosciuto dalla neve",
+      "body": "Alcuni ricercatori addestrarono apposta un classificatore difettoso: nelle foto d’esempio tutti i lupi avevano la neve sullo sfondo, gli husky no. Il programma chiamava «lupo» ciò che aveva la neve. Prima di vedere su quali parti dell’immagine si basava, più di un terzo delle persone interpellate si fidava.",
+      "source": "https://arxiv.org/pdf/1602.04938"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Un’IA distingue bene lupi e husky in una prova, ma tutti i lupi erano fotografati sulla neve. Come la controlli?",
+        "options": [
+          "La provo con husky sulla neve e lupi senza neve",
+          "La provo con altre foto identiche a quelle di prima",
+          "Le chiedo quanto è sicura delle sue risposte"
+        ],
+        "why": "Separando l’animale dallo sfondo si scopre che cosa guarda davvero: se un husky sulla neve diventa «lupo», sta guardando la neve."
+      }
+    ]
+  },
+  {
+    "id": "lesson-ai-emergent-mirage",
+    "topic": "ai",
+    "lesson": {
+      "title": "Abilità improvvise o illusione del metro?",
+      "body": "Si diceva che i modelli, crescendo, acquistassero di colpo abilità nuove. Uno studio del 2023 mostra che spesso il salto dipende da come si misura: un voto tutto o niente resta a zero e poi schizza, mentre un voto che premia i passi parziali cresce in modo graduale. Non è detto che valga per ogni abilità.",
+      "source": "https://arxiv.org/abs/2304.15004"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "In un compito un modello passa di colpo da 0 a molto bravo, se conta solo la risposta perfetta. Che cosa controlli?",
+        "options": [
+          "Se un voto con punti parziali mostra una crescita graduale",
+          "Se il modello ha cambiato nome tra una versione e l’altra",
+          "Se ripetendo solo la prova più riuscita il salto resta"
+        ],
+        "why": "Il tutto o niente nasconde i progressi intermedi: con punteggi parziali il salto può diventare una salita regolare."
+      }
+    ]
+  },
+  {
+    "id": "lesson-sci-olbers-dark-sky",
+    "topic": "science",
+    "lesson": {
+      "title": "Il buio della notte è un indizio",
+      "body": "Se l’universo fosse infinito, eterno e fermo, in qualunque direzione lo sguardo finirebbe su una stella e il cielo di notte sarebbe luminoso. È il paradosso di Olbers. Il buio si spiega perché l’universo ha un’età finita e si espande, spostando parte della luce oltre ciò che l’occhio vede.",
+      "source": "https://en.wikipedia.org/wiki/Olbers%27s_paradox"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Perché il cielo buio di notte contraddice l’idea di un universo infinito, eterno e immobile?",
+        "options": [
+          "In ogni direzione dovremmo vedere la luce di una stella",
+          "Le stelle lontane dovrebbero cadere sulla Terra",
+          "Di notte il Sole dovrebbe illuminare comunque il cielo"
+        ],
+        "why": "Con stelle ovunque e tempo infinito, ogni linea dello sguardo arriverebbe a una stella. Il buio dice che qualche ipotesi è falsa."
+      }
+    ]
+  },
+  {
+    "id": "lesson-sci-eratosthenes-shadow",
+    "topic": "science",
+    "lesson": {
+      "title": "Misurare la Terra con un’ombra",
+      "body": "Oltre 2.200 anni fa Eratostene sapeva che a Siene, a mezzogiorno del solstizio d’estate, i pali non facevano ombra, ad Alessandria sì, con un angolo di circa 7,2 gradi: un cinquantesimo di giro. Moltiplicò per 50 la distanza tra le città, circa 5.000 stadi, e stimò il giro della Terra.",
+      "source": "https://en.wikipedia.org/wiki/Eratosthenes"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Con il metodo di Eratostene, due città sulla stessa linea nord-sud hanno ombre che differiscono di 36 gradi. Che cosa ne ricavi?",
+        "options": [
+          "Il giro della Terra è 10 volte la loro distanza",
+          "Il giro della Terra è 36 volte la loro distanza",
+          "La distanza tra le città è pari al raggio della Terra"
+        ],
+        "why": "36 gradi sono un decimo di un giro di 360: la distanza tra le città è un decimo della circonferenza."
+      }
+    ]
+  },
+  {
+    "id": "lesson-sci-helium-sun",
+    "topic": "science",
+    "lesson": {
+      "title": "L’elemento scoperto prima sul Sole",
+      "body": "Nel 1868, durante un’eclissi, si vide nella luce del Sole una riga gialla che non corrispondeva a nulla di noto. Norman Lockyer propose che fosse un elemento nuovo e lo chiamò elio, da helios, Sole. Solo nel 1895 William Ramsay lo isolò sulla Terra, trattando un minerale.",
+      "source": "https://en.wikipedia.org/wiki/Helium"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Come fu possibile riconoscere l’elio sul Sole prima di averlo mai isolato sulla Terra?",
+        "options": [
+          "Lasciava nella luce solare una riga mai vista",
+          "Un frammento di Sole cadde con un meteorite",
+          "Lo si ottenne scaldando dell’aria durante un’eclissi"
+        ],
+        "why": "Ogni elemento lascia nella luce righe caratteristiche: una riga senza proprietario fece pensare a un elemento nuovo."
+      }
+    ]
+  },
+  {
+    "id": "lesson-sci-pigeons-cmb",
+    "topic": "science",
+    "lesson": {
+      "title": "Il fruscio che non erano i piccioni",
+      "body": "Nel 1964 Arno Penzias e Robert Wilson captavano con la loro antenna un fruscio inspiegabile. Controllarono gli strumenti, sfrattarono i piccioni e pulirono gli escrementi: il rumore restava. Era la radiazione di fondo, residuo dell’universo primordiale, prova a favore del Big Bang. Nel 1978 ebbero il Nobel.",
+      "source": "https://en.wikipedia.org/wiki/Discovery_of_cosmic_microwave_background_radiation"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Penzias e Wilson scoprirono la radiazione di fondo cosmico. Che cosa li convinse che il fruscio non era un guasto?",
+        "options": [
+          "Restava anche dopo aver eliminato le cause possibili",
+          "Spariva non appena i piccioni lasciavano l’antenna",
+          "Lo sentivano soltanto quando controllavano gli strumenti"
+        ],
+        "why": "Escluse una per una le spiegazioni banali, ciò che resta merita di essere preso sul serio."
+      }
+    ]
+  },
+  {
+    "id": "lesson-mind-clever-hans",
+    "topic": "mind",
+    "lesson": {
+      "title": "Il cavallo che sembrava saper contare",
+      "body": "In Germania, a inizio Novecento, il cavallo Hans «faceva i conti» battendo lo zoccolo. Lo psicologo Oskar Pfungst scoprì che leggeva minimi segnali involontari di chi domandava. Se lo vedeva, indovinava nell’89% dei casi; se non poteva vederlo, nel 6%. Chi domandava non se ne accorgeva.",
+      "source": "https://en.wikipedia.org/wiki/Clever_Hans"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Vuoi capire se un cane riconosce i numeri o segue i tuoi gesti, come il cavallo Hans. Quale prova è la migliore?",
+        "options": [
+          "Fargli domande da chi non conosce la risposta",
+          "Chiedere al padrone di giurare che non fa gesti",
+          "Ripetere molte volte la prova davanti al padrone"
+        ],
+        "why": "Se chi è davanti all’animale non sa la risposta, non può suggerirla nemmeno senza volerlo."
+      }
+    ]
+  },
+  {
+    "id": "lesson-mind-spotlight-effect",
+    "topic": "mind",
+    "lesson": {
+      "title": "Ti notano meno di quanto credi",
+      "body": "In alcuni esperimenti, a persone con addosso una maglietta vistosa, imbarazzante o lusinghiera, fu chiesto quanti presenti ne avrebbero ricordato il disegno. Ne prevedevano più del reale. È l’effetto riflettore: partiamo da quanto noi ci sentiamo al centro e correggiamo troppo poco.",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/10707330/"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Hai fatto una piccola gaffe in riunione e pensi che tutti la ricordino. Che cosa suggerisce l’effetto riflettore?",
+        "options": [
+          "Probabilmente l’hanno notata meno di quanto temi",
+          "Probabilmente nessuno si è accorto di nulla",
+          "Probabilmente la ricordano più di quanto pensi"
+        ],
+        "why": "Sopravvalutiamo quanto gli altri notano ciò che facciamo: meno di quanto temi non significa per forza zero."
+      }
+    ]
+  },
+  {
+    "id": "lesson-mind-explanatory-depth",
+    "topic": "mind",
+    "lesson": {
+      "title": "Credi di sapere come funziona?",
+      "body": "Prova a spiegare passo per passo come funziona un oggetto di ogni giorno. In un esperimento del 2002, 16 studenti di Yale diedero un voto a quanto capivano certi meccanismi, poi provarono a spiegarli: dopo, il voto scendeva. È l’illusione di profondità esplicativa: scambiamo la familiarità per comprensione.",
+      "source": "https://en.wikipedia.org/wiki/Illusion_of_explanatory_depth"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Ti senti sicuro di sapere come funziona una serratura. Qual è il modo migliore per metterti alla prova?",
+        "options": [
+          "Spiegare a voce ogni passaggio del meccanismo",
+          "Pensare a quante volte ne hai usata una",
+          "Elencare i motivi per cui le serrature sono utili"
+        ],
+        "why": "Spiegare i passaggi fa emergere i buchi. L’uso quotidiano e le opinioni non li toccano."
+      }
+    ]
+  },
+  {
+    "id": "lesson-mind-marshmallow-replication",
+    "topic": "mind",
+    "lesson": {
+      "title": "Il test del marshmallow, rivisto",
+      "body": "Il bambino che resiste al dolcetto avrà più successo? Una replica del 2018, concentrata su figli di madri senza laurea, trovò a 15 anni un legame con i risultati scolastici grande la metà di quello originale. Tenendo conto di famiglia, ambiente e capacità di partenza, si riduceva di due terzi.",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/29799765/"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Uno studio nota che i bambini più pazienti vanno meglio a scuola. Dal caso del marshmallow, che cosa conviene chiedersi?",
+        "options": [
+          "Se famiglia e ambiente spiegano parte del legame",
+          "Se basta insegnare ad aspettare per andare bene",
+          "Se il dolce usato nella prova era abbastanza buono"
+        ],
+        "why": "Due cose che vanno insieme possono dipendere da una terza: controllandola, il legame può ridursi molto."
+      }
+    ]
+  },
+  {
+    "id": "lesson-health-pylori-broth",
+    "topic": "health",
+    "lesson": {
+      "title": "Il medico che bevve i batteri",
+      "body": "Per decenni si incolpavano dell’ulcera soprattutto stress e acidità. Barry Marshall e Robin Warren sospettavano un batterio, Helicobacter pylori. Marshall ne bevve una coltura: in pochi giorni ebbe una gastrite, non un’ulcera, poi prese antibiotici. Nel 2005 i due ricevettero il Nobel.",
+      "source": "https://en.wikipedia.org/wiki/Barry_Marshall"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Marshall bevve Helicobacter pylori e si ammalò di gastrite. Che cosa dimostrò direttamente il suo esperimento su di sé?",
+        "options": [
+          "Che il batterio può causare una gastrite",
+          "Che il batterio provoca ogni tipo di ulcera",
+          "Che lo stress non ha mai effetti sullo stomaco"
+        ],
+        "why": "Un solo caso mostrò il legame con la gastrite. Quello con le ulcere fu sostenuto da altri dati, come la guarigione eliminando il batterio."
+      }
+    ]
+  },
+  {
+    "id": "lesson-health-lind-scurvy",
+    "topic": "health",
+    "lesson": {
+      "title": "Dodici marinai e due arance",
+      "body": "Nel 1747 il medico di bordo James Lind divise dodici marinai malati di scorbuto in sei coppie: stessa dieta, più un rimedio diverso per coppia, dal sidro all’acqua di mare. Chi ricevette arance e limone migliorò di più: in sei giorni, finita la frutta, uno era già in servizio.",
+      "source": "https://en.wikipedia.org/wiki/James_Lind"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Perché Lind diede a tutti i marinai la stessa dieta, cambiando solo il rimedio tra una coppia e l’altra?",
+        "options": [
+          "Così le differenze si potevano attribuire al rimedio",
+          "Così i marinai non capivano di essere malati",
+          "Così ogni rimedio veniva provato su tutti insieme"
+        ],
+        "why": "Se cambia una cosa sola tra i gruppi, è più ragionevole attribuire a quella il risultato diverso."
+      }
+    ]
+  },
+  {
+    "id": "lesson-health-peto-paradox",
+    "topic": "health",
+    "lesson": {
+      "title": "Il paradosso delle balene e del cancro",
+      "body": "Più cellule, più occasioni che una diventi tumorale. Eppure una balena, con circa mille volte le cellule di un essere umano, si ammala di cancro meno di noi: è il paradosso di Peto. Gli elefanti africani hanno 20 copie di TP53, un gene che frena i tumori; noi una sola.",
+      "source": "https://en.wikipedia.org/wiki/Peto%27s_paradox"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Il paradosso di Peto riguarda cancro e dimensioni. Che cosa fa pensare a proposito dei grandi animali?",
+        "options": [
+          "Che l’evoluzione li abbia dotati di difese più forti",
+          "Che le loro cellule non possano mai diventare tumorali",
+          "Che il numero di cellule di un animale si possa ignorare"
+        ],
+        "why": "Se il rischio per cellula fosse uguale in tutte le specie, i giganti si ammalerebbero molto di più: qualcosa li protegge meglio."
+      }
+    ]
+  },
+  {
+    "id": "lesson-fin-tulip-myth",
+    "topic": "finance",
+    "lesson": {
+      "title": "Tulipani: la rovina fu molto esagerata",
+      "body": "Nel 1637 in Olanda i prezzi di certi bulbi crollarono, dopo aver superato dieci volte il reddito annuo di un artigiano. Si racconta di un Paese in rovina, soprattutto per un libro del 1841. La storica Anne Goldgar, negli archivi, ha trovato meno di sei persone in difficoltà economiche in quel periodo.",
+      "source": "https://en.wikipedia.org/wiki/Tulip_mania"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "La «bolla dei tulipani» viene spesso citata come una catastrofe nazionale. Che cosa mostrano gli archivi studiati da Goldgar?",
+        "options": [
+          "Il danno economico fu molto limitato",
+          "I tulipani non furono mai venduti a caro prezzo",
+          "L’economia olandese crollò per decenni"
+        ],
+        "why": "I prezzi alti e il crollo ci furono, ma il racconto di una rovina diffusa è contestato."
+      }
+    ]
+  },
+  {
+    "id": "lesson-fin-jevons-paradox",
+    "topic": "finance",
+    "lesson": {
+      "title": "Più efficienza, più consumo",
+      "body": "Nel 1865 l’economista Jevons notò che, con le macchine a vapore di Watt più parsimoniose, l’Inghilterra consumava più carbone, non meno: usarlo costava meno e si diffondeva. È il paradosso di Jevons. Non succede sempre: dipende da quanto cresce la domanda quando il costo scende.",
+      "source": "https://en.wikipedia.org/wiki/Jevons_paradox"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Un motore nuovo consuma il 20% in meno. Secondo il paradosso di Jevons, quando il consumo totale di carburante può salire?",
+        "options": [
+          "Se, costando meno usarlo, lo si usa molto di più",
+          "Se il motore nuovo resta chiuso in magazzino",
+          "Se le persone lo usano esattamente quanto prima"
+        ],
+        "why": "Il risparmio per chilometro abbassa il costo: se l’uso cresce più di quanto cala il consumo unitario, il totale aumenta."
+      }
+    ]
+  },
+  {
+    "id": "lesson-fin-winners-curse",
+    "topic": "finance",
+    "lesson": {
+      "title": "La maledizione di chi vince l’asta",
+      "body": "Più imprese stimano il valore di un giacimento, che è lo stesso per tutte. C’è chi sbaglia per difetto e chi per eccesso, e vince chi ha stimato più alto: spesso paga troppo. Nel 1971 tre ingegneri petroliferi lo notarono nelle aste per trivellare. Chi lo sa offre meno della propria stima.",
+      "source": "https://en.wikipedia.org/wiki/Winner%27s_curse"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "In un’asta, un barattolo di monete vale lo stesso per tutti e ognuno lo stima a occhio. Che cosa conviene fare?",
+        "options": [
+          "Offrire meno della propria stima",
+          "Offrire esattamente la propria stima",
+          "Offrire di più, perché gli altri sono in tanti"
+        ],
+        "why": "Se vinci, è probabile che la tua stima fosse tra le più ottimistiche: conviene correggerla al ribasso prima di offrire."
+      }
+    ]
+  },
+  {
+    "id": "lesson-alg-year-2038",
+    "topic": "algorithms",
+    "lesson": {
+      "title": "Il 2038 e l’orologio che torna al 1901",
+      "body": "Molti computer contano il tempo in secondi dal 1° gennaio 1970. Se il numero è un intero con segno a 32 bit, il 19 gennaio 2038, alle 03:14:07 UTC, arriva al massimo. Un secondo dopo diventa negativo e la data salta al 1901. Con 64 bit il problema si allontana di miliardi di anni.",
+      "source": "https://en.wikipedia.org/wiki/Year_2038_problem"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Un sensore conta i secondi in un intero con segno a 32 bit dal 1970. Che cosa rischia nel 2038?",
+        "options": [
+          "Di leggere all’improvviso una data del 1901",
+          "Di andare semplicemente più lento",
+          "Di fermare il conteggio al 1970 per sempre"
+        ],
+        "why": "Superato il massimo, il numero «fa il giro» e diventa il più negativo possibile, che il computer legge come una data del 1901."
+      }
+    ]
+  },
+  {
+    "id": "lesson-math-casting-out-nines",
+    "topic": "mental-math",
+    "lesson": {
+      "title": "La prova del nove scova, ma non assolve",
+      "body": "Somma le cifre di un numero finché ne resta una, con 9 che vale 0: 47 dà 11, poi 2. Fai il calcolo con questi resti e confronta con quello del risultato: se sono diversi, c’è un errore di sicuro. Se coincidono, l’errore può esserci ancora: scambiare due cifre, per esempio, passa la prova.",
+      "source": "https://en.wikipedia.org/wiki/Casting_out_nines"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Per 34 × 12 qualcuno scrive 418. La prova del nove dà 3 dai fattori e 4 dal risultato. Che cosa concludi?",
+        "options": [
+          "Il risultato è sbagliato di sicuro",
+          "Il risultato è giusto",
+          "Non si può concludere niente"
+        ],
+        "why": "7 × 3 = 21, cioè 3, mentre 418 dà 4. Valori diversi provano l’errore: il risultato giusto è 408."
+      }
+    ]
+  }
+]
