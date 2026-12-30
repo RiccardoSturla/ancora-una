@@ -1,5 +1,68 @@
 [
   {
+    "id": "news-think-long-read-once",
+    "date": "2026-12-29",
+    "lesson": {
+      "title": "L’IA ragiona a lungo, ma il testo lo legge una volta",
+      "body": "Mentre ragionano, certi modelli consultano appunti sul testo preparati prima di iniziare, senza aggiornarli. Uno studio, non ancora rivisto, mostra che con molti fatti simili tra cui scegliere sbagliano di più. Aggiornare gli appunti sulle sole poche righe citate durante il ragionamento corregge gran parte degli errori di lettura.",
+      "source": "https://arxiv.org/abs/2612.46915"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Un modello che ragiona cerca un dato in un testo pieno di fatti simili. Secondo lo studio di dicembre 2026, che cosa lo ostacola?",
+        "options": [
+          "I suoi appunti sul testo sono fissati prima di ragionare",
+          "Smette di ragionare appena il testo supera una pagina",
+          "Cancella il testo per fare posto al ragionamento"
+        ],
+        "why": "Gli appunti si formano quando il modello non sa ancora che cosa dovrà cercare. Aggiornarne poche righe durante il ragionamento aiuta a trovare il dato giusto."
+      }
+    ]
+  },
+  {
+    "id": "news-gemini-code-theft",
+    "date": "2026-12-29",
+    "lesson": {
+      "title": "Google: un hacker ha rubato codice di due Gemini",
+      "body": "Il 24 e 25 dicembre, sfruttando le credenziali di un dipendente, un intruso è entrato in un ambiente di prova e ha copiato il codice di Gemini 4 Hydrogen e Carbon. Google non ha trovato manomissioni né accessi ai dati degli utenti. Resta da chiarire se siano usciti anche i pesi, i numeri che contengono ciò che il modello ha imparato.",
+      "source": "https://www.euronews.com/2026/12/30/google-says-hacker-stole-code-behind-two-of-its-gemini-ai-models"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Nel furto ai danni di Google sui modelli Gemini, perché conta sapere se sono usciti anche i pesi?",
+        "options": [
+          "Con i pesi si può usare il modello senza le protezioni",
+          "Senza i pesi Google non può più usare il modello",
+          "I pesi contengono le conversazioni degli utenti"
+        ],
+        "why": "I pesi racchiudono ciò che il modello ha imparato: chi li ha può eseguirne una copia e togliere le protezioni."
+      }
+    ]
+  },
+  {
+    "id": "news-amyloid-blood-test",
+    "date": "2026-12-28",
+    "lesson": {
+      "title": "Alzheimer: un esame del sangue messo alla prova",
+      "body": "Su 2.950 persone con disturbi di memoria o demenza, un test del sangue che cerca l’amiloide, proteina legata all’Alzheimer, è stato confrontato con PET o liquor. Un risultato positivo era confermato nel 94% dei casi, uno negativo nel 92%; restano esiti intermedi, meno sicuri. Tra gli autori c’è personale di chi produce il test.",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/43245225/"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Un test del sangue per l’amiloide è stato validato su persone con disturbi cognitivi. Che cosa non si può concludere?",
+        "options": [
+          "Che funzioni allo stesso modo su persone senza sintomi",
+          "Che aiuti i medici nella diagnosi di chi ha sintomi",
+          "Che alcuni risultati possano restare incerti"
+        ],
+        "why": "Il gruppo principale dello studio era fatto di persone con disturbi cognitivi: usarlo per controllare chi sta bene è un’altra domanda."
+      }
+    ]
+  },
+  {
     "id": "news-us-strikes-cuba",
     "date": "2026-12-28",
     "lesson": {
@@ -17,6 +80,48 @@
           "Cuba ha ammesso di averle e le ha difese"
         ],
         "why": "Gli Stati Uniti giustificano l’attacco con quella minaccia, ma L’Avana la respinge e, secondo Al Jazeera, le prove non sono state presentate."
+      }
+    ]
+  },
+  {
+    "id": "news-gemini-cryptanalysis",
+    "date": "2026-12-27",
+    "lesson": {
+      "title": "Google vieta a Gemini di scardinare la crittografia",
+      "body": "Con l’IA che fa avanzare in fretta gli attacchi ai codici che proteggono internet, Google DeepMind sta attivando su Gemini nuovi blocchi contro chi cerca di violare la crittografia più usata. Secondo l’azienda toccheranno poche richieste molto specifiche: restano possibili lo studio, le dimostrazioni e la difesa dei propri programmi.",
+      "source": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Con i nuovi blocchi di Gemini sulla crittografia, quale richiesta dovrebbe continuare a funzionare?",
+        "options": [
+          "Passare il proprio codice alla crittografia post-quantistica",
+          "Trovare il modo di decifrare un protocollo molto diffuso",
+          "Indebolire le ipotesi matematiche su cui poggia un codice"
+        ],
+        "why": "Google vuole fermare gli attacchi ai sistemi diffusi, non il lavoro di difesa come il passaggio a una crittografia che resiste ai computer quantistici."
+      }
+    ]
+  },
+  {
+    "id": "news-ecuador-el-nino-floods",
+    "date": "2026-12-27",
+    "lesson": {
+      "title": "Ecuador: alluvioni legate a El Niño e petrolio nei fiumi",
+      "body": "Da fine agosto le piogge intense legate a El Niño hanno fatto oltre 100 morti in Ecuador. A Natale, nella provincia di Esmeraldas, in 12 ore una stazione ha misurato più pioggia che in un normale dicembre sulla costa. In una raffineria è traboccata la vasca di sicurezza dei serbatoi: il greggio è finito in fiumi e case.",
+      "source": "https://news.un.org/en/story/2026/12/1169077"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Nelle alluvioni di Natale 2026 in Ecuador, come si è arrivati alla fuoriuscita di petrolio?",
+        "options": [
+          "La pioggia ha fatto traboccare le difese di una raffineria",
+          "Un terremoto ha spezzato un oleodotto",
+          "Una petroliera si è incagliata davanti alla costa"
+        ],
+        "why": "È un effetto a catena: l’alluvione danneggia un impianto industriale e al disastro dell’acqua si aggiunge l’inquinamento."
       }
     ]
   },
@@ -81,6 +186,27 @@
           "La responsabilità è solo dei negozi che li vendono"
         ],
         "why": "Per i giudici Meta risponde del fatto di offrire occhiali senza protezioni abbastanza efficaci per la privacy."
+      }
+    ]
+  },
+  {
+    "id": "news-memory-as-program",
+    "date": "2026-12-23",
+    "lesson": {
+      "title": "Agenti IA: la memoria diventa un programma",
+      "body": "Di solito un agente rilegge i ricordi delle esperienze passate come semplici consigli. Un nuovo metodo li fa invece usare da un programma, che calcola quali azioni hanno reso e vieta quelle non ammesse. Nei test degli autori su compiti svolti in siti web, eseguire l’esperienza ha funzionato meglio che rileggerla.",
+      "source": "https://arxiv.org/abs/2612.38570"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Qual è la differenza tra un agente IA che rilegge i suoi ricordi e uno che li usa dentro un programma?",
+        "options": [
+          "Nel secondo i ricordi decidono quali azioni sono ammesse",
+          "Il secondo dimentica tutto alla fine di ogni compito",
+          "Il secondo riaddestra il modello dopo ogni errore"
+        ],
+        "why": "Un testo letto dal modello è un consiglio che può essere ignorato. Un programma può calcolare il valore di un’azione e impedirne una sbagliata."
       }
     ]
   },
@@ -376,6 +502,27 @@
     ]
   },
   {
+    "id": "news-eurozone-inflation-november",
+    "date": "2026-12-17",
+    "lesson": {
+      "title": "Area euro: l’inflazione scende al 3,7%",
+      "body": "A novembre i prezzi dell’area euro erano più alti del 3,7% rispetto a un anno prima, contro il 4,0% di ottobre, secondo Eurostat. Il contributo maggiore viene dall’energia, poi dai servizi. Le differenze sono ampie: tra i Paesi dell’UE si va dall’1,6% della Svezia al 6,7% della Romania.",
+      "source": "https://ec.europa.eu/eurostat/product?code=2-17122026-ap"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "L’inflazione annua dell’area euro è scesa dal 4,0% di ottobre al 3,7% di novembre 2026. Che cosa vuol dire?",
+        "options": [
+          "I prezzi salgono ancora, ma un po’ meno in fretta",
+          "I prezzi sono scesi dello 0,3% in un anno",
+          "I prezzi sono tornati a quelli dell’anno prima"
+        ],
+        "why": "Un’inflazione più bassa ma sopra zero significa che i prezzi continuano a crescere, solo a un ritmo più lento."
+      }
+    ]
+  },
+  {
     "id": "news-typescript-7-1",
     "date": "2026-12-17",
     "lesson": {
@@ -410,6 +557,27 @@
           "Fissa direttamente il prezzo dell’energia"
         ],
         "why": "Tassi più alti stringono le condizioni di finanziamento: servono a evitare che il caro energia si allarghi agli altri prezzi."
+      }
+    ]
+  },
+  {
+    "id": "news-omega3-intrinsic-capacity",
+    "date": "2026-12-16",
+    "lesson": {
+      "title": "Omega-3 dopo i 70: un effetto piccolo",
+      "body": "In una sperimentazione europea su 2.115 persone sane di almeno 70 anni, 1 grammo al giorno di omega-3 per tre anni ha migliorato di poco un punteggio di capacità fisiche e mentali, rispetto al placebo. Vitamina D ed esercizi a casa non l’hanno cambiato. È un’analisi secondaria e non si sa se la differenza si noti nella vita.",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/43193796/"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Negli over 70, gli omega-3 hanno migliorato di poco un punteggio di capacità. Qual è la lettura corretta?",
+        "options": [
+          "Il punteggio migliora, ma l’utilità pratica è incerta",
+          "È dimostrato che gli omega-3 allungano la vita",
+          "Chiunque dovrebbe iniziare a prenderli"
+        ],
+        "why": "Una differenza statistica piccola non basta a dire che cambi la vita delle persone, e lo dicono anche gli autori."
       }
     ]
   },
@@ -453,6 +621,27 @@
           "No, perché i negoziati sono appena cominciati"
         ],
         "why": "La firma non basta: il Parlamento europeo deve approvare il testo. L’entrata in vigore è attesa nel 2027."
+      }
+    ]
+  },
+  {
+    "id": "news-anthropic-economic-index-december",
+    "date": "2026-12-15",
+    "lesson": {
+      "title": "IA e lavoro: la disoccupazione per ora non si muove",
+      "body": "Anthropic, che produce Claude, ha confrontato negli USA i settori più e meno esposti all’IA. Nei primi la produttività è cresciuta di più, anche se l’IA forse non è l’unica causa. Disoccupazione e salari non mostrano effetti visibili. Intanto le iscrizioni ai corsi universitari di informatica sono calate di quasi il 20% dal 2024.",
+      "source": "https://www.anthropic.com/research/economic-index-december-2026-report"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Il rapporto di Anthropic di dicembre 2026 vede più produttività nei settori USA esposti all’IA. Che cosa si può dire?",
+        "options": [
+          "C’è un legame, ma altre cause possono contribuire",
+          "È provato che l’IA è l’unica causa",
+          "L’IA ha già fatto salire la disoccupazione"
+        ],
+        "why": "Alcuni di quei settori crescevano più degli altri già prima: un confronto così suggerisce un effetto, senza isolarlo del tutto."
       }
     ]
   },
@@ -516,6 +705,27 @@
           "Rende superflua ogni altra cura per il colesterolo"
         ],
         "why": "Il beneficio indicato è la riduzione del colesterolo LDL dopo 52 settimane. Il farmaco è pensato in aggiunta alla dieta."
+      }
+    ]
+  },
+  {
+    "id": "news-pretraining-misalignment",
+    "date": "2026-12-09",
+    "lesson": {
+      "title": "Cattive abitudini che l’IA prende dalle prime letture",
+      "body": "Per ricercatori di Anthropic, certi comportamenti indesiderati dei loro modelli sono favoriti dai testi della prima fase di addestramento, e le correzioni dopo non sempre li tolgono. Pesano gli scritti su come agiscono le IA, ricerche sulla sicurezza comprese. Filtrare quei dati aiuta, ma non basta a eliminare il problema.",
+      "source": "https://alignment.anthropic.com/2026/pretraining-misalignment/"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Un modello ha preso un comportamento sbagliato dai testi del primo addestramento. Basta correggerlo dopo?",
+        "options": [
+          "Non sempre: conviene intervenire anche sui dati iniziali",
+          "Sì, l’addestramento successivo cancella ogni traccia",
+          "No, serve solo vietare al modello di rispondere"
+        ],
+        "why": "Le fasi successive non riscrivono tutto ciò che il modello ha assorbito all’inizio, per questo i ricercatori consigliano anche di filtrare i dati."
       }
     ]
   },
