@@ -16,7 +16,7 @@ The unit of memory is the **concept**, not the card. A concept has an optional l
 A concept goes through these steps:
 
 1. **New.** The lesson is shown. Scrolling past it within 3.5 seconds leaves it new, and it rests for half an hour.
-2. **Read.** In a path its first exercise appears about three cards later, elsewhere from the next day.
+2. **Read.** In a path its first exercise appears about three cards later, elsewhere after at least twelve hours.
 3. **In review.** After a right answer FSRS brings it back after days, then after months. In a path a wrong answer comes back after ten minutes.
 4. **Done.** Outside the paths, a concept is no longer asked after two right answers in a row, and a news item after one.
 
@@ -36,6 +36,6 @@ Reading comes first: two new cards for each question, calculations included, as 
 - **Preact and signals.** A component model for a dozen interactive cards, at a fraction of the size of React.
 - **FSRS instead of fixed intervals.** It adapts to each concept and needs fewer reviews for the same retention.
 - **localStorage instead of IndexedDB.** Progress is one small document, and a synchronous write survives Android killing the app right after an answer. Data that cannot be read is set aside, never overwritten.
-- **No server.** Cards ship with the app, and what is added later is a static file, so it is free to run, private, and works offline. The cost is that new cards need a release, and moving to another device needs an export.
+- **No server.** Cards ship with the app, and what is added later is a static file, so it is free to run, private, and works offline. The cost is that moving to another device needs an export.
 - **Native `<dialog>`.** Escape and the Android back gesture close it without any extra code.
 - **Optional audio.** Sentences use the voices of the device. The button appears only after an exercise is answered, and only when a voice exists.

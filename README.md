@@ -12,7 +12,7 @@ _Ancora una_ is Italian for "just one more". Each screen is a card: a short less
 - **A full Portuguese course.** 32 units from zero to A2: over 1,500 words, 57 verb tables, grammar and short texts, for more than 8,500 exercises. A unit opens when you remember the previous one. The other topics come in any order.
 - **Reviews at the right moment.** [FSRS](https://github.com/open-spaced-repetition/ts-fsrs) schedules each concept for when you are about to forget it.
 - **Exercises that adapt.** Right answers bring harder exercises, from recognising a word to writing it. Wrong ones bring a different explanation and an easier start.
-- **News that arrives by itself.** New items load while you scroll, link to their primary source and disappear after four months.
+- **News and lessons that arrive by themselves.** They load while you scroll and link to their source. News disappears after four months.
 - **An end to every session.** After a few minutes the feed suggests a pause.
 - **Private by design.** No account, no server, no tracking. Progress stays on the device and can be exported to a file.
 
@@ -32,6 +32,15 @@ npm run dev
 | `npm test`                     | Unit tests, content checks and a simulated month of use          |
 | `npm run test:e2e`             | Browser tests on a 360 px wide phone, using the installed Chrome |
 | `npm run build`                | Production build in `dist/`                                      |
+
+### Conventions
+
+- The interface and the cards are in Italian. Code, comments, docs and commit messages are in English.
+- Everything works on a 360 px wide screen, offline, and with `prefers-reduced-motion`.
+- `src/core` stays pure: no DOM, no storage, time and randomness passed as arguments.
+- A change to the shape of `Progress` comes with a migration in `parseProgress`: saved progress is never lost.
+- The app stays free to run: no paid APIs and no server.
+- Lint, types, unit tests and browser tests pass before every commit.
 
 ## Structure
 
