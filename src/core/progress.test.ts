@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { DAY, dayKey, daysBefore, MINUTE } from './dates';
+import type { MemoryCard } from './memory';
 import {
   addCorrectAnswer,
   conceptProgress,
   dayStreak,
-  dueTomorrow,
   emptyProgress,
   type Progress,
   parseProgress,
@@ -34,8 +34,7 @@ describe('recordAnswer', () => {
       now = dueAt;
     }
     expect(waits).toEqual(waits.toSorted((a, b) => a - b));
-    expect(waits[0]).toBe(10 * MINUTE);
-    expect(waits[1]).toBeGreaterThan(DAY);
+    expect(waits[0]).toBeGreaterThan(DAY);
     expect(waits[4]).toBeLessThanOrEqual(366 * DAY);
   });
 
@@ -57,10 +56,13 @@ describe('recordAnswer', () => {
     expect(today(progress, NOW)).toMatchObject({ correct: 2, answered: 3, points: 20, goalMet: false });
   });
 
-  it('knows what is due tomorrow', () => {
-    const progress = recordAnswer(emptyProgress(), 'a', right, NOW);
-    expect(dueTomorrow(progress, NOW)).toBe(1);
-    expect(dueTomorrow(recordAnswer(progress, 'a', right, NOW + 10 * MINUTE), NOW)).toBe(0);
+  it('goes on from a review saved when new concepts still had two short steps', () => {
+    const { card } = conceptProgress(recordAnswer(emptyProgress(), 'a', right, NOW), 'a');
+    if (!card) throw new Error('no card');
+    const saved = { ...card, state: 1, scheduleStatus: 'learning', learningStep: 1, scheduledDays: 0 };
+    const concepts = { a: { streak: 1, card: { ...saved, dueAt: NOW + 10 * MINUTE } as MemoryCard } };
+    const progress = recordAnswer({ ...emptyProgress(), concepts }, 'a', right, NOW + DAY);
+    expect(conceptProgress(progress, 'a').card?.dueAt).toBeGreaterThan(NOW + 2 * DAY);
   });
 });
 

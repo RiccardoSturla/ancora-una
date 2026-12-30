@@ -1,4 +1,6 @@
-import { dayStreak, dueTomorrow } from '../../core/progress';
+import { dueTomorrow } from '../../core/feed';
+import { dayStreak } from '../../core/progress';
+import { topics } from '../../state/catalog';
 import { progress } from '../../state/progress';
 import { count, formatNumber } from '../format';
 import { WeekChart } from '../WeekChart';
@@ -36,8 +38,8 @@ export function ProgressSheet() {
       </dl>
       <WeekChart />
       <p>
-        {count(inReview, 'concetto', 'concetti')} in ripasso, {dueTomorrow(progress.value, now)} entro domani.
-        Ognuno torna quando staresti per dimenticarlo: più lo ricordi, più si allontana.
+        {count(inReview, 'concetto', 'concetti')} in ripasso, {dueTomorrow(topics.value, progress.value, now)}{' '}
+        entro domani. Ognuno torna quando staresti per dimenticarlo: più lo ricordi, più si allontana.
       </p>
     </>
   );

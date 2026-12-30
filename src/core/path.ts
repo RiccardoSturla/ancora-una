@@ -2,8 +2,10 @@ import type { PathTopic, Unit } from '../content/types';
 import { reviewCard } from './memory';
 import { conceptProgress, type Progress, updateConcept } from './progress';
 
-/** Right answers in a row after which a concept counts as remembered. */
-const REMEMBERED_STREAK = 2;
+/** Right answers in a row after which a concept counts as remembered. Reviews keep checking it. */
+const REMEMBERED_STREAK = 1;
+/** A concept known in advance starts from a harder exercise. */
+const KNOWN_STREAK = 2;
 /** Share of remembered concepts that opens the next unit. */
 const PASS_SHARE = 0.8;
 
@@ -15,7 +17,7 @@ export function markKnown(progress: Progress, conceptId: string, now: number): P
   return updateConcept(progress, conceptId, {
     introducedAt: now,
     card: reviewCard(undefined, 'known', now),
-    streak: REMEMBERED_STREAK,
+    streak: KNOWN_STREAK,
   });
 }
 

@@ -1,6 +1,7 @@
 import { useState } from 'preact/hooks';
-import { dayStreak, dueTomorrow, today } from '../core/progress';
-import { getTopic } from '../state/catalog';
+import { dueTomorrow } from '../core/feed';
+import { dayStreak, today } from '../core/progress';
+import { getTopic, topics } from '../state/catalog';
 import { progress } from '../state/progress';
 import { activeSeconds, type FeedItem, learned } from '../state/session';
 import { CardFrame } from './CardFrame';
@@ -31,7 +32,7 @@ export function CheckpointCard({ item }: { item: FeedItem & { kind: 'checkpoint'
   const now = Date.now();
   const day = today(progress.value, now);
   const minutes = Math.max(1, Math.round(activeSeconds.value / 60));
-  const tomorrow = dueTomorrow(progress.value, now);
+  const tomorrow = dueTomorrow(topics.value, progress.value, now);
   const streak = dayStreak(progress.value, now);
 
   return (
@@ -48,7 +49,7 @@ export function CheckpointCard({ item }: { item: FeedItem & { kind: 'checkpoint'
           <h2>A domani</h2>
           <p>
             {tomorrow > 0
-              ? `Ti aspettano ${count(tomorrow, 'ripasso', 'ripassi')}, scelti nel momento in cui staresti per dimenticare.`
+              ? `Domani, tra una novità e l’altra, ${count(tomorrow, 'domanda', 'domande')} su ciò che hai letto.`
               : 'I progressi sono salvati su questo dispositivo.'}
           </p>
           <p>Puoi chiudere l’app.</p>

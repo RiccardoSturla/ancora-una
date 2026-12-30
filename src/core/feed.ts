@@ -1,7 +1,7 @@
 import type { Concept, NewsTopic, Topic } from '../content/types';
-import { DAY, MINUTE } from './dates';
+import { DAY, endOfDay, HOUR, MINUTE } from './dates';
 import { lastOpenUnit } from './path';
-import { conceptProgress, type Progress } from './progress';
+import { type ConceptProgress, conceptProgress, type Progress } from './progress';
 import { pick, pickWeighted, type Rng } from './random';
 
 /** Why an exercise is in the feed. */
@@ -36,7 +36,21 @@ const SPACING = 2;
 const SKIP_REST = 30 * MINUTE;
 const NEWS_LIFETIME = 120 * DAY;
 const GOLDEN_CHANCE = 0.1;
-const SPRINT_CHANCE = 0.6;
+/** New cards between two questions, as long as there is something new. */
+const QUESTION_GAP = 2;
+/** Outside the paths, a question waits until the lesson or the last answer is no longer fresh in mind. */
+const RECALL_REST = 12 * HOUR;
+/** Outside the paths, a concept is done after this many right answers in a row. */
+const DONE_STREAK = { mix: 2, news: 1 } as const;
+/**
+ * The more questions wait in a path, the more it asks in a row before something new. New words
+ * that nobody reviews would be forgotten.
+ */
+const questionsInARow = (waiting: number): number => (waiting < 10 ? 0 : waiting < 40 ? 2 : 4);
+/** How often a question comes from a path when other topics have one too. */
+const PATH_SHARE = 0.7;
+const SPRINT_GAP = 12;
+const SPRINT_CHANCE = 0.5;
 /** How many upcoming concepts of a mixed topic to draw from. */
 const MIX_WINDOW = 6;
 
@@ -90,17 +104,39 @@ export function exerciseIndex({ exercises, rotation = 2 }: Concept, streak: numb
 export const topicWeight = (topic: Topic, progress: Progress): number =>
   progress.topics[topic.id]?.weight ?? topic.weight ?? 1;
 
+const isQuestion = ({ kind }: FeedCard): boolean => kind === 'exercise' || kind === 'sprint';
+
+/** When the next question about a concept is due. Undefined when it is still new, or done. */
+function questionTime(topic: Topic, { introducedAt, card, streak }: ConceptProgress): number | undefined {
+  if (introducedAt === undefined) return undefined;
+  if (topic.mode === 'path') return card?.dueAt ?? introducedAt;
+  if (streak >= DONE_STREAK[topic.mode]) return undefined;
+  return Math.max(card?.dueAt ?? 0, (card?.lastReviewAt ?? introducedAt) + RECALL_REST);
+}
+
+/** How many questions will be waiting tomorrow. */
+export function dueTomorrow(topics: readonly Topic[], progress: Progress, now: number): number {
+  const limit = endOfDay(now) + DAY;
+  return activeTopics(topics, progress)
+    .flatMap((topic) =>
+      availableConcepts(topic, progress, now).map(({ id }) =>
+        questionTime(topic, conceptProgress(progress, id)),
+      ),
+    )
+    .filter((askAt) => askAt !== undefined && askAt <= limit).length;
+}
+
 /** Decides the next card. It never comes up empty: when all is learned, it brings forward the next review. */
 export function nextCard({ topics, progress, history, now, rng }: FeedContext): FeedCard {
   const recent = new Set(history.slice(-SPACING).map((card) => ('conceptId' in card ? card.conceptId : '')));
   const lastTopic = history.findLast((card) => 'topicId' in card)?.topicId;
+  const active = activeTopics(topics, progress);
 
-  const pool = activeTopics(topics, progress).flatMap((topic) =>
-    availableConcepts(topic, progress, now).map((concept) => ({
-      topic,
-      concept,
-      state: conceptProgress(progress, concept.id),
-    })),
+  const pool = active.flatMap((topic) =>
+    availableConcepts(topic, progress, now).map((concept) => {
+      const state = conceptProgress(progress, concept.id);
+      return { topic, concept, state, askAt: questionTime(topic, state) };
+    }),
   );
   type Entry = (typeof pool)[number];
 
@@ -121,22 +157,41 @@ export function nextCard({ topics, progress, history, now, rng }: FeedContext): 
       ? { kind: 'lesson', topicId: entry.topic.id, conceptId: entry.concept.id }
       : exercise(entry, 'new');
 
-  // 1. A lesson that was read but never checked.
-  const unchecked = rested.find(({ state }) => state.introducedAt !== undefined && !state.card);
-  if (unchecked) return exercise(unchecked, 'check');
-
-  // 2. Due reviews, more often the more there are.
   const scheduled = rested
-    .filter(({ state }) => state.card)
-    .sort((a, b) => (a.state.card?.dueAt ?? 0) - (b.state.card?.dueAt ?? 0));
-  const due = scheduled.filter(({ state }) => (state.card?.dueAt ?? 0) <= now);
-  if (due[0] && rng() < Math.min(0.8, 0.4 + due.length * 0.05)) return exercise(due[0], 'review');
+    .filter(({ askAt }) => askAt !== undefined)
+    .sort((a, b) => (a.askAt ?? 0) - (b.askAt ?? 0));
+  const due = scheduled.filter(({ askAt }) => (askAt ?? 0) <= now);
+  const isUnchecked = ({ state }: Entry) => !state.card;
+  const isInPath = ({ topic }: Entry) => topic.mode === 'path';
+  /** Never checked, or answered wrong the last time: these keep the next unit closed. */
+  const isPending = ({ state }: Entry) => state.streak === 0;
+  const ask = (entry: Entry) => exercise(entry, isUnchecked(entry) ? 'check' : 'review');
 
-  // 3. Something new, from a topic other than the last one when possible.
+  const sprintTopic = active.find(({ sprint }) => sprint);
+  const sprintIsRested = !history.slice(-SPRINT_GAP).some(({ kind }) => kind === 'sprint');
+
+  const dueInPath = due.filter(isInPath);
+  const nextInPath = dueInPath.find(isPending) ?? dueInPath[0];
+
+  // 1. A question, if the last cards were all new.
+  if (!history.slice(-QUESTION_GAP).some(isQuestion)) {
+    const elsewhere = due.find((entry) => !isInPath(entry));
+    const question = nextInPath && (!elsewhere || rng() < PATH_SHARE) ? nextInPath : elsewhere;
+    if (sprintTopic && sprintIsRested && history.length >= QUESTION_GAP && rng() < SPRINT_CHANCE)
+      return { kind: 'sprint', topicId: sprintTopic.id };
+    if (question) return ask(question);
+  }
+
+  // 2. Something new, from a topic other than the last one when possible.
   const isNew = ({ state }: Entry) => state.introducedAt === undefined;
+  const lastContent = history.findLastIndex((card) => !isQuestion(card));
+  const askedInARow = history.length - 1 - lastContent;
+  const isCaughtUp = (topic: Topic) =>
+    topic.mode !== 'path' ||
+    askedInARow >= questionsInARow(due.filter((entry) => entry.topic === topic).length);
   const fresh = rested.filter(isNew);
-  const candidates = activeTopics(topics, progress).filter(
-    (topic) => topic.sprint || fresh.some((entry) => entry.topic === topic),
+  const candidates = active.filter(
+    (topic) => fresh.some((entry) => entry.topic === topic) && isCaughtUp(topic),
   );
   const others = candidates.filter(({ id }) => id !== lastTopic);
   const topic = pickWeighted(
@@ -147,17 +202,16 @@ export function nextCard({ topics, progress, history, now, rng }: FeedContext): 
   if (topic) {
     const entries = fresh.filter((entry) => entry.topic === topic);
     const entry = topic.mode === 'mix' ? pick(entries.slice(0, MIX_WINDOW), rng) : entries[0];
-    const isRepeat = topic.id === lastTopic && !entry;
-    if (topic.sprint && !isRepeat && (!entry || rng() < SPRINT_CHANCE)) {
-      return { kind: 'sprint', topicId: topic.id };
-    }
     if (entry) return introduce(entry);
   }
 
-  // 4. Nothing new: bring reviews forward, then fall back to whatever was skipped.
-  const fallback = due[0] ?? scheduled[0];
-  if (fallback) return exercise(fallback, due[0] ? 'review' : 'practice');
-  const skipped = pool.find(({ concept }) => !recent.has(concept.id)) ?? pool[0];
-  if (!skipped) return { kind: 'checkpoint' };
-  return isNew(skipped) ? introduce(skipped) : exercise(skipped, 'practice');
+  // 3. Nothing new: the questions left, calculations, reviews ahead of time, and whatever was skipped.
+  const overdue = nextInPath ?? due[0];
+  if (overdue) return ask(overdue);
+  if (sprintTopic && lastTopic !== sprintTopic.id) return { kind: 'sprint', topicId: sprintTopic.id };
+  if (scheduled[0]) return exercise(scheduled[0], 'practice');
+  if (sprintTopic) return { kind: 'sprint', topicId: sprintTopic.id };
+  const rest = pool.find(({ concept }) => !recent.has(concept.id)) ?? pool[0];
+  if (!rest) return { kind: 'checkpoint' };
+  return isNew(rest) ? introduce(rest) : exercise(rest, 'practice');
 }

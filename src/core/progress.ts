@@ -1,4 +1,4 @@
-import { DAY, dayKey, daysBefore, endOfDay } from './dates';
+import { dayKey, daysBefore } from './dates';
 import { isRecord, parseJson } from './json';
 import { type MemoryCard, reviewCard } from './memory';
 
@@ -130,12 +130,6 @@ export function dayStreak(progress: Progress, now: number): number {
   let streak = met(0) ? 1 : 0;
   for (let daysAgo = 1; met(daysAgo); daysAgo++) streak++;
   return streak;
-}
-
-/** How many concepts will be waiting tomorrow. */
-export function dueTomorrow(progress: Progress, now: number): number {
-  const limit = endOfDay(now) + DAY;
-  return Object.values(progress.concepts).filter(({ card }) => card && card.dueAt <= limit).length;
 }
 
 /** Reads saved or imported progress. Returns undefined when it was not written by this app. */

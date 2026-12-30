@@ -2,10 +2,14 @@ import { DefaultScheduler, Rating } from 'ts-fsrs';
 
 /**
  * FSRS schedules each review for the moment the concept is about to be forgotten.
- * With `allowModelOverride` off, a new concept always comes back after a few minutes
- * before moving on to intervals of days.
+ * With a single learning step, a right answer moves the concept on to intervals of days, and
+ * only a wrong one brings it back within the same session.
  */
-const scheduler = await DefaultScheduler({ allowModelOverride: false, maximumInterval: 365 });
+const scheduler = await DefaultScheduler({
+  allowModelOverride: false,
+  learningSteps: ['10m'],
+  maximumInterval: 365,
+});
 
 type SchedulerCard = ReturnType<typeof scheduler.newCard>;
 

@@ -5,7 +5,17 @@ import { emptyProgress, type Progress, recordAnswer } from '../src/core/progress
 
 const STORAGE_KEY = 'ancora-una.progress';
 const NEWS_KEY = 'ancora-una.news';
-const TOPICS = ['portuguese', 'news', 'ai', 'finance', 'health', 'algorithms', 'mental-math'];
+const TOPICS = [
+  'portuguese',
+  'news',
+  'ai',
+  'science',
+  'mind',
+  'finance',
+  'health',
+  'algorithms',
+  'mental-math',
+];
 
 /**
  * Opens the app with some saved progress and the news of an earlier visit. Only the first load is
@@ -196,15 +206,15 @@ test('opens the next unit when the current one is remembered', async ({ page }) 
   const others = portuguese.units[0].concepts.map(({ id }) => id).filter((id) => id !== 'pt-goodbye');
   // One concept short of the 80% that opens the next unit.
   const remembered = others.slice(0, Math.ceil(portuguese.units[0].concepts.length * 0.8) - 1);
-  const { concepts } = [...remembered, ...remembered].reduce(
+  const { concepts } = remembered.reduce(
     (progress, id) => recordAnswer(progress, id, { correct: true, points: 0 }, Date.now()),
     emptyProgress(),
   );
   await open(page, {
     ...only('portuguese'),
-    concepts: { ...concepts, 'pt-goodbye': { streak: 1, introducedAt: 1 } },
+    concepts: { ...concepts, 'pt-goodbye': { streak: 0, introducedAt: 1 } },
   });
-  await card(page).getByRole('button', { name: 'Até', exact: true }).click();
+  await card(page).getByRole('button', { name: 'Até amanhã' }).click();
   await nextCard(page, 0);
   await nextCard(page, 1);
   await expect(card(page, 2)).toContainText('Unità 2: Come si legge');

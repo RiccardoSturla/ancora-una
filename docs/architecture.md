@@ -16,12 +16,17 @@ The unit of memory is the **concept**, not the card. A concept has an optional l
 A concept goes through these steps:
 
 1. **New.** The lesson is shown. Scrolling past it within 3.5 seconds leaves it new, and it rests for half an hour.
-2. **Read.** Its first exercise appears about three cards later.
-3. **In review.** FSRS brings it back after ten minutes, then after days, then after months.
+2. **Read.** In a path its first exercise appears about three cards later, elsewhere from the next day.
+3. **In review.** After a right answer FSRS brings it back after days, then after months. In a path a wrong answer comes back after ten minutes.
+4. **Done.** Outside the paths, a concept is no longer asked after two right answers in a row, and a news item after one.
 
 «Lo so già» skips a lesson: the concept counts as remembered, and FSRS checks it after some days.
 
-In a path, a concept counts as remembered after two right answers in a row. A unit opens when 80% of the previous one is remembered.
+In a path, a concept counts as remembered when its last answer was right. A unit opens when 80% of the previous one is remembered.
+
+## The rhythm of the feed
+
+Reading comes first: two new cards for each question, calculations included, as long as there is something new. When only a path has new cards left, the questions waiting in it decide how many come in a row: none extra below 10, two below 40, then four. Never checked and wrong ones come first, because they keep the next unit closed.
 
 ## Choices
 

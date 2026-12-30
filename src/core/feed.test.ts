@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { topics as realTopics } from '../content';
 import type { NewsTopic, Topic } from '../content/types';
-import { DAY, MINUTE } from './dates';
-import { conceptsOf, exerciseIndex, type FeedCard, nextCard } from './feed';
+import { DAY, HOUR, MINUTE } from './dates';
+import { conceptsOf, dueTomorrow, exerciseIndex, type FeedCard, nextCard } from './feed';
 import { concept, mixTopic, pathTopic } from './fixtures';
 import { isPassed, isRemembered, lastOpenUnit, markKnown } from './path';
 import { emptyProgress, type Progress, recordAnswer, updateConcept, updateTopic } from './progress';
@@ -47,12 +47,14 @@ function simulate({
   return { history: history.slice(0, cards), progress, now };
 }
 
+const isQuestion = (kind: FeedCard['kind']) => kind === 'exercise' || kind === 'sprint';
+
 const next = (topics: readonly Topic[], progress: Progress, now = NOW, seed = 'seed') =>
   nextCard({ topics, progress, history: [], now, rng: seededRng(seed) });
 
 describe('nextCard', () => {
-  it('checks a lesson shortly after it was read', () => {
-    const { history } = simulate({ topics: [mixTopic('a', 20)], cards: 12 });
+  it('checks a lesson of a path shortly after it was read', () => {
+    const { history } = simulate({ topics: [pathTopic('a', 1, 20)], cards: 12 });
     const lesson = history.findIndex((card) => card.kind === 'lesson');
     const id = (history[lesson] as { conceptId: string }).conceptId;
     const check = history.findIndex((card) => card.kind === 'exercise' && card.conceptId === id);
@@ -77,11 +79,11 @@ describe('nextCard', () => {
   });
 
   it('brings back a wrong answer within the same session', () => {
-    const topics = [mixTopic('a', 30)];
+    const topics = [pathTopic('a', 1, 30)];
     let missed: { id: string; index: number } | undefined;
     const { history } = simulate({
       topics,
-      cards: 40,
+      cards: 60,
       answers: (card) => {
         if (missed) return true;
         missed = { id: card.conceptId, index: 0 };
@@ -90,6 +92,55 @@ describe('nextCard', () => {
     });
     const shown = history.filter((card) => card.kind === 'exercise' && card.conceptId === missed?.id);
     expect(shown.length).toBeGreaterThan(1);
+  });
+
+  it('shows two new cards for each question, as long as there is something new', () => {
+    const topics = [pathTopic('p', 1, 60), mixTopic('a', 60), mixTopic('m', 60, { sprint: true })];
+    const { history } = simulate({ topics, cards: 120 });
+    const questions = history.flatMap(({ kind }, index) => (isQuestion(kind) ? [index] : []));
+    expect(questions.length).toBeGreaterThan(20);
+    questions.slice(1).forEach((index, previous) => {
+      expect(index - (questions[previous] ?? 0)).toBeGreaterThan(2);
+    });
+  });
+
+  it('asks at most two questions in a row while a path has something new, or four with many waiting', () => {
+    const topic = pathTopic('p', 1, 200);
+    const longestRun = (waiting: number) => {
+      const progress = conceptsOf(topic)
+        .slice(0, waiting)
+        .reduce(
+          (state, { id }) => recordAnswer(state, id, { correct: true, points: 0 }, NOW - 60 * DAY),
+          emptyProgress(),
+        );
+      const { history } = simulate({ topics: [topic], cards: 30, progress });
+      const kinds = history.map(({ kind }) => (isQuestion(kind) ? 'q' : '.')).join('');
+      return Math.max(...kinds.split('.').map((run) => run.length));
+    };
+    expect(longestRun(30)).toBe(2);
+    expect(longestRun(90)).toBe(4);
+  });
+
+  it('asks about a mixed topic only when the lesson is no longer fresh in mind', () => {
+    const topic = mixTopic('a', 1);
+    const progress = updateConcept(emptyProgress(), 'a-0', { introducedAt: NOW });
+    const other = mixTopic('b', 5);
+    expect(next([topic, other], progress, NOW + HOUR)).toMatchObject({ kind: 'lesson' });
+    expect(next([topic, other], progress, NOW + DAY)).toMatchObject({ conceptId: 'a-0', reason: 'check' });
+  });
+
+  it('is done with a mixed concept after two right answers, and with a news item after one', () => {
+    const answered = (id: string, times: number) =>
+      Array.from({ length: times }).reduce<Progress>(
+        (state) => recordAnswer(state, id, { correct: true, points: 0 }, NOW),
+        emptyProgress(),
+      );
+    const mix = mixTopic('a', 1);
+    const news: NewsTopic = { ...mix, id: 'n', mode: 'news', concepts: [concept('n-0')] };
+    const later = NOW + 300 * DAY;
+    expect(dueTomorrow([mix], answered('a-0', 1), later)).toBe(1);
+    expect(dueTomorrow([mix], answered('a-0', 2), later)).toBe(0);
+    expect(dueTomorrow([news], answered('n-0', 1), later)).toBe(0);
   });
 
   it('respects topics that are off and falls back to all when every topic is off', () => {
@@ -103,7 +154,7 @@ describe('nextCard', () => {
   it('shows a topic more often when its weight is higher', () => {
     const topics = ['a', 'b', 'c'].map((id) => mixTopic(id, 200));
     const progress = updateTopic(updateTopic(emptyProgress(), 'a', { weight: 2 }), 'b', { weight: 0.5 });
-    const { history } = simulate({ topics, cards: 300, progress });
+    const { history } = simulate({ topics, cards: 200, progress });
     const lessons = (id: string) =>
       history.filter((card) => card.kind === 'lesson' && card.topicId === id).length;
     expect(lessons('a')).toBeGreaterThan(lessons('b') * 1.3);
