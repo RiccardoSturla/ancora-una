@@ -1,5 +1,68 @@
 [
   {
+    "id": "news-fed-minutes-december",
+    "date": "2026-12-30",
+    "lesson": {
+      "title": "La Fed: serviranno probabilmente altri rialzi",
+      "body": "La banca centrale degli Stati Uniti ha pubblicato il verbale della riunione di dicembre: tutti d’accordo nel portare il tasso al 4-4,25%, e quasi tutti ritengono probabili altri aumenti. L’inflazione resta alta; tra le spinte citate c’è la corsa a costruire centri dati per l’IA. Tassi più alti rendono più caro prendere soldi in prestito.",
+      "source": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261209.htm"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Nel dicembre 2026 la Fed lascia prevedere altri rialzi dei tassi. Che cosa significa per chi chiede un prestito negli USA?",
+        "options": [
+          "Probabilmente i prestiti costeranno di più",
+          "I prestiti diventeranno subito gratuiti",
+          "Le rate di ogni vecchio prestito si dimezzeranno"
+        ],
+        "why": "Il tasso della banca centrale influenza quelli dei prestiti. Sono previsioni, però: le decisioni dipenderanno dai nuovi dati."
+      }
+    ]
+  },
+  {
+    "id": "news-eu-deforestation-rules",
+    "date": "2026-12-30",
+    "lesson": {
+      "title": "UE: scattano le regole contro la deforestazione",
+      "body": "Dal 30 dicembre le imprese medie e grandi devono dimostrare che caffè, cacao, soia, olio di palma, gomma, legno e bovini venduti nell’UE non vengono da terreni disboscati dopo il 2020. Vale anche per derivati come cioccolato, mobili e pneumatici. Diversi Paesi produttori protestano: temono costi alti per i piccoli agricoltori.",
+      "source": "https://www.euronews.com/2026/12/30/eu-anti-deforestation-rules-kick-in-after-years-of-resistance"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Con le regole UE contro la deforestazione in vigore dal 30 dicembre 2026, che cosa deve fare chi importa cacao?",
+        "options": [
+          "Dimostrare che non viene da terreni disboscati dopo il 2020",
+          "Pagare un dazio e poi può ignorarne l’origine",
+          "Comprare solo cacao coltivato in Europa"
+        ],
+        "why": "Non è un dazio né un divieto di importare: serve tracciare l’origine e provare che rispetta anche le leggi del Paese in cui è stato prodotto."
+      }
+    ]
+  },
+  {
+    "id": "news-russia-ukraine-new-year-truce",
+    "date": "2026-12-30",
+    "lesson": {
+      "title": "Ucraina: scambio di prigionieri e tregua di 48 ore",
+      "body": "Il 30 dicembre Russia e Ucraina hanno liberato 350 prigionieri di guerra ciascuna. In serata è iniziata una tregua di Capodanno di 48 ore, mediata dagli Stati Uniti: è la seconda di tre pause legate alle feste. Nelle ore precedenti le due parti si sono accusate di attacchi mortali. La tregua è temporanea: la guerra non è finita.",
+      "source": "https://www.aljazeera.com/news/2026/12/30/russian-attacks-on-ukraine-kill-at-least-one-trap-miners-underground"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Che tipo di pausa hanno concordato Russia e Ucraina per il Capodanno 2027, con la mediazione degli Stati Uniti?",
+        "options": [
+          "Una tregua temporanea, di 48 ore",
+          "Un trattato di pace definitivo",
+          "Un ritiro delle truppe da tutti i territori"
+        ],
+        "why": "È una pausa limitata nel tempo, accompagnata da uno scambio di prigionieri. Non chiude il conflitto."
+      }
+    ]
+  },
+  {
     "id": "news-think-long-read-once",
     "date": "2026-12-29",
     "lesson": {
@@ -38,6 +101,27 @@
           "I pesi contengono le conversazioni degli utenti"
         ],
         "why": "I pesi racchiudono ciò che il modello ha imparato: chi li ha può eseguirne una copia e togliere le protezioni."
+      }
+    ]
+  },
+  {
+    "id": "news-weight-editing-check",
+    "date": "2026-12-28",
+    "lesson": {
+      "title": "Un’IA ritocca un’altra IA: quanto migliora davvero?",
+      "body": "Un agente IA può modificare direttamente i numeri interni di un modello, senza riaddestrarlo. Un nuovo studio, non ancora rivisto, ha riesaminato un grande progresso in un test di matematica: se il modello originale rifaceva senza «ragionare» le risposte troncate, otteneva quasi lo stesso punteggio. Molto era la cura di un difetto.",
+      "source": "https://arxiv.org/abs/2612.44245"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Un’IA modificata da un’altra IA fa molto meglio in matematica. Che cosa controllare prima di dire che ragiona meglio?",
+        "options": [
+          "Se l’originale, senza il suo difetto, va quasi uguale",
+          "Se il ritocco è stato fatto in poco tempo",
+          "Se il nuovo modello scrive risposte più lunghe"
+        ],
+        "why": "Nel caso riesaminato il modello originale spesso si ripeteva fino a esaurire lo spazio. Facendolo ritentare, il divario quasi spariva."
       }
     ]
   },
@@ -143,6 +227,27 @@
           "Resta sospesa finché lui non decide"
         ],
         "why": "Negli Stati Uniti una legge non firmata e non bloccata dal presidente entra in vigore comunque, dopo un tempo fissato dalla Costituzione."
+      }
+    ]
+  },
+  {
+    "id": "news-speedcua-two-models",
+    "date": "2026-12-25",
+    "lesson": {
+      "title": "Un’IA piccola clicca, una grande controlla",
+      "body": "Gli agenti che usano il computer sono lenti: a ogni passo si fermano a pensare. In SpeedCUA un modello piccolo esegue clic e comandi, mentre uno più grande pianifica e corregge in parallelo, senza bloccarlo a ogni mossa. Nel test principale, secondo gli autori, è oltre due volte più veloce del grande da solo. Studio non ancora rivisto.",
+      "source": "https://arxiv.org/abs/2612.41976"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "In SpeedCUA un modello piccolo usa il computer e uno grande lo segue. Perché così si risparmia tempo?",
+        "options": [
+          "Il piccolo continua ad agire mentre il grande ragiona",
+          "Il grande esegue ogni clic al posto del piccolo",
+          "I due modelli fanno a turno e si aspettano sempre"
+        ],
+        "why": "I consigli arrivano in parallelo. Il modello grande ferma il piccolo solo in certi casi, per esempio per verificare che il compito sia finito."
       }
     ]
   },
@@ -344,6 +449,48 @@
           "Permette al razzo di partire senza carburante"
         ],
         "why": "Un razzo usa e getta rende ogni lancio molto costoso. Il recupero è il primo passo: il riuso di questi due stadi va ancora dimostrato."
+      }
+    ]
+  },
+  {
+    "id": "news-exercise-consistency-heart",
+    "date": "2026-12-21",
+    "lesson": {
+      "title": "Cuore: nel movimento conta la costanza",
+      "body": "Uno studio su 225.245 adulti statunitensi, seguiti in media per quasi 25 anni, ha visto meno infarti e ictus in chi si muoveva di più. Chi ha sempre fatto il minimo raccomandato, o poco più, aveva un rischio inferiore del 23% rispetto a chi non ci era mai arrivato. Studio osservazionale, con attività dichiarata.",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/43219165/"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Uno studio del 2026 lega decenni di attività fisica a meno infarti e ictus. Perché non basta a provare che sia la causa?",
+        "options": [
+          "Chi si muove può differire anche per altri motivi",
+          "Ha seguito le persone solo per poche settimane",
+          "Ha studiato soltanto cellule in laboratorio"
+        ],
+        "why": "In uno studio osservazionale le persone non sono assegnate a caso. Inoltre l’attività era riferita da loro, non misurata."
+      }
+    ]
+  },
+  {
+    "id": "news-rsv-vaccine-nursing-homes",
+    "date": "2026-12-21",
+    "lesson": {
+      "title": "Virus sinciziale: il vaccino nelle case di riposo",
+      "body": "Tra 15.078 veterani statunitensi dai 60 anni in su, ospiti di strutture di lungodegenza, i vaccinati contro il virus respiratorio sinciziale hanno avuto molte meno infezioni confermate: efficacia stimata 69% su due stagioni. È uno studio osservazionale su dati già raccolti, finanziato da Pfizer, con autori dipendenti dell’azienda.",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/43223218/"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Un vaccino ha un’efficacia stimata del 69% contro le infezioni da virus sinciziale in case di riposo. Che cosa significa?",
+        "options": [
+          "Tra i vaccinati le infezioni sono state molte meno",
+          "Il 69% dei vaccinati si è comunque ammalato",
+          "Il virus è sparito nel 69% delle strutture"
+        ],
+        "why": "L’efficacia confronta il tasso di infezioni tra vaccinati e non vaccinati: non è la quota di persone che si ammalano."
       }
     ]
   },
@@ -768,6 +915,27 @@
     ]
   },
   {
+    "id": "news-anthropic-agent-science",
+    "date": "2026-12-07",
+    "lesson": {
+      "title": "Ricercatori con agenti: più progetti, non più articoli",
+      "body": "Anthropic ha dato a sorte a 400 scienziati sociali due mesi di accesso a Claude Code. In sei mesi hanno avviato il 14% di progetti empirici in più del gruppo di confronto, ma non hanno inviato o pubblicato più articoli, né di qualità diversa secondo un valutatore automatico. È uno studio dell’azienda sul proprio prodotto.",
+      "source": "https://www.anthropic.com/research/social-science-rct"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "In una prova di Anthropic i ricercatori con Claude Code hanno avviato più progetti. Che cosa non è aumentato in sei mesi?",
+        "options": [
+          "Gli articoli inviati o pubblicati",
+          "L’uso dell’IA per analizzare i dati",
+          "Il numero di progetti iniziati"
+        ],
+        "why": "Secondo i partecipanti i veri colli di bottiglia erano trovare i dati e scrivere, più che programmare. Sei mesi, poi, possono essere pochi."
+      }
+    ]
+  },
+  {
     "id": "news-next-go",
     "date": "2026-12-02",
     "lesson": {
@@ -802,6 +970,27 @@
           "È dimostrato che basta usare meno l’IA"
         ],
         "why": "Lo studio osserva un legame senza provare una causa: anche chi sta già bene potrebbe usare l’IA in modo diverso."
+      }
+    ]
+  },
+  {
+    "id": "news-anthropic-agent-memory",
+    "date": "2026-11-06",
+    "lesson": {
+      "title": "Agenti IA che «sognano» per correggere gli appunti",
+      "body": "Un agente può scrivere appunti sbagliati e fidarsene nelle sessioni successive. Anthropic descrive una fase di «sogno»: a lavoro fermo, il modello rilegge i registri di ciò che è successo, corregge le note e le riordina. In una prova con il videogioco Pokémon, correggere una nota errata ha permesso a Claude di superare una zona.",
+      "source": "https://www.anthropic.com/research/components-of-agent-memory"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Un agente IA ha salvato una nota sbagliata sul suo lavoro. A che cosa serve la fase di «sogno» descritta da Anthropic?",
+        "options": [
+          "A confrontarla con i registri e correggerla",
+          "A cancellare ogni ricordo a fine giornata",
+          "A riaddestrare il modello da zero"
+        ],
+        "why": "I registri raccontano che cosa è successo davvero: confrontarli con le note evita di ripetere lo stesso errore nelle sessioni successive."
       }
     ]
   },
