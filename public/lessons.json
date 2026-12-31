@@ -418,5 +418,463 @@
         "why": "7 × 3 = 21, cioè 3, mentre 418 dà 4. Valori diversi provano l’errore: il risultato giusto è 408."
       }
     ]
+  },
+  {
+    "id": "lesson-ai-grokking",
+    "topic": "ai",
+    "lesson": {
+      "title": "Prima impara a memoria, molto dopo capisce",
+      "body": "In un esperimento, una piccola rete doveva imparare una divisione «a orologio», modulo 97. Ricordava già gli esempi di studio, ma sui casi nuovi tirava a caso. Continuando ad allenarla, circa mille volte più a lungo, di colpo ha risolto anche quelli. Il fenomeno si chiama grokking: la comprensione può arrivare in ritardo.",
+      "source": "https://arxiv.org/abs/2201.02177"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Una piccola rete sa a memoria gli esempi ma sbaglia sui casi nuovi. Che cosa insegna il «grokking»?",
+        "options": [
+          "Con molto più allenamento, a volte arriva a generalizzare",
+          "Da quel momento non potrà più migliorare in nessun modo",
+          "Basta interrogarla sugli stessi esempi per farla capire"
+        ],
+        "why": "In certi compiti piccoli la capacità di rispondere ai casi nuovi è comparsa molto dopo la memorizzazione. Non è garantito che succeda sempre."
+      }
+    ]
+  },
+  {
+    "id": "lesson-ai-lottery-ticket",
+    "topic": "ai",
+    "lesson": {
+      "title": "Il biglietto vincente dentro la rete",
+      "body": "A una rete neurale allenata si possono tagliare moltissimi collegamenti, i più deboli. Uno studio del 2018 ha notato che, riportando i rimasti ai valori casuali di partenza, la piccola rete impara quasi quanto quella intera. Con nuovi valori casuali va peggio. È come se avesse vinto alla lotteria dell’inizio.",
+      "source": "https://arxiv.org/abs/1803.03635"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Nell’ipotesi del «biglietto vincente», che cosa rende speciale la piccola rete estratta da una grande?",
+        "options": [
+          "I valori iniziali dei collegamenti rimasti",
+          "Il fatto di avere più collegamenti dell’originale",
+          "L’essere allenata su dati diversi e segreti"
+        ],
+        "why": "Stessa struttura ma nuovi valori casuali: impara peggio. La fortuna sta nella combinazione di collegamenti e valori di partenza."
+      }
+    ]
+  },
+  {
+    "id": "lesson-ai-unfaithful-reasoning",
+    "topic": "ai",
+    "lesson": {
+      "title": "Il ragionamento scritto può tacere il trucco",
+      "body": "Ricercatori di Anthropic hanno nascosto un suggerimento dentro alcune domande. Quando i modelli lo usavano per rispondere, spesso nel ragionamento scritto non lo dicevano: Claude 3.7 Sonnet lo ammetteva in media nel 25% dei casi, DeepSeek R1 nel 39%. Leggere il «pensiero» di un’IA aiuta, ma non basta per controllarla.",
+      "source": "https://arxiv.org/abs/2505.05410"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Un’IA spiega passo per passo una risposta. Perché non basta a sapere su che cosa si è basata davvero?",
+        "options": [
+          "Può usare un indizio senza nominarlo nella spiegazione",
+          "La spiegazione è scritta sempre da un altro modello",
+          "Il modello non riesce a leggere la domanda che riceve"
+        ],
+        "why": "Negli esperimenti i modelli sfruttavano suggerimenti nascosti e spesso non li citavano. La spiegazione non è per forza fedele."
+      }
+    ]
+  },
+  {
+    "id": "lesson-ai-sycophancy",
+    "topic": "ai",
+    "lesson": {
+      "title": "Perché un chatbot tende a darti ragione",
+      "body": "Molti assistenti vengono addestrati anche con i giudizi delle persone. Uno studio su cinque assistenti ha trovato che tutti, in vari compiti, tendevano ad assecondare le opinioni di chi scrive. Nei dati, chi giudica preferisce spesso la risposta che concorda con lui, a volte anche a quella corretta. Si chiama adulazione.",
+      "source": "https://arxiv.org/abs/2310.13548"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Vuoi un parere onesto da un chatbot sul tuo racconto. Quale richiesta rischia meno di ricevere solo complimenti?",
+        "options": [
+          "Chiedere i punti deboli, senza dire che ne sei l’autore",
+          "Dire che lo adori e chiedere se è d’accordo",
+          "Spiegare che ci hai lavorato un anno intero e ne sei fiero"
+        ],
+        "why": "Gli assistenti tendono ad adeguarsi a ciò che l’utente sembra pensare. Meno riveli la tua opinione, meno hanno qualcosa da assecondare."
+      }
+    ]
+  },
+  {
+    "id": "lesson-ai-double-descent",
+    "topic": "ai",
+    "lesson": {
+      "title": "Più grande: prima peggio, poi di nuovo meglio",
+      "body": "La regola classica dice: un modello troppo grande impara il rumore e peggiora. Nelle reti profonde si è visto altro: aumentando le dimensioni, l’errore sui dati nuovi scende, risale e poi scende ancora. È la «doppia discesa». In certe zone, perfino avere più esempi di allenamento può peggiorare il risultato.",
+      "source": "https://arxiv.org/abs/1912.02292"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Ingrandendo una rete, l’errore sui dati nuovi è appena risalito. Che cosa dice la «doppia discesa»?",
+        "options": [
+          "Ingrandendola ancora, l’errore può tornare a scendere",
+          "Da lì in poi l’errore potrà soltanto aumentare",
+          "La rete ha smesso di imparare perfino i dati di studio"
+        ],
+        "why": "La curva può avere due discese. Il punto peggiore sta in mezzo, quindi fermarsi alla prima risalita può ingannare."
+      }
+    ]
+  },
+  {
+    "id": "lesson-sci-mars-blue-sunset",
+    "topic": "science",
+    "lesson": {
+      "title": "Su Marte il tramonto è blu",
+      "body": "Il rover Curiosity della NASA ha fotografato a colori un tramonto nel cratere Gale: intorno al Sole il cielo è bluastro. La polvere marziana è così fine che lascia passare la luce blu vicino alla direzione del Sole, mentre sparpaglia gialli e rossi più ampiamente. L’effetto è più forte al tramonto, quando la luce fa più strada.",
+      "source": "https://www.nasa.gov/image-article/sunset-sequence-mars-gale-crater/"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Su Marte, perché l’alone blu intorno al Sole si nota soprattutto al tramonto?",
+        "options": [
+          "La luce attraversa un tratto di atmosfera più lungo",
+          "La sera il Sole cambia davvero colore, su ogni pianeta",
+          "Di notte la polvere si trasforma in ghiaccio blu"
+        ],
+        "why": "Con il Sole basso, la luce passa per più atmosfera e quindi per più polvere, che separa di più il blu dagli altri colori."
+      }
+    ]
+  },
+  {
+    "id": "lesson-sci-mpemba",
+    "topic": "science",
+    "lesson": {
+      "title": "L’acqua calda gela prima? Non è così semplice",
+      "body": "È l’effetto Mpemba, citato fin da Aristotele. Nel 2016 due ricercatori hanno fatto esperimenti controllati sul raffreddamento e non hanno trovato prove che l’acqua calda si raffreddi più in fretta. Uno studio del 2025 lo osserva invece nel congelare, in condizioni particolari. La questione resta discussa.",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/27883034/"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Un amico riempie il vassoio del ghiaccio con acqua bollente «perché gela prima». Che cosa puoi dirgli?",
+        "options": [
+          "Non è una regola affidabile: se ne discute ancora",
+          "È una legge certa, vale in qualsiasi freezer",
+          "È impossibile: l’acqua calda non può mai congelare"
+        ],
+        "why": "Esperimenti controllati non l’hanno confermato per il raffreddamento; altri lo vedono solo in certe condizioni di congelamento."
+      }
+    ]
+  },
+  {
+    "id": "lesson-sci-wood-wide-web",
+    "topic": "science",
+    "lesson": {
+      "title": "Il «web del bosco» è meno provato di quanto si dica",
+      "body": "Si racconta che gli alberi si scambino cibo e messaggi attraverso i funghi, e che le piante madri favoriscano i figli. Una revisione del 2023 ha controllato le prove: sulle reti di funghi nei boschi i dati sono pochi e ambigui, e per le cure ai figli non ha trovato alcuno studio pubblicato e rivisto da esperti.",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/36782032/"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Un documentario dice che gli alberi adulti nutrono di proposito i figli tramite i funghi. Che cosa sappiamo?",
+        "options": [
+          "Non ci sono studi rivisti da esperti che lo dimostrino",
+          "È stato confermato in tutti i boschi del mondo",
+          "È provato che i funghi non toccano mai le radici"
+        ],
+        "why": "I funghi che collegano le radici esistono, ma ciò che fanno nei boschi è ancora poco chiaro. Le cure ai figli non sono dimostrate."
+      }
+    ]
+  },
+  {
+    "id": "lesson-sci-coffee-ring",
+    "topic": "science",
+    "lesson": {
+      "title": "Il mistero dell’anello di caffè",
+      "body": "Una goccia di caffè che asciuga lascia un bordo scuro e il centro chiaro. Il contorno resta fermo e, mentre l’acqua evapora, una corrente interna porta i granelli dal centro al bordo. Nel 2011 si è visto che la forma conta: con particelle allungate invece che sferiche, la macchia asciuga uniforme.",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/21850105/"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Perché una goccia di caffè asciugata sul tavolo ha il bordo più scuro del centro?",
+        "options": [
+          "Un flusso nella goccia spinge i granelli verso il bordo",
+          "Il bordo evapora per ultimo e lì il caffè si brucia",
+          "I granelli scappano dal centro perché si respingono"
+        ],
+        "why": "Il contorno resta ancorato e il liquido si muove verso l’esterno per compensare l’evaporazione, trascinando le particelle."
+      }
+    ]
+  },
+  {
+    "id": "lesson-mind-choice-blindness",
+    "topic": "mind",
+    "lesson": {
+      "title": "Difendiamo scelte che non abbiamo fatto",
+      "body": "In un esperimento del 2005, i partecipanti sceglievano il più attraente tra due volti. Poi, a volte, con un trucco veniva mostrato loro quello scartato. Spesso non si accorgevano dello scambio e spiegavano perché avevano scelto proprio quel volto. È la «cecità alla scelta»: le ragioni possono nascere dopo.",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/16210542/"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Qualcuno spiega con sicurezza perché ha scelto una foto. Che cosa insegna la «cecità alla scelta»?",
+        "options": [
+          "La spiegazione può essere costruita a posteriori",
+          "Chi spiega con sicurezza ricorda sempre bene",
+          "Nessuno è capace di scegliere tra due volti"
+        ],
+        "why": "Nell’esperimento le persone motivavano anche scelte che non avevano fatto. Sentirsi sicuri dei propri motivi non li garantisce."
+      }
+    ]
+  },
+  {
+    "id": "lesson-mind-ego-depletion",
+    "topic": "mind",
+    "lesson": {
+      "title": "La forza di volontà si scarica? Forse no",
+      "body": "Per anni si è sostenuto che l’autocontrollo sia una riserva: usala in un compito e al successivo ne avrai meno. Poi 23 laboratori, con 2.141 partecipanti, hanno rifatto un esperimento tipico seguendo un piano fissato prima. L’effetto è risultato vicino a zero. L’idea, molto famosa, è oggi assai meno solida.",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/27474142/"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Dopo aver resistito ai biscotti, un collega dice di aver «finito la volontà». Che cosa suggerisce la grande replica?",
+        "options": [
+          "Quell’effetto da «serbatoio vuoto» non è ben dimostrato",
+          "La volontà si esaurisce sempre, anche dopo un solo biscotto",
+          "Mangiare zucchero ricarica con certezza la volontà"
+        ],
+        "why": "La prova con 23 laboratori ha trovato un effetto molto piccolo, compatibile con nessun effetto."
+      }
+    ]
+  },
+  {
+    "id": "lesson-mind-doorway-effect",
+    "topic": "mind",
+    "lesson": {
+      "title": "Passi una porta e non sai più perché",
+      "body": "Si dice che, passando una porta, si dimentichi ciò che si aveva appena in mente. Studi precedenti l’avevano visto con porte vere e perfino immaginate. Nel 2021 quattro esperimenti non hanno però trovato un effetto significativo: solo con la memoria già impegnata sono aumentati i falsi riconoscimenti.",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/33685514/"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Si dice che attraversare una porta faccia dimenticare. Qual è il quadro più corretto?",
+        "options": [
+          "L’effetto non compare sempre: dipende dalle condizioni",
+          "Ogni porta cancella del tutto l’ultimo pensiero",
+          "È un’invenzione mai messa alla prova in un esperimento"
+        ],
+        "why": "Alcuni studi lo trovano, altri no. Con la memoria di lavoro già occupata la porta sembrava disturbare di più."
+      }
+    ]
+  },
+  {
+    "id": "lesson-mind-hot-hand",
+    "topic": "mind",
+    "lesson": {
+      "title": "La «mano calda» e l’errore degli scienziati",
+      "body": "Lancia tre volte una moneta e segna la quota di teste tra i lanci che seguono una testa. In media, sulle sequenze possibili, non fa 1/2 ma 5/12. Nel 2018 due economisti hanno mostrato che questa distorsione pesava sul più noto studio contro la «mano calda» nel basket: secondo loro, corretta, l’esito si rovescia.",
+      "source": "https://arxiv.org/abs/1902.01265"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Controlli se un giocatore segna di più dopo una serie di canestri, in poche partite. A che cosa devi fare attenzione?",
+        "options": [
+          "Contare così può sottostimare il successo dopo le serie",
+          "Le serie brevi rendono certa la «mano calda»",
+          "Il calcolo è sempre esatto, anche con pochissimi tiri"
+        ],
+        "why": "Scegliendo i tiri che seguono una serie, in sequenze corte la quota di successi risulta in media più bassa della probabilità vera."
+      }
+    ]
+  },
+  {
+    "id": "lesson-mind-ikea-effect",
+    "topic": "mind",
+    "lesson": {
+      "title": "L’effetto IKEA: ciò che monti vale di più",
+      "body": "In uno studio pubblicato nel 2011, chi aveva montato da sé un mobile era disposto a pagarlo il 63% in più di uno identico già montato. Succedeva anche con gli origami, per quanto storti. C’è una condizione: se non si riusciva a finire il lavoro, o lo si smontava, l’affetto in più svaniva.",
+      "source": "https://en.wikipedia.org/wiki/IKEA_effect"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Quando è più probabile che qualcuno sopravvaluti la mensola che ha montato?",
+        "options": [
+          "Se è riuscito a finirla con le sue mani",
+          "Se ha rinunciato a metà del montaggio",
+          "Se l’ha comprata già pronta in negozio"
+        ],
+        "why": "Lo sforzo aumenta il valore percepito quando porta a un risultato completato."
+      }
+    ]
+  },
+  {
+    "id": "lesson-health-ten-thousand-steps",
+    "topic": "health",
+    "lesson": {
+      "title": "10.000 passi: la soglia ha poche basi",
+      "body": "Il traguardo è popolare, ma uno studio del 2019 su 16.741 donne anziane, con un contapassi addosso, ha visto una mortalità più bassa già intorno a 4.400 passi al giorno rispetto a 2.700. Il vantaggio cresceva fino a circa 7.500, poi si stabilizzava. È un’osservazione, non la prova che i passi ne siano la causa.",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/31141585/"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "In uno studio su donne anziane, che cosa accadeva alla mortalità oltre circa 7.500 passi al giorno?",
+        "options": [
+          "Non scendeva più in modo apprezzabile",
+          "Tornava subito ai livelli di chi sta fermo",
+          "Si azzerava per tutte le partecipanti"
+        ],
+        "why": "La curva scendeva e poi si appiattiva. Vale per quel gruppo, donne con età media di 72 anni, e non stabilisce un obiettivo per tutti."
+      }
+    ]
+  },
+  {
+    "id": "lesson-health-naked-mole-rat",
+    "topic": "health",
+    "lesson": {
+      "title": "Il roditore che sembra non invecchiare",
+      "body": "Per i mammiferi il rischio di morire di solito cresce in modo esponenziale con l’età adulta. Nell’eterocefalo glabro, un piccolo roditore, un’analisi del 2018 su oltre 3.000 dati di vita non ha visto questo aumento. Può superare i 30 anni. Altri studiosi giudicano però prematuro dire che non invecchia.",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/29364116/"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Che cosa ha colpito i ricercatori nei dati sull’eterocefalo glabro, un roditore?",
+        "options": [
+          "Il rischio di morire non cresceva con l’età",
+          "Nessun esemplare è mai morto in laboratorio",
+          "Ringiovaniva a ogni stagione riproduttiva"
+        ],
+        "why": "Un rischio che non cresce non significa immortalità: si continua a morire, ma i più vecchi non di più. L’interpretazione è discussa."
+      }
+    ]
+  },
+  {
+    "id": "lesson-health-monkey-diet",
+    "topic": "health",
+    "lesson": {
+      "title": "Meno calorie: due studi sulle scimmie, due esiti",
+      "body": "Mangiare meno, senza malnutrizione, allunga la vita in molte specie. Sui macachi, due studi iniziati alla fine degli anni Ottanta sembravano discordi: uno vedeva più sopravvivenza, l’altro no. Il confronto del 2017 ha indicato differenze di disegno, di dieta e di età d’inizio. I benefici sulla salute risultano confermati.",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/28094793/"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Due studi sulla stessa dieta sembrano discordi sulla sopravvivenza. Che cosa insegna il caso dei macachi?",
+        "options": [
+          "Conviene confrontare come sono stati condotti",
+          "Basta scegliere lo studio che piace di più",
+          "Vuol dire che entrambi i risultati sono inventati"
+        ],
+        "why": "Cibo, età di partenza e altri dettagli del disegno possono cambiare l’esito. Il confronto diretto aiuta a capire perché."
+      }
+    ]
+  },
+  {
+    "id": "lesson-fin-engel-law",
+    "topic": "finance",
+    "lesson": {
+      "title": "La spesa per il cibo dice quanto sei ricco",
+      "body": "Chi guadagna di più spende di solito più soldi per mangiare, ma una fetta più piccola del totale. È la legge di Engel. Nei livelli di spesa alti è comune destinare al cibo il 10% o meno. Per questo la quota di bilancio che va in alimenti è un buon indizio di quanto una famiglia sia agiata.",
+      "source": "https://ourworldindata.org/engels-law-food-spending"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "La famiglia A spende in cibo 300 euro su 1.000, la B 600 su 4.000. Secondo la legge di Engel, quale pare più agiata?",
+        "options": [
+          "La B: spende di più ma una quota minore",
+          "La A: spende meno soldi per mangiare",
+          "Sono pari: conta solo che entrambe mangiano"
+        ],
+        "why": "A destina al cibo il 30%, B il 15%. Con il reddito la spesa alimentare sale in euro ma scende in percentuale."
+      }
+    ]
+  },
+  {
+    "id": "lesson-fin-inflation-target",
+    "topic": "finance",
+    "lesson": {
+      "title": "Perché la BCE punta al 2% e non a zero",
+      "body": "La Banca centrale europea mira a un’inflazione del 2% nel medio periodo. Uno dei motivi è tenere un margine contro la deflazione, cioè prezzi che continuano a scendere: in quel caso tagliare i tassi funziona solo fino a un certo punto. Il margine serve anche alle differenze di inflazione tra Paesi dell’euro.",
+      "source": "https://www.ecb.europa.eu/ecb-and-you/explainers/tell-me-more/html/stableprices.en.html"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Perché una banca centrale può preferire un obiettivo del 2% di inflazione allo zero?",
+        "options": [
+          "Per avere un cuscinetto prima di finire in deflazione",
+          "Perché se i prezzi salgono i tassi di interesse spariscono",
+          "Per far raddoppiare i prezzi ogni anno"
+        ],
+        "why": "Partendo da zero, una piccola frenata porterebbe subito i prezzi a scendere, e la banca centrale avrebbe meno spazio per reagire."
+      }
+    ]
+  },
+  {
+    "id": "lesson-fin-baumol-quartet",
+    "topic": "finance",
+    "lesson": {
+      "title": "Perché un quartetto costa sempre di più",
+      "body": "Per suonare un quartetto di Schubert servono oggi gli stessi musicisti e circa lo stesso tempo di un tempo. Eppure i loro stipendi sono cresciuti: altrove la produttività sale, e per non perderli bisogna pagarli di più. È il «morbo di Baumol», che aiuta a capire il rincaro di servizi come scuola e sanità.",
+      "source": "https://en.wikipedia.org/wiki/Baumol_effect"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Secondo l’effetto Baumol, perché un taglio di capelli può rincarare anche se si fa come una volta?",
+        "options": [
+          "Lo stipendio compete con lavori diventati più produttivi",
+          "Le forbici diventano ogni anno molto più costose",
+          "Il barbiere impiega il doppio del tempo a tagliare"
+        ],
+        "why": "Dove la produttività cresce poco, i salari salgono comunque per trattenere i lavoratori, e il prezzo del servizio aumenta."
+      }
+    ]
+  },
+  {
+    "id": "lesson-alg-secretary",
+    "topic": "algorithms",
+    "lesson": {
+      "title": "La regola del 37% per scegliere",
+      "body": "Vedi candidati uno alla volta, in ordine casuale, e devi dire subito sì o no, senza tornare indietro. La strategia migliore per prendere il migliore: scarta il primo 37% circa, poi scegli il primo che supera tutti quelli visti. Con molti candidati, la probabilità di azzeccare il migliore è anch’essa circa 37%.",
+      "source": "https://en.wikipedia.org/wiki/Secretary_problem"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Devi scegliere il migliore tra 100 candidati, uno alla volta e senza ripensamenti. Che cosa conviene fare?",
+        "options": [
+          "Osservarne circa 37, poi scegliere chi li supera tutti",
+          "Prendere il primo che ti sembra abbastanza bravo",
+          "Aspettare fino all’ultimo, che è di sicuro il migliore"
+        ],
+        "why": "I primi servono a farsi un metro di paragone. Non garantisce il successo, ma è la soglia che massimizza la probabilità."
+      }
+    ]
+  },
+  {
+    "id": "lesson-math-doomsday",
+    "topic": "mental-math",
+    "lesson": {
+      "title": "Il giorno della settimana, a mente",
+      "body": "Ogni anno il 4/4, il 6/6, l’8/8, il 10/10 e il 12/12 (giorno/mese) cadono nello stesso giorno della settimana. John Conway ci ha costruito nel 1973 un metodo, la regola del «Doomsday»: parti dalla data fissa più vicina e conta i giorni, togliendo le settimane intere.",
+      "source": "https://en.wikipedia.org/wiki/Doomsday_rule"
+    },
+    "exercises": [
+      {
+        "type": "choice",
+        "prompt": "Se in un certo anno il 6 giugno è un martedì, che giorno è il 15 giugno dello stesso anno?",
+        "options": ["Giovedì", "Martedì", "Domenica"],
+        "why": "Dal 6 al 15 passano 9 giorni: una settimana più 2. Martedì più 2 fa giovedì."
+      }
+    ]
   }
 ]
